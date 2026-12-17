@@ -1,0 +1,153 @@
+/* SVG states of the step-by-step illustrations, driven by --t1…--t4 (set from resources/js/site/stepper.js).
+   Defaults (no JS): windshield / bumper show the damaged state, the paint stack shows all layers. */
+.pg-anim__art :is(.aw-pad, .aw-injector, .aw-uv, .aw-polish, .aw-resin, .ab-weld, .ab-heat, .ab-primer, .ab-gloss, .ab-tool) {
+    opacity: 0;
+}
+
+.pg-anim__art :is(.aw-pad, .aw-polish, .aw-pit, .ab-dent, .ab-heat) {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* ---- Windshield: t1 clean · t2 resin · t3 UV · t4 polish ---- */
+.is-live .aw-dust {
+    opacity: calc(1 - var(--t1, 0));
+}
+
+.is-live .aw-mark {
+    opacity: calc(1 - 0.8 * var(--t1, 0));
+}
+
+.is-live .aw-pad {
+    opacity: calc(var(--t1, 0) * (1 - var(--t1, 0)) * 4);
+    translate: calc((var(--t1, 0) - 0.5) * 170px) calc((0.5 - var(--t1, 0)) * 40px);
+}
+
+.is-live .aw-injector {
+    opacity: calc(min(1, var(--t2, 0) * 6) * (1 - min(1, var(--t3, 0) * 3)));
+    translate: 0 calc((1 - min(1, var(--t2, 0) * 3)) * -150px);
+}
+
+.aw-resin path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.is-live .aw-resin {
+    opacity: calc(min(1, var(--t2, 0) * 4) * (1 - 0.5 * var(--t3, 0) - 0.38 * var(--t4, 0)));
+}
+
+.is-live .aw-resin path {
+    stroke-dashoffset: calc(1 - var(--t2, 0));
+}
+
+/* The mark never reaches 0: the result is a reduced, possibly still visible trace. */
+.is-live .aw-cracks {
+    opacity: calc(1 - 0.48 * var(--t2, 0) - 0.2 * var(--t3, 0) - 0.14 * var(--t4, 0));
+}
+
+.is-live .aw-pit {
+    scale: calc(1 - 0.4 * var(--t2, 0) - 0.15 * var(--t4, 0));
+    opacity: calc(1 - 0.3 * var(--t2, 0) - 0.25 * var(--t4, 0));
+}
+
+.is-live .aw-uv {
+    opacity: calc(var(--t3, 0) * (1 - var(--t4, 0)));
+}
+
+.is-live .aw-polish {
+    opacity: calc(var(--t4, 0) * (1 - var(--t4, 0)) * 4);
+    rotate: calc(var(--t4, 0) * 540deg);
+}
+
+/* ---- Bumper: t1 weld · t2 reshape · t3 surface prep · t4 paint ---- */
+.ab-weld {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.is-live .ab-crack {
+    opacity: calc(1 - 0.75 * var(--t1, 0) - 0.25 * var(--t3, 0));
+}
+
+.is-live .ab-crack--edge {
+    opacity: calc(1 - var(--t1, 0));
+}
+
+.is-live .ab-weld {
+    stroke-dashoffset: calc(1 - var(--t1, 0));
+    opacity: calc(min(1, var(--t1, 0) * 5) * (1 - var(--t2, 0)));
+}
+
+.is-live .ab-weld--bead {
+    opacity: calc(var(--t2, 0) * (1 - var(--t3, 0)));
+}
+
+.is-live .ab-tool {
+    opacity: calc(min(1, var(--t1, 0) * 8) * min(1, (1 - var(--t1, 0)) * 8));
+}
+
+.ab-tool__tip {
+    offset-path: path('M-58-54L-30-22L-44 4L-10 26L-22 52L12 78');
+    offset-rotate: 0deg;
+    offset-distance: calc(var(--t1, 0) * 100%);
+}
+
+.is-live .ab-dent {
+    scale: calc(1 - var(--t2, 0));
+    opacity: calc(1 - var(--t2, 0));
+}
+
+.is-live .ab-heat {
+    opacity: calc(var(--t2, 0) * (1 - var(--t2, 0)) * 4);
+}
+
+.is-live .ab-primer {
+    opacity: calc(var(--t3, 0) * (1 - var(--t4, 0)));
+}
+
+.is-live .ab-gloss {
+    opacity: calc(var(--t4, 0) * (1 - var(--t4, 0)) * 4);
+    translate: calc(var(--t4, 0) * 340px) 0;
+}
+
+.is-live .ab-mark {
+    opacity: calc(1 - 0.85 * var(--t4, 0));
+}
+
+/* ---- Paint layers: each slab drops into place during its step ---- */
+.is-live .al-l1 {
+    opacity: min(1, var(--t1, 1) * 2.5);
+    translate: 0 calc((1 - var(--t1, 1)) * -64px);
+}
+
+.is-live .al-l2 {
+    opacity: min(1, var(--t2, 1) * 2.5);
+    translate: 0 calc((1 - var(--t2, 1)) * -64px);
+}
+
+.is-live .al-l3 {
+    opacity: min(1, var(--t3, 1) * 2.5);
+    translate: 0 calc((1 - var(--t3, 1)) * -64px);
+}
+
+.is-live .al-l4 {
+    opacity: min(1, var(--t4, 1) * 2.5);
+    translate: 0 calc((1 - var(--t4, 1)) * -64px);
+}
+
+.is-live .pg-scan__progress span {
+    transition: transform var(--pg-dur-3) var(--pg-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .is-live .pg-scan__module.is-run .pg-scan__led {
+        animation: pg-blink 0.5s steps(2) infinite;
+    }
+}
+
+@keyframes pg-blink {
+    50% {
+        opacity: 0.25;
+    }
+}

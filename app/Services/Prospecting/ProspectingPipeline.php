@@ -226,6 +226,8 @@ class ProspectingPipeline
 
         foreach ($batch->candidates as $candidate) {
             if ($this->remainingNewProspects($stats) <= 0) {
+                $this->limitHit($run, $stats, 'max_new_prospects');
+
                 break;
             }
 

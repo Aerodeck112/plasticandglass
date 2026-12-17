@@ -40,7 +40,8 @@ class PublicChatController extends Controller
             return response()->json(['enabled' => false]);
         }
 
-        return response()->json(['enabled' => true, 'challenge' => $this->gate->issueChallenge()] + $this->capabilities());
+        return response()->json(['enabled' => true, 'challenge' => $this->gate->issueChallenge(), 'csrf' => csrf_token()] + $this->capabilities())
+            ->header('Cache-Control', 'no-store, private');
     }
 
     public function start(Request $request): JsonResponse

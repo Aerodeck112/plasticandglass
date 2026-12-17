@@ -128,8 +128,10 @@ class LeadCapture
     protected function recordConsent(Lead $lead, ?string $email, ?string $ip, ?string $userAgent): void
     {
         try {
-            // Platform team's recorder, when present; otherwise write the proof directly.
-            if (class_exists(\App\Services\Gdpr\ConsentRecorder::class) && $this->recordViaRecorder($lead, $email, $ip, $userAgent)) {
+            // Shared GDPR recorder (policy version, hashed IP and user agent of the current request).
+            if (class_exists(\App\Services\Gdpr\ConsentRecorder::class)) {
+                app(\App\Services\Gdpr\ConsentRecorder::class)->record(ConsentType::ProcessingNotice, true, $lead, $email, self::SOURCE);
+
                 return;
             }
 
@@ -147,10 +149,5 @@ class LeadCapture
         } catch (Throwable $e) {
             report($e);
         }
-    }
-
-    protected function recordViaRecorder(Lead $lead, ?string $email, ?string $ip, ?string $userAgent): bool
-    {
-        return false;
     }
 }

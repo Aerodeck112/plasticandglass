@@ -21,7 +21,14 @@ class EnsureInstalled
             return $next($request);
         }
 
-        if ($request->is('install', 'install/*', 'up')) {
+        if ($request->is('install', 'install/*')) {
+            // The wizard must work before any table exists: file based session + cache.
+            config(['session.driver' => 'file', 'cache.default' => 'file']);
+
+            return $next($request);
+        }
+
+        if ($request->is('up')) {
             return $next($request);
         }
 

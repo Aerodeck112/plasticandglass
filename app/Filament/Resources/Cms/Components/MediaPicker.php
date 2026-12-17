@@ -53,6 +53,9 @@ class MediaPicker extends Select
                     $fail('Imaginea selectată nu mai există în biblioteca media.');
                 }
             })
+            ->dehydrateStateUsing(fn ($state) => is_array($state)
+                ? array_values(array_map('intval', array_filter($state, fn ($id): bool => filled($id))))
+                : (filled($state) ? (int) $state : null))
             ->createOptionModalHeading('Încarcă o imagine nouă')
             ->createOptionForm(fn (): array => self::uploadForm($this->uploadFolder))
             ->createOptionUsing(fn (array $data): int => self::storeUpload($data))

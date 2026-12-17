@@ -62,7 +62,8 @@ class WebsiteExtractor
             $node->parentNode?->removeChild($node);
         }
 
-        $text = $this->clean($dom->textContent ?? '');
+        // Tags become spaces so that adjacent elements never glue words together ("…</h1><p>contact@…").
+        $text = $this->clean(strip_tags(str_replace('<', ' <', (string) $dom->saveHTML())));
 
         preg_match_all('/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/i', $text, $found);
         $filtered = $this->emails->filterGeneric(array_merge($mailto, $found[0] ?? []));
@@ -97,7 +98,7 @@ class WebsiteExtractor
             'rejected_emails' => $filtered['rejected'],
             'phones' => array_values($phones),
             'localities' => $localities,
-            'industry' => IndustryCatalog::classify($title.' '.$description.' '.$text),
+            'industry' => IndustryCatalog::classify($text, $title.' '.$description),
             'vehicle_evidence' => $this->vehicleEvidence($text),
             'links' => $links,
         ];

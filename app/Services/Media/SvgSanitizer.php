@@ -82,7 +82,7 @@ class SvgSanitizer
             return null;
         }
 
-        // Remove everything outside the root element (comments, processing instructions such as <?xml-stylesheet?>).
+        // Remove everything outside the root element (comments, xml-stylesheet processing instructions).
         foreach (iterator_to_array($document->childNodes) as $node) {
             if ($node !== $root) {
                 $document->removeChild($node);

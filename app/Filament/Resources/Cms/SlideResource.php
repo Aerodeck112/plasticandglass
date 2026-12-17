@@ -20,10 +20,6 @@ use Filament\Tables\Table;
 
 class SlideResource extends CmsResource
 {
-    public const LINK_RULE = 'regex:/^(https?:\/\/|\/|#|tel:|mailto:)[^\s]*$/i';
-
-    public const LINK_MESSAGE = 'Introduceți un URL complet (https://…), o cale care începe cu „/”, o ancoră (#…), tel: sau mailto:.';
-
     protected static ?string $model = Slide::class;
 
     protected static string $permissionModule = 'slides';
@@ -44,11 +40,7 @@ class SlideResource extends CmsResource
 
     public static function linkInput(string $name, string $label): TextInput
     {
-        return TextInput::make($name)
-            ->label($label)
-            ->maxLength(500)
-            ->rule(self::LINK_RULE)
-            ->validationMessages(['regex' => self::LINK_MESSAGE]);
+        return \App\Filament\Resources\Cms\Support\CmsFields::link($name, $label);
     }
 
     public static function form(Schema $schema): Schema

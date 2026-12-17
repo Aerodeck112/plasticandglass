@@ -2,15 +2,12 @@
 
 namespace App\Filament\Resources\Cms;
 
-use App\Filament\Resources\Cms\Components\MediaPicker;
 use App\Filament\Resources\Cms\Support\CmsFields;
 use App\Filament\Resources\Cms\Support\CmsTable;
 use App\Models\Page;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\Builder;
-use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -20,6 +17,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -99,44 +97,49 @@ class PageResource extends CmsResource
         ]);
     }
 
+    public const BLOCK_TYPES = [
+        'steps' => 'Pași (listă numerotată)',
+        'features' => 'Caracteristici (listă cu pictograme)',
+        'faq' => 'Întrebări și răspunsuri',
+        'cta' => 'Îndemn la acțiune',
+        'notice' => 'Notă / avertisment',
+    ];
+
     /**
-     * Optional structured blocks. Stored in `pages.blocks` as [{"type": "...", "data": {...}}, …].
+     * Optional structured blocks rendered after the body. Stored in `pages.blocks` in the shape read by the site
+     * templates: [{"type","title","text","items":[…],"cta_label","cta_url"}] (plain text, no HTML).
      */
-    public static function blocksBuilder(): Builder
+    public static function blocksBuilder(): Repeater
     {
-        return Builder::make('blocks')
+        return Repeater::make('blocks')
             ->label('Blocuri')
-            ->helperText('Opțional. Blocurile se afișează sub conținutul principal, în ordinea de aici.')
+            ->helperText('Opțional. Blocurile se afișează sub conținutul principal, în ordinea de aici. Textele sunt simple (fără HTML).')
             ->addActionLabel('Adaugă bloc')
             ->collapsible()
-            ->reorderableWithButtons()
-            ->blocks([
-                Block::make('text')->label('Text')->icon('heroicon-o-bars-3-bottom-left')->schema([
-                    TextInput::make('heading')->label('Titlu')->maxLength(255),
-                    CmsFields::richText('html', 'Text'),
-                ]),
-                Block::make('image')->label('Imagine')->icon('heroicon-o-photo')->schema([
-                    MediaPicker::make('media_id')->label('Imagine')->required(),
-                    TextInput::make('caption')->label('Legendă')->maxLength(255),
-                ]),
-                Block::make('cta')->label('Îndemn la acțiune')->icon('heroicon-o-cursor-arrow-rays')->schema([
-                    TextInput::make('heading')->label('Titlu')->required()->maxLength(255),
-                    Textarea::make('text')->label('Text')->rows(2)->maxLength(1000),
-                    TextInput::make('button_label')->label('Text buton')->maxLength(80),
-                    TextInput::make('button_url')->label('Link buton')->maxLength(500)
-                        ->rule('regex:/^(https?:\/\/|\/|#|tel:|mailto:)[^\s]*$/i'),
-                ]),
-                Block::make('faq')->label('Întrebări și răspunsuri')->icon('heroicon-o-question-mark-circle')->schema([
-                    TextInput::make('heading')->label('Titlu')->maxLength(255),
-                    Repeater::make('items')->label('Întrebări')->addActionLabel('Adaugă întrebare')->schema([
+            ->defaultItems(0)
+            ->itemLabel(fn (array $state): string => (self::BLOCK_TYPES[$state['type'] ?? ''] ?? 'Bloc').(filled($state['title'] ?? null) ? ': '.$state['title'] : ''))
+            ->columns(2)
+            ->schema([
+                Select::make('type')->label('Tip bloc')->options(self::BLOCK_TYPES)->required()->native(false)->live(),
+                TextInput::make('title')->label('Titlu')->maxLength(255),
+                Textarea::make('text')->label('Text')->rows(3)->maxLength(5000)->columnSpanFull(),
+                CmsFields::items()
+                    ->columnSpanFull()
+                    ->visible(fn (Get $get): bool => in_array($get('type'), ['steps', 'features'], true)),
+                Repeater::make('items')
+                    ->label('Întrebări')
+                    ->addActionLabel('Adaugă întrebare')
+                    ->defaultItems(0)
+                    ->columnSpanFull()
+                    ->visible(fn (Get $get): bool => $get('type') === 'faq')
+                    ->schema([
                         TextInput::make('question')->label('Întrebare')->required()->maxLength(500),
-                        Textarea::make('answer')->label('Răspuns')->required()->rows(3),
-                    ])->minItems(1),
-                ]),
-                Block::make('gallery')->label('Galerie de imagini')->icon('heroicon-o-rectangle-stack')->schema([
-                    TextInput::make('heading')->label('Titlu')->maxLength(255),
-                    MediaPicker::make('media_ids')->label('Imagini')->multiple()->required(),
-                ]),
+                        Textarea::make('answer')->label('Răspuns')->required()->rows(3)->maxLength(5000),
+                    ]),
+                TextInput::make('cta_label')->label('Text buton')->maxLength(80)
+                    ->visible(fn (Get $get): bool => in_array($get('type'), ['cta', 'steps', 'features'], true)),
+                CmsFields::link('cta_url', 'Link buton')
+                    ->visible(fn (Get $get): bool => in_array($get('type'), ['cta', 'steps', 'features'], true)),
             ]);
     }
 

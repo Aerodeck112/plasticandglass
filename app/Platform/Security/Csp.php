@@ -25,6 +25,34 @@ class Csp
 {
     protected ?string $nonce = null;
 
+    protected bool $wasm = false;
+
+    /** @var array<string, list<string>> */
+    protected array $extra = [];
+
+    /**
+     * Allow WebAssembly compilation + blob: workers for THIS response only (self-hosted
+     * tesseract.js OCR on the public quote form). Attach the `csp.wasm` route middleware to the
+     * pages that need it, or call app(Csp::class)->allowWasm() in the controller.
+     * Adds `'wasm-unsafe-eval'` to script-src and `blob:` to worker-src; nothing else is relaxed.
+     */
+    public function allowWasm(): static
+    {
+        $this->wasm = true;
+
+        return $this;
+    }
+
+    /**
+     * Add sources to a directive for THIS response only, e.g. ->add('img-src', 'https://i.ytimg.com').
+     */
+    public function add(string $directive, string ...$sources): static
+    {
+        $this->extra[$directive] = array_merge($this->extra[$directive] ?? [], $sources);
+
+        return $this;
+    }
+
     public function nonce(): string
     {
         if ($this->nonce === null) {
@@ -47,6 +75,17 @@ class Csp
     public function headerValue(Request $request): string
     {
         $directives = $this->isAdminRequest($request) ? $this->adminPolicy($request) : $this->publicPolicy($request);
+
+        if ($this->wasm) {
+            $directives['script-src'][] = "'wasm-unsafe-eval'";
+            $directives['worker-src'][] = 'blob:';
+            $directives['connect-src'][] = 'data:'; // tesseract.js loads its wasm core through a data:/blob: fetch
+            $directives['connect-src'][] = 'blob:';
+        }
+
+        foreach ($this->extra as $name => $sources) {
+            $directives[$name] = array_merge($directives[$name] ?? [], $sources);
+        }
 
         $parts = [];
 

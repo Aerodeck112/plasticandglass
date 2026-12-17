@@ -33,6 +33,8 @@ class TrustHosts extends Middleware
 
     protected function shouldSpecifyTrustedHosts()
     {
-        return app()->environment('production') && $this->hosts() !== [];
+        return app()->environment('production')
+            && app(\App\Platform\Install\InstallState::class)->isInstalled()
+            && $this->hosts() !== [];
     }
 }

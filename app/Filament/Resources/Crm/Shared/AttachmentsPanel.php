@@ -43,13 +43,17 @@ class AttachmentsPanel extends Component
     #[Locked]
     public ?string $heading = null;
 
+    /** Listing + download only (used for generated documents such as quote PDFs). */
+    #[Locked]
+    public bool $readOnly = false;
+
     /** @var array<int, \Livewire\Features\SupportFileUploads\TemporaryUploadedFile> */
     public array $files = [];
 
     public string $category = 'other';
 
     /** @param array<int, string> $only */
-    public function mount(Model $record, array $only = [], bool $checklist = false, ?string $heading = null): void
+    public function mount(Model $record, array $only = [], bool $checklist = false, ?string $heading = null, bool $readOnly = false): void
     {
         abort_unless(AttachmentAccess::canViewOwner(auth()->user(), $record), 403);
 
@@ -58,6 +62,7 @@ class AttachmentsPanel extends Component
         $this->only = array_values($only);
         $this->checklist = $checklist && $record instanceof Claim;
         $this->heading = $heading;
+        $this->readOnly = $readOnly;
         $this->category = (string) (array_key_first($this->categories()) ?? 'other');
     }
 
@@ -81,16 +86,11 @@ class AttachmentsPanel extends Component
             $categories = ClaimDocumentType::query()->active()->ordered()->pluck('name', 'key')->union($categories);
         }
 
-        if ($this->only !== []) {
+        if ($this->only !== [] && ! $this->readOnly) {
             $categories = $categories->only($this->only);
         }
 
         return $categories->all();
-    }
-
-    public function canManage(): bool
-    {
-        return AttachmentAccess::canManage(auth()->user(), $this->owner());
     }
 
     public function selectCategory(string $category): void
@@ -103,7 +103,7 @@ class AttachmentsPanel extends Component
     public function save(AttachmentService $service): void
     {
         $owner = $this->owner();
-        abort_unless(AttachmentAccess::canManage(auth()->user(), $owner), 403);
+        abort_unless(! $this->readOnly && AttachmentAccess::canManage(auth()->user(), $owner), 403);
 
         $this->validate([
             'category' => ['required', 'string', 'in:'.implode(',', array_keys($this->categories()))],
@@ -122,7 +122,7 @@ class AttachmentsPanel extends Component
     public function delete(int $attachmentId, AttachmentService $service): void
     {
         $owner = $this->owner();
-        abort_unless(AttachmentAccess::canManage(auth()->user(), $owner), 403);
+        abort_unless(! $this->readOnly && AttachmentAccess::canManage(auth()->user(), $owner), 403);
 
         // Ownership: the attachment must belong to this very record.
         $attachment = $owner->attachments()->whereKey($attachmentId)->firstOrFail();
@@ -147,7 +147,7 @@ class AttachmentsPanel extends Component
             'attachments' => $attachments,
             'categories' => $categories,
             'labels' => $labels,
-            'canManage' => AttachmentAccess::canManage(auth()->user(), $owner),
+            'canManage' => ! $this->readOnly && AttachmentAccess::canManage(auth()->user(), $owner),
             'required' => $this->checklist ? $owner->requiredDocumentTypes() : collect(),
             'present' => $attachments->pluck('category')->unique()->all(),
         ]);

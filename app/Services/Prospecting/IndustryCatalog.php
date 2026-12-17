@@ -77,14 +77,15 @@ class IndustryCatalog
     }
 
     /**
-     * Classify free text. Returns the best category and the keywords that matched (deterministic: most hits wins,
+     * Classify free text ($primaryText = title / description, weighted higher). Returns the best category and the keywords that matched (deterministic: most hits wins,
      * ties broken by catalogue order).
      *
      * @return array{category: ?string, matches: array<string, array<int, string>>}
      */
-    public static function classify(string $text): array
+    public static function classify(string $text, string $primaryText = ''): array
     {
-        $haystack = ' '.TextNormalizer::plain($text).' ';
+        $haystack = ' '.TextNormalizer::plain($primaryText.' '.$text).' ';
+        $primary = ' '.TextNormalizer::plain($primaryText).' ';
         $matches = [];
 
         foreach (self::KEYWORDS as $category => $keywords) {
@@ -95,13 +96,33 @@ class IndustryCatalog
             }
         }
 
+        // A phrase contained in a longer matched phrase of the same category counts once ("flota" ⊂ "flota proprie").
+        foreach ($matches as $category => $found) {
+            $matches[$category] = array_values(array_filter($found, function (string $keyword) use ($found): bool {
+                foreach ($found as $other) {
+                    if ($other !== $keyword && str_contains($other, $keyword)) {
+                        return false;
+                    }
+                }
+
+                return true;
+            }));
+        }
+
         $best = null;
         $bestCount = 0;
 
         foreach ($matches as $category => $found) {
-            if (count($found) > $bestCount) {
+            // What the company says about itself in the title / meta description weighs three times as much.
+            $weight = count($found);
+
+            foreach ($found as $keyword) {
+                $weight += str_contains($primary, TextNormalizer::plain($keyword)) ? 2 : 0;
+            }
+
+            if ($weight > $bestCount) {
                 $best = $category;
-                $bestCount = count($found);
+                $bestCount = $weight;
             }
         }
 

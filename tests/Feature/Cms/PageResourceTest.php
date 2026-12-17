@@ -84,8 +84,8 @@ class PageResourceTest extends CmsTestCase
                 'is_legal' => true,
                 'needs_legal_review' => true,
                 'blocks' => [
-                    ['type' => 'text', 'data' => ['heading' => 'Secțiune', 'html' => '<p>Text</p><iframe src="https://evil.test"></iframe>']],
-                    ['type' => 'cta', 'data' => ['heading' => 'Sunați-ne', 'button_label' => 'Contact', 'button_url' => '/contact']],
+                    ['type' => 'steps', 'title' => 'Cum lucrăm', 'items' => [['title' => 'Constatare', 'text' => 'Verificăm dauna', 'icon' => 'camera']]],
+                    ['type' => 'cta', 'title' => 'Sunați-ne', 'cta_label' => 'Contact', 'cta_url' => '/contact'],
                 ],
             ])
             ->call('save')
@@ -98,9 +98,12 @@ class PageResourceTest extends CmsTestCase
         $this->assertTrue($page->is_legal);
         $this->assertTrue($page->needs_legal_review);
         $this->assertCount(2, $page->blocks);
-        $this->assertSame('text', $page->blocks[0]['type']);
-        $this->assertStringNotContainsString('iframe', $page->blocks[0]['data']['html']);
-        $this->assertSame('/contact', $page->blocks[1]['data']['button_url']);
+        $blocks = array_values($page->blocks);
+        $this->assertSame('steps', $blocks[0]['type']);
+        $this->assertSame('Constatare', array_values($blocks[0]['items'])[0]['title']);
+        $this->assertSame('camera', array_values($blocks[0]['items'])[0]['icon']);
+        $this->assertSame('/contact', $blocks[1]['cta_url']);
+        $this->assertArrayNotHasKey('items', $blocks[1]);
     }
 
     public function test_publish_and_unpublish_actions(): void

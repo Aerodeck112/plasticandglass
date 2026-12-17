@@ -96,6 +96,7 @@ class SeoService
         return match (true) {
             $path === '/' => 'home',
             $path === '/contact' => 'contact',
+            $path === '/intrebari-frecvente' => 'faq',
             $model instanceof Service => 'service',
             $model instanceof Post => 'article',
             $model instanceof PortfolioItem => 'portfolio',
@@ -294,7 +295,7 @@ class SeoService
                 }
             }
 
-            $faqs = $options['faqs'] ?? ($model instanceof Service ? $model->faqs : null);
+            $faqs = $options['faqs'] ?? $this->visibleFaqs($type, $model);
 
             if ($faqs !== false && ! empty($faqs)) {
                 $nodes[] = $this->schema->faqPage(is_iterable($faqs) ? $faqs : []);
@@ -321,6 +322,33 @@ class SeoService
         $meta = Lang::get('seo.static');
 
         return is_array($meta) && is_array($meta[$path] ?? null) ? $meta[$path] : [];
+    }
+
+    /**
+     * The Q&As the site templates render for this page (mirrors Site\ServiceController::show and Site\FaqController):
+     * a service page shows its own `faqs` JSON plus the published Faq rows of the service; the FAQ page shows every
+     * published Faq. Other pages get FAQPage markup only when the view passes `faqs` explicitly.
+     *
+     * @return array<int, array{question: string, answer: string}>
+     */
+    public function visibleFaqs(string $type, ?Model $model): array
+    {
+        $rows = collect();
+
+        if ($model instanceof Service) {
+            foreach ((array) $model->faqs as $faq) {
+                $faq = (array) $faq;
+                $rows->push(['question' => (string) ($faq['question'] ?? $faq['title'] ?? ''), 'answer' => (string) ($faq['answer'] ?? $faq['text'] ?? '')]);
+            }
+
+            $rows = $rows->concat($model->serviceFaqs()->published()->ordered()->get()
+                ->map(fn ($faq): array => ['question' => (string) $faq->question, 'answer' => (string) $faq->answer]));
+        } elseif ($type === 'faq') {
+            $rows = \App\Models\Faq::query()->published()->ordered()->get()
+                ->map(fn ($faq): array => ['question' => (string) $faq->question, 'answer' => (string) $faq->answer]);
+        }
+
+        return $rows->filter(fn (array $faq): bool => filled($faq['question']) && filled($faq['answer']))->unique('question')->values()->all();
     }
 
     protected function isUnpublished(?Model $model): bool

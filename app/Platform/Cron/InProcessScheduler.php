@@ -23,9 +23,10 @@ class InProcessScheduler
     public function __construct(protected Application $app, protected CronRecorder $recorder) {}
 
     /**
+     * @param  list<string>  $skipPrefixes  task names (prefixes) the caller handles itself
      * @return array{ran: list<string>, failed: list<string>, skipped: list<string>, out_of_time: bool}
      */
-    public function run(?float $deadline = null, string $via = 'cli'): array
+    public function run(?float $deadline = null, string $via = 'cli', array $skipPrefixes = []): array
     {
         /** @var Schedule $schedule */
         $schedule = $this->app->make(Schedule::class);
@@ -37,7 +38,7 @@ class InProcessScheduler
             /** @var Event $event */
             $name = CronRecorder::describe($event);
 
-            if ($name === CronRecorder::HEARTBEAT) {
+            if ($name === CronRecorder::HEARTBEAT || \Illuminate\Support\Str::startsWith($name, $skipPrefixes)) {
                 continue;
             }
 

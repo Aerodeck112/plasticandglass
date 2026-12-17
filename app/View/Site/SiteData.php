@@ -173,6 +173,22 @@ class SiteData
     }
 
     /**
+     * "24 de ani de activitate" – Romanian plural rule ("de" from 20 upwards), null when founded_on is unset.
+     */
+    public function yearsLabel(): ?string
+    {
+        $founded = $this->founded();
+        if ($founded === null || $founded['years'] < 1) {
+            return null;
+        }
+
+        $n = $founded['years'];
+        $key = $n === 1 ? 'site.years.one' : (($n % 100 === 0 || $n % 100 >= 20) ? 'site.years.many' : 'site.years.few');
+
+        return __($key, ['n' => $n]);
+    }
+
+    /**
      * @return array<string, string> network => url
      */
     public function socials(): array

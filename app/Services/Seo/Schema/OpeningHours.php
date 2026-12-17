@@ -45,9 +45,17 @@ final class OpeningHours
         };
 
         foreach ($schedule as $key => $entry) {
+            // Site shapes: {"Luni–Vineri": "08:00–17:00"} and [{"days": "Luni–Vineri", "hours": "08:00–17:00"}].
+            if (is_array($entry) && isset($entry['hours']) && is_string($entry['hours'])) {
+                $key = $entry['days'] ?? $entry['day'] ?? $key;
+                $entry = $entry['hours'];
+            }
+
             if (is_string($entry)) {
-                if (preg_match('/^\s*(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})\s*$/u', $entry, $m)) {
-                    $add($key, $m[1], $m[2]);
+                if (preg_match('/^\s*(\d{1,2}[:.]\d{2})\s*[-–—]\s*(\d{1,2}[:.]\d{2})\s*$/u', $entry, $m)) {
+                    foreach (self::expandDays($key) as $day) {
+                        $add($day, $m[1], $m[2]);
+                    }
                 }
 
                 continue;
@@ -79,6 +87,40 @@ final class OpeningHours
         }
 
         return $rows;
+    }
+
+    /**
+     * "Luni–Vineri" → [luni … vineri]; "Sâmbătă" → [sâmbătă]; "Luni, Miercuri" → both; arrays pass through.
+     *
+     * @return array<int, string>
+     */
+    private static function expandDays(mixed $days): array
+    {
+        if (is_array($days)) {
+            return array_map('strval', $days);
+        }
+
+        $order = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        $out = [];
+
+        foreach (preg_split('/\s*[,;]\s*|\s+și\s+|\s+si\s+/u', trim((string) $days)) ?: [] as $part) {
+            $range = preg_split('/\s*[-–—]\s*/u', $part) ?: [];
+            $from = self::DAYS[mb_strtolower(trim((string) ($range[0] ?? '')))] ?? null;
+            $to = self::DAYS[mb_strtolower(trim((string) ($range[1] ?? '')))] ?? null;
+
+            if ($from !== null && $to !== null && count($range) === 2) {
+                $i = array_search($from, $order, true);
+                $j = array_search($to, $order, true);
+
+                if ($i <= $j) {
+                    array_push($out, ...array_slice($order, $i, $j - $i + 1));
+                }
+            } elseif ($from !== null && count($range) === 1) {
+                $out[] = $from;
+            }
+        }
+
+        return array_map(fn (string $day): string => strtolower($day), $out);
     }
 
     private static function time(mixed $value): ?string

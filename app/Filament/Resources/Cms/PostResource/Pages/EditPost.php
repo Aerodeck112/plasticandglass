@@ -12,7 +12,12 @@ class EditPost extends EditRecord
 
     protected function getHeaderActions(): array
     {
+        $refresh = fn () => $this->refreshFormData(['published_at']);
+
         return [
+            PostResource::submitForReviewAction()->record($this->getRecord())->after($refresh),
+            PostResource::approveAction()->record($this->getRecord())->after($refresh),
+            PostResource::unpublishAction()->record($this->getRecord())->after($refresh),
             DeleteAction::make(),
         ];
     }

@@ -1,0 +1,58 @@
+@media print {
+    :root {
+        --pg-bg: #fff;
+        --pg-text: #000;
+        --pg-text-muted: #333;
+    }
+
+    .pg-header,
+    .pg-footer,
+    .pg-crumbs-bar,
+    .pg-skip,
+    .pg-preview,
+    .pg-sticky-cta,
+    .pg-cta-band,
+    .pg-map,
+    .pg-no-print,
+    [data-pg-ai-widget] {
+        display: none !important;
+    }
+
+    body {
+        font-size: 11pt;
+        line-height: 1.45;
+    }
+
+    .pg-page-hero {
+        padding: 0 0 1rem;
+        background: none !important;
+        color: #000 !important;
+    }
+
+    .pg-page-hero * {
+        color: #000 !important;
+    }
+
+    .pg-section {
+        padding-block: 1rem;
+    }
+
+    .pg-prose {
+        max-width: none;
+    }
+
+    .pg-prose a[href^='http']::after {
+        content: ' (' attr(href) ')';
+        font-size: 0.85em;
+        word-break: break-all;
+    }
+
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
+    @page {
+        margin: 18mm 16mm;
+    }
+}

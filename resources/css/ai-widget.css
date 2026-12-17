@@ -1,0 +1,406 @@
+/*
+ * Public chat widget (AI team). Self-contained; themed through custom properties set on .pg-ai (or :root).
+ * Fixed-position only: no layout shift, nothing above the fold depends on it.
+ */
+.pg-ai {
+    --pg-accent: #1d4ed8;
+    --pg-accent-contrast: #ffffff;
+    --pg-surface: #ffffff;
+    --pg-surface-alt: #f3f4f6;
+    --pg-text: #111827;
+    --pg-muted: #4b5563;
+    --pg-border: #d1d5db;
+    --pg-danger: #b91c1c;
+    --pg-radius: 14px;
+    --pg-font: inherit;
+    --pg-z: 2147483000;
+    --pg-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+
+    font-family: var(--pg-font);
+    color: var(--pg-text);
+}
+
+.pg-ai *,
+.pg-ai *::before,
+.pg-ai *::after {
+    box-sizing: border-box;
+}
+
+.pg-ai__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.pg-ai__launcher {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: var(--pg-z);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--pg-accent);
+    color: var(--pg-accent-contrast);
+    box-shadow: var(--pg-shadow);
+    cursor: pointer;
+}
+
+.pg-ai__launcher:focus-visible,
+.pg-ai button:focus-visible,
+.pg-ai a:focus-visible,
+.pg-ai input:focus-visible,
+.pg-ai textarea:focus-visible,
+.pg-ai select:focus-visible {
+    outline: 3px solid var(--pg-accent);
+    outline-offset: 2px;
+}
+
+.pg-ai__launcher:focus-visible {
+    outline-color: var(--pg-text);
+}
+
+.pg-ai--open .pg-ai__launcher {
+    display: none;
+}
+
+.pg-ai__panel {
+    position: fixed;
+    inset: 0;
+    z-index: var(--pg-z);
+    display: flex;
+    flex-direction: column;
+    background: var(--pg-surface);
+    color: var(--pg-text);
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.pg-ai__panel[hidden] {
+    display: none;
+}
+
+.pg-ai__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--pg-accent);
+    color: var(--pg-accent-contrast);
+}
+
+.pg-ai__titles {
+    flex: 1;
+    min-width: 0;
+}
+
+.pg-ai__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.pg-ai__subtitle {
+    margin: 0;
+    font-size: 0.8125rem;
+    opacity: 0.92;
+}
+
+.pg-ai__close {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pg-ai__header .pg-ai__close:focus-visible {
+    outline-color: var(--pg-accent-contrast);
+}
+
+.pg-ai__log {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--pg-surface-alt);
+}
+
+.pg-ai__notice {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--pg-muted);
+    text-align: center;
+}
+
+.pg-ai__msg {
+    max-width: 88%;
+    padding: 10px 12px;
+    border-radius: var(--pg-radius);
+    background: var(--pg-surface);
+    border: 1px solid var(--pg-border);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.pg-ai__msg--user {
+    align-self: flex-end;
+    background: var(--pg-accent);
+    border-color: var(--pg-accent);
+    color: var(--pg-accent-contrast);
+}
+
+.pg-ai__msg--assistant,
+.pg-ai__msg--operator,
+.pg-ai__msg--system {
+    align-self: flex-start;
+}
+
+.pg-ai__msg--system {
+    max-width: 100%;
+    align-self: center;
+    background: transparent;
+    border: 0;
+    color: var(--pg-muted);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.pg-ai__msg--error {
+    border-color: var(--pg-danger);
+    color: var(--pg-danger);
+}
+
+.pg-ai__who {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--pg-muted);
+}
+
+.pg-ai__msg a {
+    color: var(--pg-accent);
+    text-decoration: underline;
+}
+
+.pg-ai__typing {
+    align-self: flex-start;
+    font-size: 0.875rem;
+    color: var(--pg-muted);
+}
+
+.pg-ai__typing[hidden] {
+    display: none;
+}
+
+.pg-ai__typing-dots span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pg-ai-blink 1.2s infinite ease-in-out;
+}
+
+.pg-ai__typing-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.pg-ai__typing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes pg-ai-blink {
+    0%,
+    80%,
+    100% {
+        opacity: 0.25;
+    }
+    40% {
+        opacity: 1;
+    }
+}
+
+.pg-ai__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 14px 0;
+    background: var(--pg-surface);
+}
+
+.pg-ai__chip,
+.pg-ai__btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--pg-accent);
+    border-radius: 999px;
+    background: var(--pg-surface);
+    color: var(--pg-accent);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+}
+
+.pg-ai__btn--primary {
+    background: var(--pg-accent);
+    color: var(--pg-accent-contrast);
+}
+
+.pg-ai__btn[disabled],
+.pg-ai__chip[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.pg-ai__composer {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 14px max(12px, env(safe-area-inset-bottom));
+    background: var(--pg-surface);
+}
+
+.pg-ai__input {
+    flex: 1;
+    min-height: 44px;
+    max-height: 120px;
+    padding: 10px 12px;
+    border: 1px solid var(--pg-border);
+    border-radius: 10px;
+    background: var(--pg-surface);
+    color: var(--pg-text);
+    font: inherit;
+    resize: none;
+}
+
+.pg-ai__form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    overflow-y: auto;
+    background: var(--pg-surface);
+    border-top: 1px solid var(--pg-border);
+}
+
+.pg-ai__form[hidden] {
+    display: none;
+}
+
+.pg-ai__form h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.pg-ai__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.pg-ai__field input,
+.pg-ai__field textarea,
+.pg-ai__field select {
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid var(--pg-border);
+    border-radius: 8px;
+    background: var(--pg-surface);
+    color: var(--pg-text);
+    font: inherit;
+    font-weight: 400;
+}
+
+.pg-ai__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.8125rem;
+}
+
+.pg-ai__consent input {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    flex: none;
+}
+
+.pg-ai__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.pg-ai__form-error {
+    margin: 0;
+    color: var(--pg-danger);
+    font-size: 0.875rem;
+}
+
+.pg-ai__form-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+@media (min-width: 640px) {
+    .pg-ai__panel {
+        inset: auto 20px 20px auto;
+        width: 384px;
+        height: min(620px, calc(100vh - 40px));
+        border: 1px solid var(--pg-border);
+        border-radius: var(--pg-radius);
+        box-shadow: var(--pg-shadow);
+        overflow: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pg-ai__typing-dots span {
+        animation: none;
+        opacity: 0.6;
+    }
+
+    .pg-ai__log {
+        scroll-behavior: auto;
+    }
+}
+
+@media (forced-colors: active) {
+    .pg-ai__launcher,
+    .pg-ai__msg,
+    .pg-ai__btn,
+    .pg-ai__chip {
+        border: 1px solid ButtonText;
+    }
+}

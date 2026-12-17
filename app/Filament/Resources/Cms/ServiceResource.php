@@ -76,10 +76,7 @@ class ServiceResource extends CmsResource
                         ->options(ServiceAnimation::class)
                         ->placeholder('Fără animație')
                         ->native(false),
-                    TextInput::make('icon')
-                        ->label('Pictogramă')
-                        ->maxLength(64)
-                        ->helperText('Cheia pictogramei din setul site-ului (ex.: windshield).'),
+                    CmsFields::icon()->helperText('Dacă lipsește, pictograma se deduce din animație.'),
                 ]),
                 Tab::make('Pași, beneficii, întrebări')->icon('heroicon-o-list-bullet')->schema([
                     Repeater::make('process_steps')
@@ -90,7 +87,7 @@ class ServiceResource extends CmsResource
                         ->defaultItems(0)
                         ->schema([
                             TextInput::make('title')->label('Titlu pas')->required()->maxLength(255),
-                            Textarea::make('description')->label('Descriere')->rows(2)->maxLength(1000),
+                            Textarea::make('text')->label('Descriere')->rows(2)->maxLength(1000),
                         ]),
                     Repeater::make('benefits')
                         ->label('Beneficii')
@@ -100,7 +97,8 @@ class ServiceResource extends CmsResource
                         ->defaultItems(0)
                         ->schema([
                             TextInput::make('title')->label('Titlu')->required()->maxLength(255),
-                            Textarea::make('description')->label('Descriere')->rows(2)->maxLength(1000),
+                            Textarea::make('text')->label('Descriere')->rows(2)->maxLength(1000),
+                            CmsFields::icon(),
                         ]),
                     Repeater::make('faqs')
                         ->label('Întrebări frecvente ale serviciului')

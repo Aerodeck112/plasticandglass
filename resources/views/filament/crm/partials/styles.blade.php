@@ -26,8 +26,8 @@
     .crm-error { color: var(--danger-600); font-size: .8125rem; }
     .crm-timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--gray-200); }
     .dark .crm-timeline { border-color: rgba(255,255,255,.12); }
-    .crm-timeline li { position: relative; padding: 0 0 1rem 1rem; font-size: .875rem; }
-    .crm-timeline li::before { content: ''; position: absolute; left: -6px; top: .35rem; width: 10px; height: 10px; border-radius: 50%; background: var(--primary-500); }
+    .crm-timeline > li { position: relative; padding: 0 0 1rem 1rem; font-size: .875rem; }
+    .crm-timeline > li::before { content: ''; position: absolute; left: -6px; top: .35rem; width: 10px; height: 10px; border-radius: 50%; background: var(--primary-500); }
     .crm-timeline .crm-changes { margin: .25rem 0 0; padding: 0; list-style: none; color: var(--gray-600); font-size: .8125rem; }
     .dark .crm-timeline .crm-changes { color: var(--gray-400); }
     .crm-table { width: 100%; border-collapse: collapse; font-size: .875rem; }

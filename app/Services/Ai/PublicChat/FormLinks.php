@@ -14,8 +14,8 @@ class FormLinks
     /** Default paths; editable in Setări → Asistent AI. */
     public const DEFAULTS = [
         'quote' => '/cerere-oferta',
-        'claim' => '/dauna',
-        'appointment' => '/programare',
+        'claim' => '/reparatii-prin-asigurare/solicitare',
+        'appointment' => '/programari',
         'contact' => '/contact',
     ];
 

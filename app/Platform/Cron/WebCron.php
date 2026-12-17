@@ -65,7 +65,7 @@ class WebCron
         $deadline = microtime(true) + $limit;
 
         try {
-            $result = $this->scheduler->run($deadline, 'web');
+            $result = $this->scheduler->run($deadline, 'web', ['queue:work']); // the queue is drained below with the remaining time
             $queue = 'skipped';
             $remaining = (int) floor($deadline - microtime(true));
 

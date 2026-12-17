@@ -22,13 +22,42 @@ class TextNormalizer
      */
     public static function companyKey(?string $name): string
     {
-        $plain = ' '.str_replace('-', ' ', self::plain(str_replace(['.', ','], ' ', (string) $name))).' ';
-        $plain = preg_replace('/\s+/', ' ', $plain) ?? '';
-        $plain = preg_replace('/ (s c|sc|s r l|srl|srl d|s a|sa|s c s|scs|s n c|snc|pfa|p f a|i i|ii|i f|if|s r l d|ra|r a) (?= |$)/', ' ', $plain.' ') ?? $plain;
-        // run twice to catch adjacent tokens ("SC X SRL")
-        $plain = preg_replace('/ (s c|sc|s r l|srl|s a|sa|pfa|ii|if) (?= |$)/', ' ', $plain.' ') ?? $plain;
+        $tokens = preg_split('/\s+/', str_replace('-', ' ', self::plain(str_replace(['.', ','], ' ', (string) $name))), -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
-        return trim(preg_replace('/\s+/', ' ', $plain) ?? '');
+        // "S R L" (from "S.R.L.") → "srl": merge runs of single letters.
+        $merged = [];
+        $run = '';
+
+        foreach ($tokens as $token) {
+            if (strlen($token) === 1 && ctype_alpha($token)) {
+                $run .= $token;
+
+                continue;
+            }
+
+            if ($run !== '') {
+                $merged[] = $run;
+                $run = '';
+            }
+
+            $merged[] = $token;
+        }
+
+        if ($run !== '') {
+            $merged[] = $run;
+        }
+
+        $legal = ['sc', 'srl', 'srld', 'sa', 'scs', 'snc', 'sca', 'pfa', 'ii', 'if', 'ra', 'd'];
+
+        while ($merged !== [] && in_array($merged[0], $legal, true)) {
+            array_shift($merged);
+        }
+
+        while ($merged !== [] && in_array(end($merged), $legal, true)) {
+            array_pop($merged);
+        }
+
+        return implode(' ', $merged);
     }
 
     public static function localityKey(?string $locality): string

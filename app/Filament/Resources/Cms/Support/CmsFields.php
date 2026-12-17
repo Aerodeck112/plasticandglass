@@ -23,6 +23,54 @@ class CmsFields
         'index,nofollow' => 'Indexare, fără urmărirea linkurilor (index, nofollow)',
     ];
 
+    /** Icon sprite names of the public site (docs/internal/HOME_SECTIONS_CONTRACT.md). */
+    public const ICONS = [
+        'windshield' => 'Parbriz', 'bumper' => 'Bară de protecție', 'bodywork' => 'Caroserie', 'paint' => 'Vopsitorie',
+        'diagnostic' => 'Diagnoză', 'claim' => 'Dosar de daună', 'fleet' => 'Flotă', 'camera' => 'Aparat foto',
+        'calendar' => 'Calendar', 'check' => 'Bifă', 'shield' => 'Scut', 'clock' => 'Ceas', 'tools' => 'Unelte',
+        'document' => 'Document', 'phone' => 'Telefon', 'pin' => 'Locație',
+    ];
+
+    public static function icon(string $name = 'icon'): Select
+    {
+        return Select::make($name)
+            ->label('Pictogramă')
+            ->options(self::ICONS)
+            ->placeholder('Fără pictogramă')
+            ->native(false);
+    }
+
+    /**
+     * Link field: absolute http(s) URL, site-relative path, anchor, tel: or mailto:.
+     */
+    public static function link(string $name, string $label): TextInput
+    {
+        return TextInput::make($name)
+            ->label($label)
+            ->maxLength(500)
+            ->rule('regex:/^(https?:\/\/|\/|#|tel:|mailto:)[^\s]*$/i')
+            ->validationMessages(['regex' => 'Introduceți un URL complet (https://…), o cale care începe cu „/”, o ancoră (#…), tel: sau mailto:.']);
+    }
+
+    /**
+     * Repeater of {title, text, icon} items (plain text), the shape used by home sections and page blocks.
+     */
+    public static function items(string $name = 'items', string $label = 'Elemente'): \Filament\Forms\Components\Repeater
+    {
+        return \Filament\Forms\Components\Repeater::make($name)
+            ->label($label)
+            ->addActionLabel('Adaugă element')
+            ->collapsible()
+            ->defaultItems(0)
+            ->itemLabel(fn (array $state): ?string => $state['title'] ?? null)
+            ->columns(2)
+            ->schema([
+                TextInput::make('title')->label('Titlu')->required()->maxLength(255),
+                self::icon(),
+                Textarea::make('text')->label('Text')->rows(2)->maxLength(1000)->columnSpanFull(),
+            ]);
+    }
+
     /**
      * Title field that proposes the slug while the slug is still empty or was derived from the previous title.
      */
