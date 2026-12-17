@@ -14,6 +14,7 @@ use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 
 /**
  * Sistem → Jurnal de audit. Strictly read-only (no create / edit / delete), gated by `audit_log.view`.
@@ -76,17 +77,17 @@ class AuditLogResource extends SystemResource
                         DatePicker::make('until')->label('Până la')->native(false)->displayFormat('d.m.Y'),
                     ])
                     ->query(fn (Builder $query, array $data): Builder => $query
-                        ->when($data['from'] ?? null, fn (Builder $q, $date) => $q->where('created_at', '>=', \Illuminate\Support\Carbon::parse($date)->startOfDay()))
-                        ->when($data['until'] ?? null, fn (Builder $q, $date) => $q->where('created_at', '<=', \Illuminate\Support\Carbon::parse($date)->endOfDay())))
+                        ->when($data['from'] ?? null, fn (Builder $q, $date) => $q->where('created_at', '>=', Carbon::parse($date)->startOfDay()))
+                        ->when($data['until'] ?? null, fn (Builder $q, $date) => $q->where('created_at', '<=', Carbon::parse($date)->endOfDay())))
                     ->indicateUsing(function (array $data): array {
                         $indicators = [];
 
                         if ($data['from'] ?? null) {
-                            $indicators[] = 'De la '.\Illuminate\Support\Carbon::parse($data['from'])->format('d.m.Y');
+                            $indicators[] = 'De la '.Carbon::parse($data['from'])->format('d.m.Y');
                         }
 
                         if ($data['until'] ?? null) {
-                            $indicators[] = 'Până la '.\Illuminate\Support\Carbon::parse($data['until'])->format('d.m.Y');
+                            $indicators[] = 'Până la '.Carbon::parse($data['until'])->format('d.m.Y');
                         }
 
                         return $indicators;

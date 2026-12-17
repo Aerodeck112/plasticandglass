@@ -132,6 +132,7 @@ class SeoManagerTest extends CmsTestCase
                 'google_site_verification' => 'abc-DEF_123',
                 'area_served' => '',
                 'aggregate_rating_enabled' => false,
+                'robots_extra_disallow' => ['/cautare', ' /intern/* ', '/cautare'],
             ])
             ->assertHasNoActionErrors()
             ->assertNotified();
@@ -143,6 +144,8 @@ class SeoManagerTest extends CmsTestCase
         $this->assertFalse((bool) settings('seo.llms_txt_enabled'));
         $this->assertSame('abc-DEF_123', settings('seo.google_site_verification'));
         $this->assertNull(settings('seo.area_served'));
+        $this->assertSame(['/cautare', '/intern/*'], settings('seo.robots_extra_disallow'));
+        $this->assertStringContainsString('Disallow: /intern/*', app(\App\Services\Seo\RobotsTxt::class)->render());
         $this->assertTrue(AuditLog::query()->where('action', 'seo.settings_updated')->exists());
 
         // The form is pre-filled from the stored values.
@@ -154,6 +157,12 @@ class SeoManagerTest extends CmsTestCase
         Livewire::test(SeoManager::class)
             ->callAction('settings', data: ['google_site_verification' => '<meta name="google-site-verification" content="x">'])
             ->assertHasActionErrors(['google_site_verification']);
+
+        Livewire::test(SeoManager::class)
+            ->callAction('settings', data: ['robots_extra_disallow' => ["/ok\nAllow: /admin"]])
+            ->assertHasActionErrors();
+
+        $this->assertSame(['/cautare', '/intern/*'], settings('seo.robots_extra_disallow'));
     }
 
     public function test_access_is_gated_by_seo_permissions(): void

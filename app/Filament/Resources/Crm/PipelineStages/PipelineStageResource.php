@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Crm\PipelineStages;
 
+use App\Filament\Resources\Crm\Concerns\RequiresSettingsManage;
 use App\Models\Lead;
 use App\Models\PipelineStage;
 use App\Services\Crm\LeadStageService;
@@ -25,7 +26,7 @@ use Illuminate\Support\Facades\DB;
  */
 class PipelineStageResource extends Resource
 {
-    use \App\Filament\Resources\Crm\Concerns\RequiresSettingsManage;
+    use RequiresSettingsManage;
 
     public const COLORS = [
         'gray' => 'Gri', 'info' => 'Albastru', 'primary' => 'Chihlimbar (principal)', 'success' => 'Verde', 'warning' => 'Galben', 'danger' => 'Roșu',

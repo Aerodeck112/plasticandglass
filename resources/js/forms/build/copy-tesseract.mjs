@@ -1,4 +1,4 @@
-// Build step (npm "postbuild"): copies the self-hosted OCR runtime into public/vendor/tesseract/.
+// Build step (chained in the npm "build" script, so it also runs where npm lifecycle hooks are disabled): copies the self-hosted OCR runtime into public/vendor/tesseract/.
 // Nothing is fetched from a CDN at runtime; the browser loads these files only after a document photo is chosen.
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';

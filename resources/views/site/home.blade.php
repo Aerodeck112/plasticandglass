@@ -16,7 +16,7 @@
                         $cta2 = \App\View\Site\Html::safeUrl($slide->secondary_cta_url);
                         $tag = $loop->first ? 'h1' : 'h2';
                     @endphp
-                    <article @class(['pg-slide', 'pg-slide--photo' => $hasPhoto, 'pg-slide--scene' => ! $hasPhoto, 'is-active' => $loop->first])
+                    <div @class(['pg-slide', 'pg-slide--photo' => $hasPhoto, 'pg-slide--scene' => ! $hasPhoto, 'is-active' => $loop->first])
                         role="group" aria-roledescription="slide"
                         aria-label="{{ __('site.hero.slide_of', ['n' => $loop->iteration, 'total' => $count]) }}"
                         data-slide @if (! $loop->first) hidden @endif>
@@ -47,7 +47,7 @@
                                 </div>
                             @endif
                         </div>
-                    </article>
+                    </div>
                 @endforeach
             </div>
 
@@ -68,8 +68,7 @@
                                 @php $label = $slide->service ? ($slide->service->short_title ?: $slide->service->title) : $slide->title; @endphp
                                 <li>
                                     <button class="pg-gauge__seg" type="button" data-goto="{{ $loop->index }}"
-                                        @if ($loop->first) aria-current="true" @endif
-                                        aria-label="{{ __('site.hero.goto', ['n' => $loop->iteration, 'label' => $label]) }}">
+                                        @if ($loop->first) aria-current="true" @endif>
                                         <span class="pg-gauge__fill" data-fill></span>
                                         <span class="pg-gauge__num">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                                         <span class="pg-gauge__label">{{ $label }}</span>

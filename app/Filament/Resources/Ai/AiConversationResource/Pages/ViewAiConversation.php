@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Ai\AiConversationResource\Pages;
 use App\Enums\AiConversationStatus;
 use App\Enums\AiMessageRole;
 use App\Filament\Resources\Ai\AiConversationResource;
+use App\Filament\Resources\Crm\Leads\LeadResource;
 use App\Models\AiConversation;
 use App\Models\Attachment;
 use App\Services\Ai\PublicChat\HandoffService;
@@ -121,7 +122,7 @@ class ViewAiConversation extends Page
     public function leadUrl(): ?string
     {
         $lead = $this->getRecord()->lead;
-        $resource = \App\Filament\Resources\Crm\Leads\LeadResource::class;
+        $resource = LeadResource::class;
 
         if ($lead === null || ! Filament::auth()->user()?->can('leads.view') || ! class_exists($resource)) {
             return null;

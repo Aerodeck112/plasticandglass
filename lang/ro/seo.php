@@ -4,6 +4,7 @@
  * SEO, consent banner and tracking texts (public site).
  */
 return [
+    'home' => 'Acasă',
     'page_n' => 'pagina :page',
 
     'gone' => [

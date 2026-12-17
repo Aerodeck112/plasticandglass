@@ -47,11 +47,11 @@ class GdprRequestController extends Controller
             'details' => ['nullable', 'string', 'max:5000'],
             'confirm' => ['accepted'],
         ], [], [
-            'type' => __('system.gdpr.public.fields.type'),
-            'name' => __('system.gdpr.public.fields.name'),
-            'email' => __('system.gdpr.public.fields.email'),
-            'details' => __('system.gdpr.public.fields.details'),
-            'confirm' => __('system.gdpr.public.fields.confirm'),
+            'type' => mb_strtolower((string) __('system.gdpr.public.fields.type')),
+            'name' => mb_strtolower((string) __('system.gdpr.public.fields.name')),
+            'email' => mb_strtolower((string) __('system.gdpr.public.fields.email')),
+            'details' => mb_strtolower((string) __('system.gdpr.public.fields.details')),
+            'confirm' => mb_strtolower((string) __('system.gdpr.public.fields.confirm')),
         ]);
 
         if ($validator->fails()) {

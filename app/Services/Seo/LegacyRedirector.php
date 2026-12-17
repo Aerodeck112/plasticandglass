@@ -195,6 +195,29 @@ class LegacyRedirector
         return array_values(array_unique($all));
     }
 
+    /**
+     * True when the path has an active stored redirect whose target is unsafe or points back to the path itself,
+     * and $location is where a later handler wants to send the visitor because of that row.
+     */
+    public function isRefusedStoredRedirect(Request $request, string $location): bool
+    {
+        $path = Redirect::normalizePath('/'.ltrim($request->path(), '/'));
+
+        try {
+            $row = Redirect::findForPath($path);
+        } catch (\Throwable) {
+            return false;
+        }
+
+        if ($row === null || blank($row->to_url)) {
+            return false;
+        }
+
+        $refused = $this->safeTarget((string) $row->to_url) === null || $this->pointsToSelf((string) $row->to_url, $path);
+
+        return $refused && rtrim($location, '/') === rtrim(url()->to((string) $row->to_url), '/') || ($refused && $location === (string) $row->to_url);
+    }
+
     protected function pointsToSelf(string $target, string $path): bool
     {
         $targetPath = Redirect::normalizePath((string) (parse_url($target, PHP_URL_PATH) ?: '/'));

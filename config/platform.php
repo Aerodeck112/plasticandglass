@@ -84,8 +84,9 @@ return [
 
     'install' => [
         // While the lock is missing every non-install request is redirected to /install.
-        // Disabled by default under PHPUnit so module test suites do not need a lock file.
-        'enforce' => (bool) env('PLATFORM_ENFORCE_INSTALL', env('APP_ENV') !== 'testing'),
+        // Enforced by default only in production (a freshly unpacked ZIP gets APP_ENV=production from the
+        // pre-boot guard). Local development and PHPUnit are never gated; override with PLATFORM_ENFORCE_INSTALL.
+        'enforce' => (bool) env('PLATFORM_ENFORCE_INSTALL', env('APP_ENV') === 'production'),
         'token_file' => storage_path('app/install-token.txt'),
         'state_file' => storage_path('app/install-state.json'),
         'public_path_file' => storage_path('app/public-path.txt'),

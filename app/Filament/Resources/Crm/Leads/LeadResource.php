@@ -6,6 +6,7 @@ use App\Enums\LeadType;
 use App\Enums\Priority;
 use App\Filament\Resources\Crm\Concerns\CrmForm;
 use App\Filament\Resources\Crm\Concerns\HasModuleAuthorization;
+use App\Filament\Resources\Crm\Customers\CustomerResource;
 use App\Filament\Resources\Crm\Shared\AttachmentsPanel;
 use App\Filament\Resources\Crm\Shared\CommunicationsRelationManager;
 use App\Filament\Resources\Crm\Shared\NotesRelationManager;
@@ -42,6 +43,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class LeadResource extends Resource
 {
@@ -142,7 +144,7 @@ class LeadResource extends Resource
             Section::make('Client și autovehicul')->columns(4)->schema([
                 TextEntry::make('customer.display_name')->label('Client')->placeholder('Fără fișă de client')
                     ->url(fn (Lead $record): ?string => $record->customer && auth()->user()?->can('customers.view')
-                        ? \App\Filament\Resources\Crm\Customers\CustomerResource::getUrl('view', ['record' => $record->customer]) : null),
+                        ? CustomerResource::getUrl('view', ['record' => $record->customer]) : null),
                 TextEntry::make('contact_name')->label('Nume contact')->placeholder('–'),
                 TextEntry::make('contact_phone')->label('Telefon')->placeholder('–')
                     ->url(fn ($state): ?string => filled($state) ? 'tel:'.preg_replace('/[^0-9+]/', '', (string) $state) : null),
@@ -253,7 +255,7 @@ class LeadResource extends Resource
     }
 
     /** @param iterable<Lead> $leads */
-    public static function exportCsv(iterable $leads): \Symfony\Component\HttpFoundation\StreamedResponse
+    public static function exportCsv(iterable $leads): StreamedResponse
     {
         $rows = (function () use ($leads) {
             foreach ($leads as $lead) {

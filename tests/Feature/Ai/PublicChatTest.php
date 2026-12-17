@@ -3,7 +3,7 @@
 namespace Tests\Feature\Ai;
 
 use App\Enums\AiConversationStatus;
-use App\Enums\AiMessageRole;
+use App\Events\LeadCreated;
 use App\Models\AiConversation;
 use App\Models\AiKnowledgeEntry;
 use App\Models\AiMessage;
@@ -13,7 +13,9 @@ use App\Models\Communication;
 use App\Models\ConsentLog;
 use App\Models\Customer;
 use App\Models\Lead;
+use App\Services\Ai\PublicChat\HandoffService;
 use App\Services\Ai\PublicChat\PromptBuilder;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
@@ -171,7 +173,7 @@ class PublicChatTest extends AiTestCase
     public function test_degraded_mode_end_to_end_without_any_provider(): void
     {
         Http::fake();
-        Event::fake([\App\Events\LeadCreated::class]);
+        Event::fake([LeadCreated::class]);
 
         $this->knowledge('Înlocuire parbriz', 'Parbrizul se înlocuiește atunci când fisura nu mai poate fi reparată.');
         $this->knowledge('Ciornă nepublicată', 'Parbriz parbriz parbriz – text intern.', ['is_published' => false]);
@@ -202,7 +204,7 @@ class PublicChatTest extends AiTestCase
         $lead = Lead::query()->sole();
         $this->assertSame($lead->reference, $contact->json('reference'));
         $this->assertSame('ai_chat', $lead->source);
-        Event::assertDispatched(\App\Events\LeadCreated::class, fn ($event) => $event->lead->is($lead));
+        Event::assertDispatched(LeadCreated::class, fn ($event) => $event->lead->is($lead));
 
         Http::assertNothingSent();
         $this->assertSame(0, AiUsageLog::query()->count());
@@ -222,7 +224,7 @@ class PublicChatTest extends AiTestCase
 
         settings()->set('ai.daily_token_budget', 1);
         AiUsageLog::factory()->create(['tokens_in' => 5, 'tokens_out' => 5, 'cost_estimate' => 0]);
-        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::swap(new Factory);
         Http::fake();
 
         $response = $this->postJson("/chat-asistent/conversatii/{$uuid}/mesaje", ['text' => 'faceți vopsitorie?'], $auth)->assertOk();
@@ -304,7 +306,7 @@ class PublicChatTest extends AiTestCase
 
         // With the explicit opt-in the text is sent as typed.
         settings()->set('ai.send_pii', true);
-        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::swap(new Factory);
         Http::preventStrayRequests();
         $this->fakeAnthropic($this->reply('Mulțumesc.'));
         $this->postJson("/chat-asistent/conversatii/{$uuid}/mesaje", ['text' => 'adresa mea: ana.pop@example.com'], $auth)->assertOk();
@@ -353,7 +355,7 @@ class PublicChatTest extends AiTestCase
 
             $message = AiMessage::query()->where('role', 'assistant')->latest('id')->first();
             $this->assertContains($violation, $message->meta['policy_violations'], $reply);
-            Http::swap(new \Illuminate\Http\Client\Factory);
+            Http::swap(new Factory);
             Http::preventStrayRequests();
         }
 
@@ -553,7 +555,7 @@ class PublicChatTest extends AiTestCase
     public function test_lead_is_created_only_by_the_explicit_contact_action_with_consent(): void
     {
         $this->configureAi(['ai.public_rate_per_minute' => 50]);
-        Event::fake([\App\Events\LeadCreated::class]);
+        Event::fake([LeadCreated::class]);
         [$uuid, $auth] = $this->startChat();
 
         // The visitor types contact details in the chat and the model asks to collect contact: still no lead.
@@ -576,7 +578,7 @@ class PublicChatTest extends AiTestCase
         $this->postJson($url, ['type' => 'claim'] + $valid, $auth)->assertStatus(422);
         $this->postJson($url, ['website' => 'x'] + $valid, $auth)->assertStatus(422);
         $this->assertSame(0, Lead::query()->count());
-        Event::assertNotDispatched(\App\Events\LeadCreated::class);
+        Event::assertNotDispatched(LeadCreated::class);
 
         $response = $this->postJson($url, $valid, $auth)->assertCreated();
 
@@ -606,7 +608,7 @@ class PublicChatTest extends AiTestCase
 
         $conversation = AiConversation::query()->sole();
         $this->assertSame($lead->id, $conversation->lead_id);
-        Event::assertDispatchedTimes(\App\Events\LeadCreated::class, 1);
+        Event::assertDispatchedTimes(LeadCreated::class, 1);
 
         // Re-submitting does not create a second lead.
         $this->postJson($url, ['name' => 'Altcineva'] + $valid, $auth)->assertCreated()->assertJsonPath('reference', $lead->reference);
@@ -643,7 +645,7 @@ class PublicChatTest extends AiTestCase
         $this->assertSame([], $waiting->json('messages'));
         Http::assertSentCount(1);
 
-        app(\App\Services\Ai\PublicChat\HandoffService::class)->reply($conversation, $operator, 'Bună ziua, sunt colegul de la recepție.');
+        app(HandoffService::class)->reply($conversation, $operator, 'Bună ziua, sunt colegul de la recepție.');
 
         $poll = $this->getJson("/chat-asistent/conversatii/{$uuid}/mesaje?after={$lastId}", $auth)->assertOk();
         $this->assertSame('handed_off', $poll->json('status'));
@@ -652,7 +654,7 @@ class PublicChatTest extends AiTestCase
         $this->assertSame('Bună ziua, sunt colegul de la recepție.', $poll->json('messages.0.segments.0.value'));
         $this->assertStringNotContainsString((string) $operator->email, $poll->getContent());
 
-        app(\App\Services\Ai\PublicChat\HandoffService::class)->close($conversation, $operator);
+        app(HandoffService::class)->close($conversation, $operator);
         $this->postJson("/chat-asistent/conversatii/{$uuid}/mesaje", ['text' => 'încă ceva'], $auth)->assertStatus(409);
         $this->getJson("/chat-asistent/conversatii/{$uuid}/mesaje", $auth)->assertOk()->assertJsonPath('status', 'closed');
     }

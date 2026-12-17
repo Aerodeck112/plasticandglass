@@ -82,7 +82,8 @@
 }
 
 .pg-figure span {
-    max-width: 22ch;
+    flex: 1 1 12ch;
+    max-width: 30ch;
     font-stretch: var(--pg-wdth-data);
     font-weight: 650;
     line-height: 1.2;

@@ -2,6 +2,7 @@
 
 namespace App\Services\Ai\Crm;
 
+use App\Enums\LeadType;
 use App\Enums\QuoteStatus;
 use App\Models\Appointment;
 use App\Models\Claim;
@@ -33,7 +34,7 @@ class KpiCalculator
 
             $out['leads'] = [
                 'new' => $total,
-                'by_type' => $this->labelled((clone $leads)->selectRaw('type, COUNT(*) AS aggregate')->groupBy('type')->toBase()->pluck('aggregate', 'type')->all(), \App\Enums\LeadType::class),
+                'by_type' => $this->labelled((clone $leads)->selectRaw('type, COUNT(*) AS aggregate')->groupBy('type')->toBase()->pluck('aggregate', 'type')->all(), LeadType::class),
                 'by_source' => (clone $leads)->selectRaw("COALESCE(source, 'necunoscut') AS source_name, COUNT(*) AS aggregate")->groupBy('source_name')->toBase()->pluck('aggregate', 'source_name')->map(fn ($v) => (int) $v)->all(),
                 'contacted' => $contacted->count(),
                 'not_contacted' => $total - $contacted->count(),

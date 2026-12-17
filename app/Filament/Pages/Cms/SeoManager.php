@@ -15,6 +15,7 @@ use App\Models\Service;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -62,6 +63,7 @@ class SeoManager extends Page
         'area_served' => null,
         'aggregate_rating_enabled' => false,
         'llms_txt_enabled' => true,
+        'robots_extra_disallow' => [],
     ];
 
     protected static string|UnitEnum|null $navigationGroup = 'SEO';
@@ -298,6 +300,14 @@ class SeoManager extends Page
                             ->label('Publică fișierul /llms.txt')
                             ->helperText('Rezumat al site-ului pentru asistenți AI. Este o propunere de standard; nu garantează citirea de către vreun crawler.'),
                     ]),
+                    Section::make('robots.txt')->schema([
+                        TagsInput::make('robots_extra_disallow')
+                            ->label('Căi suplimentare blocate pentru roboți (Disallow)')
+                            ->placeholder('/cale + Enter')
+                            ->nestedRecursiveRules(['string', 'max:200', 'regex:#^/[\\w\\-./*?=$]*$#'])
+                            ->validationMessages(['*.regex' => 'Fiecare cale trebuie să înceapă cu „/” și să conțină doar litere, cifre și - _ . / * ? = $.'])
+                            ->helperText('Opțional. Zona de administrare și paginile private sunt deja blocate automat.'),
+                    ]),
                     Section::make('Verificarea proprietății')->schema([
                         TextInput::make('google_site_verification')->label('Cod Google Search Console')->maxLength(128)
                             ->regex('/^[A-Za-z0-9_\-]+$/')->validationMessages(['regex' => 'Introduceți doar codul (valoarea atributului content), fără eticheta <meta>.']),
@@ -324,7 +334,15 @@ class SeoManager extends Page
                     foreach (self::SETTINGS as $key => $default) {
                         $value = $data[$key] ?? null;
 
-                        settings()->set('seo.'.$key, is_bool($default) ? (bool) $value : (is_string($value) ? (trim($value) === '' ? null : ($key === 'title_suffix' ? $value : trim($value))) : $value));
+                        if (is_array($default)) {
+                            $value = array_values(array_unique(array_filter(array_map(fn ($item): string => trim((string) $item), (array) $value), fn (string $item): bool => $item !== '')));
+                        } elseif (is_bool($default)) {
+                            $value = (bool) $value;
+                        } elseif (is_string($value)) {
+                            $value = trim($value) === '' ? null : ($key === 'title_suffix' ? $value : trim($value));
+                        }
+
+                        settings()->set('seo.'.$key, $value);
                     }
 
                     audit('seo.settings_updated', null, ['keys' => array_keys(self::SETTINGS)]);

@@ -45,8 +45,8 @@ An unknown/missing icon falls back to a neutral marker. A CTA renders only when 
 | `services.faqs` | `[{"question": "…", "answer": "…"}]` (in addition, `Faq` rows with `service_id` are appended) |
 | `services.icon` | icon sprite name; fallback derived from `animation`, then a neutral marker |
 | `services.body`, `pages.body`, `posts.body`, `portfolio_items.body` | trusted admin HTML (rendered inside `.pg-prose`; `<script>`, `<style>`, `<iframe>`, event-handler and `style` attributes are stripped on output because of the CSP) |
-| `pages.blocks` | `[{"type": "steps"|"features"|"faq"|"cta"|"notice", "title": "…", "text": "…", "items": [{"title","text","icon"}] | [{"question","answer"}], "cta_label", "cta_url"}]` – rendered after `body` by every page template |
-| `company.schedule` | either a string (free text, line breaks kept) or `[{"days": "Luni–Vineri", "hours": "08:00–17:00"}]` / `{"Luni–Vineri": "08:00–17:00"}` |
+| `pages.blocks` | As stored by the CMS builder (`PageResource::blocksBuilder()`): `[{"type": "…", "data": {…}}]` with `text` (`heading`, `html`), `image` (`media_id`, `caption`), `cta` (`heading`, `text`, `button_label`, `button_url`), `faq` (`heading`, `items[{question, answer}]`), `gallery` (`heading`, `media_ids[]`). Rendered after `body` by every page template (`<x-site.blocks>`); unknown types are skipped; HTML is sanitised. |
+| `company.schedule` | As saved by the Company settings page: `{"monday": {"label": "Luni", "open": "08:00", "close": "17:00", "closed": false}, …}` (consecutive days with equal hours are merged for display: „Luni–Vineri 08:00–17:00”). Also accepted: a free-text string, `[{"days","hours"}]`, `{"Luni–Vineri": "08:00–17:00"}`. `company.schedule_note` is not displayed yet. |
 
 ## Page slugs with dedicated templates
 
@@ -59,3 +59,18 @@ or unpublished the route answers 404). Any other published `Page` is served by t
 `company.name, legal_name, cui, reg_com, phone, phone_alt, whatsapp, email, address, city, county, postal_code, schedule, maps_url,
 maps_embed_url, google_reviews_url, facebook_url, instagram_url, youtube_url, tiktok_url`, `site.tagline`.
 `maps_embed_url` and `google_reviews_url` are not in `DefaultSettingsSeeder::DEFAULTS` yet – `settings()` simply returns null for them.
+
+## Addendum (matches the CMS as built)
+
+- Item lists (`services.process_steps`, `services.benefits`, home-section `content.items`) accept
+  `{title, description}` (CMS shape) as well as `{title, text}`; `services.faqs` is `[{question, answer}]`.
+- `company.founded_on` (`YYYY-MM-DD`) drives the „Din 2002 / 24 de ani de activitate” figures (hero rail, workshop
+  section, About page). Nothing is shown when it is empty or in the future; the number is computed on every request.
+- Home portfolio grid shows 5 items (1 large + 4), or 3 (1 large + 2) when fewer than 5 are published, so the grid
+  never has holes; `content.limit` still caps the query (max 8).
+- The five fixed-URL pages (`despre-noi`, `reparatii-prin-asigurare`, `dosare-de-dauna`, `solutii-pentru-companii`,
+  `flote-auto`) return 404 until a **published** `Page` with that slug exists; their text comes from the CMS record.
+- Footer bottom line renders menu `footer-legal` when it has items (external links get `target="_blank"
+  rel="noopener"`), otherwise the published legal pages.
+- Preview of unpublished records: append `?preview=1` while signed in with `admin.access`, or use a signed URL.
+  The legal „Document în curs de validare” notice appears only in that preview.

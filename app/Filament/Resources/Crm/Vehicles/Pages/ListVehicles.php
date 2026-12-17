@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Crm\Vehicles\Pages;
 
 use App\Filament\Resources\Crm\Vehicles\VehicleResource;
+use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
 class ListVehicles extends ListRecords
@@ -11,6 +12,6 @@ class ListVehicles extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [\Filament\Actions\CreateAction::make()->label('Autovehicul nou')];
+        return [CreateAction::make()->label('Autovehicul nou')];
     }
 }

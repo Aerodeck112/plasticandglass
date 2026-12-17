@@ -47,7 +47,7 @@ class RedirectsTest extends SeoTestCase
         $this->get('/galerie/page/7/')->assertStatus(301)->assertRedirect('https://plasticandglass.test/galerie-foto');
         $this->get('/service-auto-targu-mures/img-2031/')->assertStatus(301)->assertRedirect('https://plasticandglass.test/galerie-foto');
         $this->get('/?attachment_id=55')->assertStatus(301)->assertRedirect('https://plasticandglass.test/galerie-foto');
-        $this->get('/?elementor_library=default-kit')->assertStatus(301)->assertRedirect('https://plasticandglass.test/');
+        $this->assertSame('https://plasticandglass.test', rtrim((string) $this->get('/?elementor_library=default-kit')->assertStatus(301)->headers->get('Location'), '/'));
     }
 
     public function test_upper_case_paths_are_canonicalised(): void

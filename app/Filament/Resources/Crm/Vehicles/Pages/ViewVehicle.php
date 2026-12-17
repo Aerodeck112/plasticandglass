@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Crm\Vehicles\Pages;
 
 use App\Filament\Resources\Crm\Vehicles\VehicleResource;
+use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 
 class ViewVehicle extends ViewRecord
@@ -11,6 +12,6 @@ class ViewVehicle extends ViewRecord
 
     protected function getHeaderActions(): array
     {
-        return [\Filament\Actions\EditAction::make()];
+        return [EditAction::make()];
     }
 }

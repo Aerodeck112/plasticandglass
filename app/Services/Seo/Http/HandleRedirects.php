@@ -47,6 +47,12 @@ class HandleRedirects
 
         $response = $next($request);
 
+        // Defence in depth: a stored redirect the resolver refused (foreign host, loop) must not be issued by a
+        // later fallback (the CMS catch-all also reads the `redirects` table).
+        if ($response->isRedirection() && $this->redirector->isRefusedStoredRedirect($request, (string) $response->headers->get('Location'))) {
+            abort(404);
+        }
+
         if ($response->getStatusCode() === 404) {
             $path = '/'.ltrim($request->path(), '/');
             $lower = SeoUrls::normalizePath($path);

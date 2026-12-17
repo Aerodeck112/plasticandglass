@@ -19,6 +19,7 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Validation\Rule;
 
 /**
  * Document types of a claim file and for which insurance types each one is mandatory (drives the checklist).
@@ -46,7 +47,7 @@ class ClaimDocumentTypeResource extends Resource
         return $schema->components([
             TextInput::make('name')->label('Denumire')->required()->maxLength(255),
             TextInput::make('key')->label('Cheie internă')->required()->maxLength(64)->alphaDash()->unique(ignoreRecord: true)->disabledOn('edit')
-                ->rule(\Illuminate\Validation\Rule::notIn(array_diff(AttachmentCategory::values(), ['registration', 'estimate'])))
+                ->rule(Rule::notIn(array_diff(AttachmentCategory::values(), ['registration', 'estimate'])))
                 ->helperText('Folosită drept categorie a fișierelor încărcate. Nu se poate schimba după creare.'),
             Textarea::make('description')->label('Descriere / indicații')->rows(2)->columnSpanFull(),
             CheckboxList::make('required_for')->label('Obligatoriu pentru')->options(InsuranceType::options())->columns(3)

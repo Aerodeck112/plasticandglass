@@ -27,6 +27,9 @@ const human = (value) => value.split('-').reverse().join('.');
 export function createValidator(form, config, conditions) {
     const messages = config.validation || {};
 
+    const summary = form.querySelector('[data-pg-summary]');
+    const list = summary?.querySelector('[data-pg-summary-list]');
+
     const check = (wrapper) => {
         if (wrapper.hidden || wrapper.closest('[hidden]:not([data-pg-step])')) return null;
 
@@ -109,6 +112,15 @@ export function createValidator(form, config, conditions) {
     const validate = (wrapper) => {
         const message = check(wrapper);
         show(wrapper, message);
+
+        // Keep the error summary honest: a corrected field leaves the list; an empty list hides the summary.
+        if (!message && summary && !summary.hidden) {
+            list.querySelectorAll('li').forEach((item) => {
+                if (item.dataset.field === wrapper.dataset.pgField) item.remove();
+            });
+            if (list.children.length === 0) summary.hidden = true;
+        }
+
         return message;
     };
 
@@ -117,9 +129,6 @@ export function createValidator(form, config, conditions) {
         Array.from(scope.querySelectorAll('[data-pg-field]'))
             .map((wrapper) => ({ wrapper, message: validate(wrapper) }))
             .filter((result) => result.message);
-
-    const summary = form.querySelector('[data-pg-summary]');
-    const list = summary?.querySelector('[data-pg-summary-list]');
 
     const focusTarget = (wrapper) =>
         ['chips', 'radio'].includes(wrapper.dataset.type)
@@ -137,6 +146,7 @@ export function createValidator(form, config, conditions) {
 
         invalid.forEach(({ wrapper, message }) => {
             const item = document.createElement('li');
+            item.dataset.field = wrapper.dataset.pgField;
             const link = document.createElement('a');
             link.href = `#${focusTarget(wrapper)?.id || wrapper.id || ''}`;
             link.textContent = message;

@@ -29,7 +29,7 @@ function enhance(form) {
 
     initUploads(form, config, {
         onChange: (wrapper) => {
-            if (wrapper.classList.contains('pg-field--invalid') && !wrapper.pgUpload.pending()) validator.validate(wrapper);
+            if ((wrapper.classList.contains('pg-field--invalid') || !form.querySelector('[data-pg-summary]').hidden) && !wrapper.pgUpload.pending() && wrapper.pgUpload.count() > 0) validator.validate(wrapper);
         },
         onFile: (wrapper, file) => ocr?.recognise(file),
     });

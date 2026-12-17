@@ -6,6 +6,7 @@ use App\Enums\LineItemType;
 use App\Enums\QuoteStatus;
 use App\Filament\Resources\Crm\Concerns\CrmForm;
 use App\Filament\Resources\Crm\Concerns\HasModuleAuthorization;
+use App\Filament\Resources\Crm\Leads\LeadResource;
 use App\Filament\Resources\Crm\Shared\AttachmentsPanel;
 use App\Filament\Resources\Crm\Shared\CommunicationsRelationManager;
 use App\Filament\Resources\Crm\Shared\NotesRelationManager;
@@ -187,7 +188,7 @@ class QuoteResource extends Resource
                 TextEntry::make('vehicle.label')->label('Autovehicul')->placeholder('–'),
                 TextEntry::make('lead.reference')->label('Lead')->placeholder('–')
                     ->url(fn (Quote $record): ?string => $record->lead && auth()->user()?->can('leads.view')
-                        ? \App\Filament\Resources\Crm\Leads\LeadResource::getUrl('view', ['record' => $record->lead]) : null),
+                        ? LeadResource::getUrl('view', ['record' => $record->lead]) : null),
                 TextEntry::make('creator.name')->label('Creată de')->placeholder('–'),
                 TextEntry::make('sent_at')->label('Trimisă la')->dateTime('d.m.Y H:i')->placeholder('Netrimisă'),
                 TextEntry::make('viewed_at')->label('Vizualizată la')->dateTime('d.m.Y H:i')->placeholder('–'),

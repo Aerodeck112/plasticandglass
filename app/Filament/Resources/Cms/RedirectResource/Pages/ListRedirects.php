@@ -54,7 +54,7 @@ class ListRedirects extends ListRecords
                 ->visible(fn (): bool => is_file(RedirectImporter::auditMapPath())
                     && RedirectResource::userCan('create') && RedirectResource::userCan('update'))
                 ->requiresConfirmation()
-                ->modalDescription('Se importă migration/legacy-site/URL_REDIRECT_MAP.csv (coloanele old_path, proposed_new_path, redirect_type). Liniile fără redirect („none”) sunt sărite; redirecturile existente cu aceeași cale veche sunt actualizate.')
+                ->modalDescription('Se importă harta pregătită la auditul vechiului site (migration/legacy-site/URL_REDIRECT_MAP.csv sau, în lipsa ei, resources/content/redirects.csv; coloanele old_path, proposed_new_path, redirect_type). Liniile fără redirect („none”) sunt sărite; redirecturile existente cu aceeași cale veche sunt actualizate.')
                 ->action(function (RedirectImporter $importer): void {
                     abort_unless(RedirectResource::userCan('create') && RedirectResource::userCan('update'), 403);
 

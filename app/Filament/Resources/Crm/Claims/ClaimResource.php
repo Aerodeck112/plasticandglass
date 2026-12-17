@@ -7,6 +7,7 @@ use App\Enums\DocumentExtractionStatus;
 use App\Enums\InsuranceType;
 use App\Filament\Resources\Crm\Concerns\CrmForm;
 use App\Filament\Resources\Crm\Concerns\HasModuleAuthorization;
+use App\Filament\Resources\Crm\Customers\CustomerResource;
 use App\Filament\Resources\Crm\Shared\AttachmentsPanel;
 use App\Filament\Resources\Crm\Shared\CommunicationsRelationManager;
 use App\Filament\Resources\Crm\Shared\NotesRelationManager;
@@ -186,7 +187,7 @@ class ClaimResource extends Resource
             Section::make('Client și autovehicul')->columns(4)->schema([
                 TextEntry::make('customer.display_name')->label('Client')->placeholder('–')
                     ->url(fn (Claim $record): ?string => $record->customer && auth()->user()?->can('customers.view')
-                        ? \App\Filament\Resources\Crm\Customers\CustomerResource::getUrl('view', ['record' => $record->customer]) : null),
+                        ? CustomerResource::getUrl('view', ['record' => $record->customer]) : null),
                 TextEntry::make('customer.phone')->label('Telefon')->placeholder('–'),
                 TextEntry::make('vehicle.label')->label('Autovehicul')->placeholder('–'),
                 TextEntry::make('vehicle.plate')->label('Nr. înmatriculare')->placeholder('–'),

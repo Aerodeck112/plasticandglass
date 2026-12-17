@@ -302,7 +302,21 @@ class SeoService
             }
 
             if (! empty($options['breadcrumbs']) && is_iterable($options['breadcrumbs'])) {
-                $nodes[] = $this->schema->breadcrumbs(collect($options['breadcrumbs'])->all());
+                // The layout passes the trail without the home item (it prints "Acasă" itself): mirror that here.
+                $crumbs = array_values(array_map(fn ($crumb): array => (array) $crumb, collect($options['breadcrumbs'])->all()));
+                $firstUrl = $crumbs[0]['url'] ?? $crumbs[0]['href'] ?? null;
+
+                if ($type !== 'home' && ! in_array($firstUrl, ['/', SeoUrls::absolute('/')], true)) {
+                    array_unshift($crumbs, ['label' => __('seo.home'), 'url' => '/']);
+                }
+
+                $last = count($crumbs) - 1;
+
+                if (blank($crumbs[$last]['url'] ?? $crumbs[$last]['href'] ?? null)) {
+                    $crumbs[$last]['url'] = $canonical;
+                }
+
+                $nodes[] = $this->schema->breadcrumbs($crumbs);
             }
         } catch (Throwable $exception) {
             report($exception);

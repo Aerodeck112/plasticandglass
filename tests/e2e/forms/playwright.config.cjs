@@ -12,7 +12,7 @@ module.exports = defineConfig({
     expect: { timeout: 15000 },
     reporter: [['list']],
     use: {
-        baseURL: process.env.E2E_BASE_URL || 'http://127.0.0.1:8137',
+        baseURL: process.env.E2E_BASE_URL || 'http://127.0.0.1:8419',
         locale: 'ro-RO',
         timezoneId: 'Europe/Bucharest',
         trace: 'off',

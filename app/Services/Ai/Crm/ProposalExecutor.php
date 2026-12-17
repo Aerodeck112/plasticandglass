@@ -14,6 +14,7 @@ use App\Models\Post;
 use App\Models\Quote;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -32,7 +33,7 @@ class ProposalExecutor
     ];
 
     /**
-     * @return array{type: string, label: string, record: \Illuminate\Database\Eloquent\Model}
+     * @return array{type: string, label: string, record: Model}
      */
     public function confirm(User $user, AiConversation $conversation, string $proposalId): array
     {

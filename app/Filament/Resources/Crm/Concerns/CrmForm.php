@@ -8,6 +8,7 @@ use App\Models\Vehicle;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Database\Eloquent\Builder;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Reusable form pieces of the CRM resources (customer / vehicle / user pickers).
@@ -80,7 +81,7 @@ class CrmForm
     }
 
     /** Streams rows as a UTF-8 CSV (with BOM, `;` separator – opens correctly in Excel with Romanian locale). */
-    public static function csv(string $filename, array $header, iterable $rows): \Symfony\Component\HttpFoundation\StreamedResponse
+    public static function csv(string $filename, array $header, iterable $rows): StreamedResponse
     {
         return response()->streamDownload(function () use ($header, $rows): void {
             $out = fopen('php://output', 'w');

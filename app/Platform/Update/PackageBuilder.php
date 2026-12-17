@@ -104,6 +104,13 @@ class PackageBuilder
                 throw new RuntimeException('composer install --no-dev a eșuat: '.trim($process->getErrorOutput() ?: $process->getOutput()));
             }
 
+            // Source installs (git clones) and CI metadata must never ship: they multiply the package size.
+            $pruned = $this->pruneVendor($stagingDir.'/vendor');
+
+            if ($pruned > 0) {
+                $this->log("Curățare vendor: {$pruned} directoare VCS/CI eliminate.");
+            }
+
             // Package discovery normally runs as a Composer script; do it explicitly, without dev packages.
             $discover = new Process([PHP_BINARY, 'artisan', 'package:discover', '--ansi'], $stagingDir, ['APP_KEY' => 'base64:'.base64_encode(random_bytes(32)), 'APP_ENV' => 'production', 'DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => ':memory:', 'CACHE_STORE' => 'array', 'SESSION_DRIVER' => 'array'], null, 300);
             $discover->run();
@@ -314,6 +321,61 @@ class PackageBuilder
         }
 
         return '';
+    }
+
+    /**
+     * Remove version-control and CI directories from an installed vendor tree. Returns the number removed.
+     */
+    public function pruneVendor(string $vendorDir): int
+    {
+        if (! is_dir($vendorDir)) {
+            return 0;
+        }
+
+        $targets = [];
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveCallbackFilterIterator(
+                new \RecursiveDirectoryIterator($vendorDir, \FilesystemIterator::SKIP_DOTS),
+                function (\SplFileInfo $item) use (&$targets): bool {
+                    if (! $item->isDir() || $item->isLink()) {
+                        return false;
+                    }
+
+                    if (in_array($item->getFilename(), ['.git', '.github', '.svn', '.hg'], true)) {
+                        $targets[] = $item->getPathname();
+
+                        return false; // do not descend
+                    }
+
+                    return true;
+                },
+            ),
+            \RecursiveIteratorIterator::SELF_FIRST,
+        );
+
+        foreach ($iterator as $unused) {
+            // walking only; matches are collected by the filter
+        }
+
+        foreach ($targets as $dir) {
+            $this->removeTree($dir);
+        }
+
+        return count($targets);
+    }
+
+    protected function removeTree(string $dir): void
+    {
+        foreach (scandir($dir) ?: [] as $entry) {
+            if ($entry === '.' || $entry === '..') {
+                continue;
+            }
+
+            $path = $dir.'/'.$entry;
+            is_dir($path) && ! is_link($path) ? $this->removeTree($path) : @unlink($path);
+        }
+
+        @rmdir($dir);
     }
 
     protected function copyTree(string $source, string $destination, string $relative): void

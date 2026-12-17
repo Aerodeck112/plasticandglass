@@ -7,7 +7,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 WORK="${E2E_WORKDIR:-${TMPDIR:-/tmp}/pg-forms-e2e}"
-PORT="${E2E_PORT:-8137}"
+PORT="${E2E_PORT:-8419}"
 export E2E_BASE_URL="http://127.0.0.1:${PORT}"
 export E2E_DB="${WORK}/forms-e2e.sqlite"
 export E2E_WORKDIR="${WORK}"
@@ -23,7 +23,7 @@ rm -f "${E2E_DB}"
 touch "${E2E_DB}"
 DB_DATABASE="${E2E_DB}" php artisan migrate --seed --force >"${WORK}/migrate.log" 2>&1
 
-DB_DATABASE="${E2E_DB}" APP_URL="${E2E_BASE_URL}" QUEUE_CONNECTION=sync MAIL_MAILER=log \
+DB_DATABASE="${E2E_DB}" APP_URL="${E2E_BASE_URL}" QUEUE_CONNECTION=sync MAIL_MAILER=log PLATFORM_ENFORCE_INSTALL=false \
     php artisan serve --host=127.0.0.1 --port="${PORT}" >"${WORK}/serve.log" 2>&1 &
 SERVER_PID=$!
 trap 'kill "${SERVER_PID}" 2>/dev/null || true' EXIT

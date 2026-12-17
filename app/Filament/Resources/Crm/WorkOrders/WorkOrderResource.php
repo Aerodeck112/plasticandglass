@@ -6,6 +6,7 @@ use App\Enums\LineItemType;
 use App\Enums\WorkOrderStatus;
 use App\Filament\Resources\Crm\Concerns\CrmForm;
 use App\Filament\Resources\Crm\Concerns\HasModuleAuthorization;
+use App\Filament\Resources\Crm\Quotes\QuoteResource;
 use App\Filament\Resources\Crm\Shared\AttachmentsPanel;
 use App\Filament\Resources\Crm\Shared\CommunicationsRelationManager;
 use App\Filament\Resources\Crm\Shared\NotesRelationManager;
@@ -110,7 +111,7 @@ class WorkOrderResource extends Resource
                 TextEntry::make('department.name')->label('Departament')->placeholder('–'),
                 TextEntry::make('quote.number')->label('Ofertă')->placeholder('–')
                     ->url(fn (WorkOrder $record): ?string => $record->quote && auth()->user()?->can('quotes.view')
-                        ? \App\Filament\Resources\Crm\Quotes\QuoteResource::getUrl('view', ['record' => $record->quote]) : null),
+                        ? QuoteResource::getUrl('view', ['record' => $record->quote]) : null),
                 TextEntry::make('claim.number')->label('Dosar daună')->placeholder('–'),
                 TextEntry::make('estimated_completion_at')->label('Termen estimat')->dateTime('d.m.Y H:i')->placeholder('–')
                     ->color(fn (WorkOrder $record): ?string => $record->estimated_completion_at?->isPast() && $record->completed_at === null ? 'danger' : null),

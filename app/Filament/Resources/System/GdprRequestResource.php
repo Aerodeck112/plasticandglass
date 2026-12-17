@@ -9,6 +9,7 @@ use App\Models\GdprRequest;
 use App\Services\Gdpr\PersonalDataExporter;
 use BackedEnum;
 use Filament\Actions\ViewAction;
+use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -23,6 +24,7 @@ use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\HtmlString;
 
 /**
@@ -193,7 +195,7 @@ class GdprRequestResource extends SystemResource
                 e(route('gdpr.exports.download', ['export' => $meta['id']])),
                 e($meta['filename']),
                 e(number_format(((int) $meta['size']) / 1024, 1, ',', '.').' KB'),
-                e(\Illuminate\Support\Carbon::parse($meta['expires_at'])->timezone(config('app.timezone'))->format('d.m.Y H:i')),
+                e(Carbon::parse($meta['expires_at'])->timezone(config('app.timezone'))->format('d.m.Y H:i')),
             );
         }
 
@@ -211,7 +213,7 @@ class GdprRequestResource extends SystemResource
         }
 
         try {
-            $resource = \Filament\Facades\Filament::getModelResource($customer);
+            $resource = Filament::getModelResource($customer);
 
             if ($resource && $resource::hasPage('edit') && $resource::canEdit($customer)) {
                 return $resource::getUrl('edit', ['record' => $customer]);

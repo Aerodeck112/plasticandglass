@@ -18,7 +18,7 @@
                 <button class="pg-btn pg-btn--ghost pg-btn--sm" type="button" data-pg-print hidden>{{ __('site.legal.print') }}</button>
                 @php $legal = collect($site->legalLinks())->reject(fn ($l) => $l['external'] ?? false); @endphp
                 @if ($legal->count() > 1)
-                    <nav aria-label="{{ __('site.footer.legal') }}">
+                    <nav aria-label="{{ __('site.legal.other_documents') }}">
                         <p class="pg-footer__subtitle">{{ __('site.footer.legal') }}</p>
                         <ul class="pg-legal__links">
                             @foreach ($legal as $link)

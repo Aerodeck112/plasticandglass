@@ -4,6 +4,7 @@ namespace App\Filament\Pages\Crm;
 
 use App\Services\Crm\Api\ApiToken;
 use App\Support\Permissions;
+use Carbon\CarbonImmutable;
 use Filament\Actions\Action;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\DatePicker;
@@ -118,7 +119,7 @@ class ApiTokens extends Page implements HasTable
                         }
 
                         [$token, $plain] = ApiToken::issue($user, $data['name'], $abilities,
-                            filled($data['expires_at'] ?? null) ? \Carbon\CarbonImmutable::parse($data['expires_at'])->endOfDay() : null);
+                            filled($data['expires_at'] ?? null) ? CarbonImmutable::parse($data['expires_at'])->endOfDay() : null);
 
                         audit('api_token.created', null, ['token_id' => $token->getKey(), 'name' => $token->name, 'abilities' => $abilities]);
                         $this->plainToken = $plain;

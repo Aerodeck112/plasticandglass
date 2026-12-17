@@ -15,6 +15,8 @@ for (const width of widths) {
         await page.goto(BASE + path, { waitUntil: 'networkidle' });
         await hideOverlays(page);
         await settle(page);
+        // A sticky header is painted mid-page in stitched full-page captures: pin it to the top for the picture.
+        await page.evaluate(() => document.querySelectorAll('.pg-header').forEach((el) => el.style.setProperty('position', 'static')));
         await page.screenshot({ path: `${out}/${slug(path)}-${width}.jpg`, fullPage: true, type: 'jpeg', quality: 72 });
     }
     await context.close();

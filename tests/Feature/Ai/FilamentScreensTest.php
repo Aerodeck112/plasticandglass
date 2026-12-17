@@ -21,7 +21,12 @@ use App\Models\AuditLog;
 use App\Models\Faq;
 use App\Models\Lead;
 use App\Models\Service;
+use App\Services\Ai\AiManager;
 use App\Services\Ai\AiSettings;
+use App\Services\Ai\Knowledge\KnowledgeRetriever;
+use App\Services\Ai\PublicChat\FormLinks;
+use Database\Seeders\AiKnowledgeSeeder;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 
@@ -155,8 +160,8 @@ class FilamentScreensTest extends AiTestCase
 
     public function test_seeder_adds_only_unpublished_generic_entries_marked_for_review(): void
     {
-        $this->seed(\Database\Seeders\AiKnowledgeSeeder::class);
-        $this->seed(\Database\Seeders\AiKnowledgeSeeder::class); // idempotent
+        $this->seed(AiKnowledgeSeeder::class);
+        $this->seed(AiKnowledgeSeeder::class); // idempotent
 
         $entries = AiKnowledgeEntry::query()->get();
         $this->assertCount(4, $entries);
@@ -172,7 +177,7 @@ class FilamentScreensTest extends AiTestCase
         }
 
         // Unpublished → not used by the assistant until someone reviews and publishes them.
-        $this->assertSame([], app(\App\Services\Ai\Knowledge\KnowledgeRetriever::class)->search('parbriz fisurat reparare'));
+        $this->assertSame([], app(KnowledgeRetriever::class)->search('parbriz fisurat reparare'));
     }
 
     // ----- conversations / handoff -----------------------------------------------------------------------------
@@ -344,7 +349,7 @@ class FilamentScreensTest extends AiTestCase
         $this->assertSame(['daily_tokens' => 2000.0, 'daily_cost' => null, 'monthly_tokens' => null, 'monthly_cost' => 3.0], $settings->featureBudget('public_assistant'));
         $this->assertSame([$recipient->id], settings('ai.handoff_recipients'));
         $this->assertSame(['quote' => '/cerere-oferta', 'claim' => null, 'appointment' => '/programari', 'contact' => '/contact'], settings('ai.intent_urls'));
-        $this->assertSame(['quote', 'appointment', 'contact'], array_keys(app(\App\Services\Ai\PublicChat\FormLinks::class)->all()));
+        $this->assertSame(['quote', 'appointment', 'contact'], array_keys(app(FormLinks::class)->all()));
 
         // Audit holds key names only.
         $audit = AuditLog::query()->where('action', 'ai.settings_updated')->latest('id')->first();
@@ -376,7 +381,7 @@ class FilamentScreensTest extends AiTestCase
 
         // Works with the master switch still off.
         $this->configureAi(['ai.enabled' => false]);
-        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::swap(new Factory);
         Http::preventStrayRequests();
         $this->fakeAnthropic($this->anthropicBody('OK', 'end_turn', 12, 3));
 
@@ -387,7 +392,7 @@ class FilamentScreensTest extends AiTestCase
         $this->assertSame($admin->id, $log->user_id);
 
         // Failure: the notification carries a category, never the key.
-        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::swap(new Factory);
         Http::preventStrayRequests();
         Http::fake(['api.anthropic.com/*' => Http::response(['error' => ['type' => 'authentication_error', 'message' => 'bad key '.self::KEY]], 401)]);
         $component = Livewire::test(AiSettingsPage::class)->callAction('testConnection')->assertNotified();
@@ -396,7 +401,7 @@ class FilamentScreensTest extends AiTestCase
 
         Livewire::test(AiSettingsPage::class)->callAction('removeKey')->assertNotified();
         $this->assertNull(app(AiSettings::class)->apiKey());
-        $this->assertFalse(app(\App\Services\Ai\AiManager::class)->hasCredentials());
+        $this->assertFalse(app(AiManager::class)->hasCredentials());
     }
 
     // ----- widget partial --------------------------------------------------------------------------------------

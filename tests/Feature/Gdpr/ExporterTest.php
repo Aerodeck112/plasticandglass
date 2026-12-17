@@ -110,22 +110,41 @@ class ExporterTest extends GdprTestCase
         $customer = $this->buildSubject();
         $exporter = app(PersonalDataExporter::class);
         $old = $exporter->export($customer, null, $this->admin);
-
-        $this->travel(PersonalDataExporter::RETENTION_DAYS + 1)->days();
         $fresh = $exporter->export($customer, null, $this->admin);
+        $disk = Storage::disk('private');
+
+        // Age the first archive past its retention (its expiry is stored in the meta.json sidecar).
+        $metaPath = dirname($old['path']).'/meta.json';
+        $meta = json_decode((string) $disk->get($metaPath), true);
+        $meta['expires_at'] = now()->subMinute()->toIso8601String();
+        $disk->put($metaPath, (string) json_encode($meta));
 
         $this->assertNull($exporter->find($old['id']));
-        $this->actingAs($this->admin)->get(route('gdpr.exports.download', ['export' => $old['id']]))->assertNotFound();
+        $this->assertNotNull($exporter->find($fresh['id']));
 
         $this->assertSame(1, $exporter->purgeExpired(dryRun: true));
-        Storage::disk('private')->assertExists($old['path']);
+        $disk->assertExists($old['path']);
 
         $this->assertSame(1, $exporter->purgeExpired());
-        Storage::disk('private')->assertMissing($old['path']);
-        Storage::disk('private')->assertExists($fresh['path']);
+        $disk->assertMissing($old['path']);
+        $disk->assertExists($fresh['path']);
+        $this->actingAs($this->admin)->get(route('gdpr.exports.download', ['export' => $old['id']]))->assertNotFound();
 
         $this->artisan('gdpr:purge-exports', ['--all' => true])->assertSuccessful();
-        Storage::disk('private')->assertMissing($fresh['path']);
+        $disk->assertMissing($fresh['path']);
+    }
+
+    public function test_exports_expire_after_the_retention_period(): void
+    {
+        $customer = $this->buildSubject();
+        $exporter = app(PersonalDataExporter::class);
+        $meta = $exporter->export($customer, null, $this->admin);
+
+        $this->travel(PersonalDataExporter::RETENTION_DAYS - 1)->days();
+        $this->assertNotNull($exporter->find($meta['id']));
+
+        $this->travel(2)->days();
+        $this->assertNull($exporter->find($meta['id']));
     }
 
     public function test_export_by_email_only_works_without_a_customer_record(): void

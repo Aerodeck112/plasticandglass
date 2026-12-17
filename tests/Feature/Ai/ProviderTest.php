@@ -11,6 +11,7 @@ use App\Services\Ai\Providers\OpenAiCompatibleProvider;
 use App\Services\Ai\Providers\ProviderException;
 use App\Services\Ai\Providers\ProviderResponse;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -209,7 +210,7 @@ class ProviderTest extends AiTestCase
         $this->assertSame('provider_error:provider_unavailable', $result->errorCode);
         Http::assertSentCount(2);
 
-        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::swap(new Factory);
         Http::preventStrayRequests();
         Http::fake(['api.anthropic.com/*' => Http::response(['error' => ['type' => 'invalid_request_error']], 400)]);
         $result = app(AiManager::class)->generate(AiFeature::ADMIN_ASSISTANT, 's', 'u', ['user_id' => null]);

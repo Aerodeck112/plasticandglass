@@ -8,6 +8,7 @@ use App\Support\Permissions;
 use App\Support\Settings;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\TagsInput;
+use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Section;
 
 /**
@@ -116,6 +117,6 @@ class NotificationSettings extends SettingsPage
 
         $this->form->fill($this->loadState());
 
-        \Filament\Notifications\Notification::make()->success()->title(__('system.settings.saved'))->send();
+        Notification::make()->success()->title(__('system.settings.saved'))->send();
     }
 }

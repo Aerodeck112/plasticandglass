@@ -192,7 +192,7 @@ class GdprRequestFlowTest extends GdprTestCase
         $plain = basename(parse_url($url, PHP_URL_PATH));
 
         // Wrong token / wrong reference.
-        $this->get(route('gdpr.verify', ['reference' => $request->reference, 'token' => str_repeat('x', strlen($plain))]))->assertSee('Link invalid');
+        $this->get(route('gdpr.verify', ['reference' => $request->reference, 'token' => Tokens::hash('alt-token')]))->assertSee('Link invalid');
         $this->get(route('gdpr.verify', ['reference' => 'PG-R-0000-000000', 'token' => $plain]))->assertSee('Link invalid');
         $this->assertNull($request->fresh()->verified_at);
 
@@ -253,7 +253,7 @@ class GdprRequestFlowTest extends GdprTestCase
         $this->actingAs($this->admin);
 
         Livewire::test(CreateGdprRequest::class)
-            ->fillForm(['type' => 'rectification', 'requester_name' => 'Ortansa Zamfirescu', 'email' => 'ortansa.zamfirescu@example.test', 'details' => 'Cerere depusă la sediu.'])
+            ->fillForm(['type' => 'rectification', 'requester_name' => 'Ortansa Zamfirescu', 'email' => 'ortansa.zamfirescu@example.test', 'details' => 'Cerere depusă la sediu.', 'send_verification' => false])
             ->call('create')
             ->assertHasNoFormErrors();
 
@@ -291,7 +291,7 @@ class GdprRequestFlowTest extends GdprTestCase
         Mail::assertSent(GdprVerificationMail::class);
 
         $page->callAction('markVerified', ['method' => ''])->assertHasActionErrors(['method']);
-        $page->callAction('markVerified', ['method' => 'Prezentat personal la sediu cu CI.'])->assertHasNoActionErrors();
+        Livewire::test(ViewGdprRequest::class, ['record' => $request->getRouteKey()])->callAction('markVerified', ['method' => 'Prezentat personal la sediu cu CI.'])->assertHasNoActionErrors();
 
         $request->refresh();
         $this->assertSame(GdprRequestStatus::InProgress, $request->status);
@@ -320,7 +320,7 @@ class GdprRequestFlowTest extends GdprTestCase
             ->assertSee(route('gdpr.exports.download', ['export' => $exports[0]['id']]), false);
 
         $page->callAction('complete', ['resolution' => ''])->assertHasActionErrors(['resolution']);
-        $page->callAction('complete', ['resolution' => 'Arhiva a fost predată personal.', 'notify' => true])->assertHasNoActionErrors();
+        Livewire::test(ViewGdprRequest::class, ['record' => $request->getRouteKey()])->callAction('complete', ['resolution' => 'Arhiva a fost predată personal.', 'notify' => true])->assertHasNoActionErrors();
 
         $request->refresh();
         $this->assertSame(GdprRequestStatus::Completed, $request->status);
@@ -351,7 +351,8 @@ class GdprRequestFlowTest extends GdprTestCase
         $page->callAction('anonymize', ['confirmation' => 'da'])->assertHasActionErrors(['confirmation']);
         $this->assertFalse($customer->fresh()->isAnonymized());
 
-        $page->callAction('anonymize', ['confirmation' => 'ANONIMIZEAZA'])->assertHasNoActionErrors();
+        Livewire::test(ViewGdprRequest::class, ['record' => $request->getRouteKey()])
+            ->callAction('anonymize', ['confirmation' => 'ANONIMIZEAZA'])->assertHasNoActionErrors();
 
         $this->assertTrue($customer->fresh()->isAnonymized());
         $request->refresh();
@@ -383,8 +384,9 @@ class GdprRequestFlowTest extends GdprTestCase
         $this->assertFalse($customer->fresh()->isAnonymized());
         $this->assertSame(GdprRequestStatus::InProgress, $request->fresh()->status);
 
-        $page->callAction('anonymize', ['confirmation' => 'ANONIMIZEAZA', 'force' => true, 'reason' => ''])->assertHasActionErrors(['reason']);
-        $page->callAction('anonymize', ['confirmation' => 'ANONIMIZEAZA', 'force' => true, 'reason' => 'Cerere expresă a clientului.'])->assertHasNoActionErrors();
+        $fresh = fn () => Livewire::test(ViewGdprRequest::class, ['record' => $request->getRouteKey()]);
+        $fresh()->callAction('anonymize', ['confirmation' => 'ANONIMIZEAZA', 'force' => true, 'reason' => ''])->assertHasActionErrors(['reason']);
+        $fresh()->callAction('anonymize', ['confirmation' => 'ANONIMIZEAZA', 'force' => true, 'reason' => 'Cerere expresă a clientului.'])->assertHasNoActionErrors();
 
         $this->assertTrue($customer->fresh()->isAnonymized());
         $this->assertSame(GdprRequestStatus::Completed, $request->fresh()->status);

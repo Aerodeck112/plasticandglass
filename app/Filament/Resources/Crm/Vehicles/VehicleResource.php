@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Crm\Vehicles;
 
 use App\Filament\Resources\Crm\Concerns\CrmForm;
 use App\Filament\Resources\Crm\Concerns\HasModuleAuthorization;
+use App\Filament\Resources\Crm\Customers\CustomerResource;
 use App\Filament\Resources\Crm\Shared\AttachmentsPanel;
 use App\Filament\Resources\Crm\Shared\NotesRelationManager;
 use App\Models\Vehicle;
@@ -13,6 +14,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Livewire;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -21,6 +23,8 @@ use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Collection;
 
 class VehicleResource extends Resource
 {
@@ -50,7 +54,7 @@ class VehicleResource extends Resource
         return 'vehicles';
     }
 
-    /** @return array<int, \Filament\Schemas\Components\Component> */
+    /** @return array<int, Component> */
     public static function vehicleFields(): array
     {
         return [
@@ -59,7 +63,7 @@ class VehicleResource extends Resource
                 ->helperText('Se salvează normalizat: majuscule, fără spații sau cratime (ex. B123ABC).'),
             TextInput::make('vin')->label('Serie șasiu (VIN)')->maxLength(32)
                 ->dehydrateStateUsing(fn (?string $state): ?string => Vehicle::normalizeVin($state))
-                ->rule(fn (?\Illuminate\Database\Eloquent\Model $record) => function (string $attribute, $value, \Closure $fail) use ($record): void {
+                ->rule(fn (?Model $record) => function (string $attribute, $value, \Closure $fail) use ($record): void {
                     $vin = Vehicle::normalizeVin((string) $value);
                     if ($vin === null) {
                         return;
@@ -112,7 +116,7 @@ class VehicleResource extends Resource
                 TextEntry::make('mileage')->label('Kilometraj')->placeholder('–')->formatStateUsing(fn ($state): string => number_format((int) $state, 0, ',', '.').' km'),
                 TextEntry::make('customer.display_name')->label('Proprietar')->placeholder('–')
                     ->url(fn (Vehicle $record): ?string => $record->customer && auth()->user()?->can('customers.view')
-                        ? \App\Filament\Resources\Crm\Customers\CustomerResource::getUrl('view', ['record' => $record->customer]) : null),
+                        ? CustomerResource::getUrl('view', ['record' => $record->customer]) : null),
                 TextEntry::make('notes')->label('Observații')->placeholder('–')->columnSpan(2),
             ]),
             Livewire::make(AttachmentsPanel::class, ['heading' => 'Fotografii și documente'])->key('vehicle-attachments')->columnSpanFull(),
@@ -141,7 +145,7 @@ class VehicleResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->withoutGlobalScopes([\Illuminate\Database\Eloquent\SoftDeletingScope::class]);
+        return parent::getEloquentQuery()->withoutGlobalScopes([SoftDeletingScope::class]);
     }
 
     public static function getRelations(): array
@@ -167,7 +171,7 @@ class VehicleResource extends Resource
         return ['plate', 'vin', 'make', 'model'];
     }
 
-    public static function getGlobalSearchResults(string $search): \Illuminate\Support\Collection
+    public static function getGlobalSearchResults(string $search): Collection
     {
         // plates / VINs are stored normalised – fall back to the normalised form ("B 123 ABC" finds B123ABC)
         $results = parent::getGlobalSearchResults($search);

@@ -96,7 +96,7 @@
 
             <div class="pg-header__actions">
                 @if ($tel = $site->telHref())
-                    <a class="pg-header__phone" href="{{ $tel }}" data-track="phone_click" data-track-location="header">
+                    <a class="pg-header__phone" href="{{ $tel }}" aria-label="{{ __('site.contact.call') }} {{ $site->company('phone') }}" data-track="phone_click" data-track-location="header">
                         <x-site.icon name="phone" />
                         <span class="pg-header__phone-text"><span class="pg-visually-hidden">{{ __('site.contact.call') }} </span>{{ $site->company('phone') }}</span>
                     </a>

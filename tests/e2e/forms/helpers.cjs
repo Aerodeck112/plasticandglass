@@ -20,11 +20,11 @@ async function renderImage(browser, name, html, size = { width: 1200, height: 80
 }
 
 /** A synthetic "registration document": invented plate and VIN in large print. Not a real document. */
-const registrationDocument = (browser, plate = 'B 123 ABC', vin = 'WVWZZZ1JZXW000001') =>
+const registrationDocument = (browser, plate = 'B 123 ABC', vin = 'WVWZZZ3CZ8E234567') =>
     renderImage(
         browser,
-        `talon-sintetic-${plate.replace(/\s+/g, '')}.png`,
-        `<div style="padding:60px;font-size:64px;line-height:1.7;letter-spacing:4px;color:#000">
+        `talon-sintetic-${plate.replace(/\s+/g, '')}-${vin}.png`,
+        `<div style="padding:60px;font-size:64px;line-height:1.7;letter-spacing:1px;color:#000">
             <div>DOCUMENT DE TEST</div><div>${plate}</div><div>${vin}</div></div>`,
     );
 

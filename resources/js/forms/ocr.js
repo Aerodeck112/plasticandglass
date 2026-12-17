@@ -13,7 +13,13 @@ export function extract(text) {
         .split(/[^A-Z0-9]+/)
         .filter(Boolean);
 
-    const vin = words.find((word) => VIN.test(word)) || null;
+    // A VIN never contains I, O or Q, so those OCR look-alikes in a 17-character token can only be 1 / 0.
+    // (Intentional improvement over the legacy rule, which simply discarded such tokens.)
+    const vin =
+        words
+            .filter((word) => word.length === 17)
+            .map((word) => word.replace(/[OQ]/g, '0').replace(/I/g, '1'))
+            .find((word) => VIN.test(word) && /\d/.test(word)) || null;
     let plate = null;
 
     for (let i = 0; i < words.length && !plate; i += 1) {
@@ -103,7 +109,8 @@ export function initOcr(form, config) {
         let text;
         try {
             if (!worker) {
-                const { createWorker } = await import('tesseract.js/dist/tesseract.esm.min.js');
+                const library = await import('tesseract.js/dist/tesseract.esm.min.js');
+                const createWorker = library.createWorker || library.default?.createWorker;
                 worker = await createWorker('eng', 1, {
                     workerPath: `${base}/worker.min.js`,
                     corePath: base,
@@ -117,7 +124,8 @@ export function initOcr(form, config) {
                     },
                 });
             }
-        } catch {
+        } catch (error) {
+            console.warn('[pg-forms] OCR unavailable:', error?.message || error);
             worker = null;
             if (current === run) say(messages.unavailable, 'unavailable');
             return;

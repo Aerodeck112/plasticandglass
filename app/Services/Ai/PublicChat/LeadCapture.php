@@ -7,11 +7,13 @@ use App\Enums\CommunicationChannel;
 use App\Enums\CommunicationDirection;
 use App\Enums\ConsentType;
 use App\Enums\LeadType;
+use App\Events\LeadCreated;
 use App\Models\AiConversation;
 use App\Models\Communication;
 use App\Models\ConsentLog;
 use App\Models\Customer;
 use App\Models\Lead;
+use App\Services\Gdpr\ConsentRecorder;
 use App\Support\Tokens;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -78,9 +80,9 @@ class LeadCapture
 
         $this->recordConsent($lead, $email, $ip, $userAgent);
 
-        if (class_exists(\App\Events\LeadCreated::class)) {
+        if (class_exists(LeadCreated::class)) {
             try {
-                event(new \App\Events\LeadCreated($lead));
+                event(new LeadCreated($lead));
             } catch (Throwable $e) {
                 report($e);
             }
@@ -129,8 +131,8 @@ class LeadCapture
     {
         try {
             // Shared GDPR recorder (policy version, hashed IP and user agent of the current request).
-            if (class_exists(\App\Services\Gdpr\ConsentRecorder::class)) {
-                app(\App\Services\Gdpr\ConsentRecorder::class)->record(ConsentType::ProcessingNotice, true, $lead, $email, self::SOURCE);
+            if (class_exists(ConsentRecorder::class)) {
+                app(ConsentRecorder::class)->record(ConsentType::ProcessingNotice, true, $lead, $email, self::SOURCE);
 
                 return;
             }

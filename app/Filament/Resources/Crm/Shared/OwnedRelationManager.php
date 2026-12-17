@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Crm\Shared;
 
+use App\Models\User;
 use App\Services\Crm\AttachmentAccess;
 use Filament\Facades\Filament;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -39,6 +40,6 @@ abstract class OwnedRelationManager extends RelationManager
     /** @return array<int, string> */
     protected static function userOptions(): array
     {
-        return \App\Models\User::query()->active()->orderBy('name')->pluck('name', 'id')->all();
+        return User::query()->active()->orderBy('name')->pluck('name', 'id')->all();
     }
 }

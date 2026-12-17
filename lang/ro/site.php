@@ -378,6 +378,7 @@ return [
     'legal' => [
         'updated' => 'Ultima actualizare: :date',
         'print' => 'Tipărește documentul',
+        'other_documents' => 'Alte documente legale',
         'review_title' => 'Document în curs de validare',
         'review_text' => 'Acest text nu a fost încă validat juridic. Mesajul este vizibil doar în previzualizare.',
     ],

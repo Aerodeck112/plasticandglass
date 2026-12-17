@@ -23,9 +23,15 @@ class RedirectImporter
 
     public const MAX_ROWS = 5000;
 
+    /**
+     * The redirect map prepared at the legacy-site audit: the working copy under migration/ when it is there,
+     * otherwise the copy shipped with the application content (resources/content/redirects.csv).
+     */
     public static function auditMapPath(): string
     {
-        return base_path('migration/legacy-site/URL_REDIRECT_MAP.csv');
+        $audit = base_path('migration/legacy-site/URL_REDIRECT_MAP.csv');
+
+        return is_file($audit) ? $audit : resource_path('content/redirects.csv');
     }
 
     /**
