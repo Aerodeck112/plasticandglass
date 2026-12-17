@@ -13,7 +13,7 @@ Generat la 2026-12-17. Manifest complet (inclusiv sha256 întreg, variante refer
 
 ## ⚠️ Fișiere NEDESCĂRCATE intenționat (date personale)
 
-Biblioteca media WordPress conține **113 fișiere care nu aparțin editorului site-ului** (109 încărcate anonim – `author=0` – între 23.02.2026 și 29.11.2026, plus 4 încărcate de utilizatori interni). Datele, numele de fișiere (`inbound…`, `WhatsApp-Image…`, `IMG_…`, `Itp…`) și faptul că apar după lansarea formularelor arată că sunt **pozele și taloanele încărcate de clienți prin cele două formulare**. Ele sunt:
+Biblioteca media WordPress conține **113 fișiere care nu aparțin editorului site-ului** (108 încărcate anonim – `author=0` – între 23.02.2026 și 29.11.2026, plus 5 încărcate de utilizatori interni autentificați). Datele, numele de fișiere (`inbound…`, `WhatsApp-Image…`, `IMG_…`, `Itp…`) și faptul că apar după lansarea formularelor arată că sunt **pozele și taloanele încărcate de clienți prin cele două formulare**. Ele sunt:
 
 - listate public prin `GET /wp-json/wp/v2/media` (fără autentificare) și accesibile direct prin URL;
 - **nu** sunt folosite în nicio pagină.
