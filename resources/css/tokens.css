@@ -1,0 +1,584 @@
+/*
+ * Plastic and Glass – design tokens + base form controls ("Automotive Premium 2027").
+ * Documented in docs/internal/DESIGN_SYSTEM.md. Imported by site.css; other entries (forms, portal, AI widget)
+ * may @import it too – it only contains custom properties, @font-face and .pg-* control classes.
+ *
+ * Breakpoints (CSS cannot read custom properties in media queries – use these literal values):
+ *   sm 30em (480px) · md 48em (768px) · lg 64em (1024px) · xl 80em (1280px) · 2xl 100em (1600px)
+ */
+
+@font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+    src: url('/fonts/site/archivo-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+        U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+    src: url('/fonts/site/archivo-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+        U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Metric-matched fallback so the swap does not move the layout. */
+@font-face {
+    font-family: 'Archivo Fallback';
+    src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans'), local('Roboto');
+    size-adjust: 100.5%;
+    ascent-override: 87.4%;
+    descent-override: 20.9%;
+    line-gap-override: 0%;
+}
+
+:root {
+    /* ---- Palette: graphite (booth), primer (light), signal red ---- */
+    --pg-graphite-950: #0d0f11;
+    --pg-graphite-900: #14161a;
+    --pg-graphite-850: #1a1d21;
+    --pg-graphite-800: #212529;
+    --pg-graphite-700: #2d3237;
+    --pg-graphite-600: #454b52;
+    --pg-graphite-500: #69717a;
+    --pg-graphite-400: #8f979f;
+    --pg-graphite-300: #b7bdc3;
+    --pg-graphite-200: #d8dcdf;
+    --pg-graphite-100: #e9ebed;
+    --pg-graphite-50: #f3f4f4;
+    --pg-white: #fff;
+
+    --pg-red-300: #ff7b70; /* red text on graphite (7.3:1 on 900) */
+    --pg-red-500: #f00809; /* brand signal – graphics, rules, ≥3:1 UI parts; not for body text */
+    --pg-red-600: #d40708; /* red text + solid buttons on light (5.6:1 with white) */
+    --pg-red-700: #ac0506;
+    --pg-amber-400: #f2b233; /* caution / demo labels */
+    --pg-amber-700: #8a5a00;
+    --pg-glass-300: #9fc1cf; /* glazing tint in illustrations, info */
+    --pg-glass-700: #2c5c70;
+    --pg-green-400: #58c08d;
+    --pg-green-700: #1c6e49;
+
+    /* ---- Semantic (light theme = default) ---- */
+    --pg-bg: var(--pg-white);
+    --pg-bg-alt: var(--pg-graphite-50);
+    --pg-surface: var(--pg-white);
+    --pg-text: var(--pg-graphite-900);
+    --pg-text-muted: #59616a; /* 6.3:1 on white */
+    --pg-line: var(--pg-graphite-200);
+    --pg-line-strong: var(--pg-graphite-500);
+    --pg-accent: var(--pg-red-500);
+    --pg-accent-text: var(--pg-red-600);
+    --pg-accent-solid: var(--pg-red-600);
+    --pg-accent-solid-hover: var(--pg-red-700);
+    --pg-on-accent: var(--pg-white);
+    --pg-focus: #0b57d0;
+    --pg-success: var(--pg-green-700);
+    --pg-warning: var(--pg-amber-700);
+    --pg-danger: var(--pg-red-600);
+    --pg-info: var(--pg-glass-700);
+
+    /* ---- Typography ---- */
+    --pg-font: 'Archivo', 'Archivo Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --pg-wdth-data: 78%; /* figures, measurements, meta */
+    --pg-wdth-text: 100%;
+    --pg-wdth-display: 122%; /* headlines: wide, badge-like */
+    --pg-text-xs: 0.8125rem;
+    --pg-text-sm: 0.9375rem;
+    --pg-text-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+    --pg-text-lg: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+    --pg-text-xl: clamp(1.3rem, 1.18rem + 0.55vw, 1.6rem);
+    --pg-text-2xl: clamp(1.55rem, 1.3rem + 1.1vw, 2.2rem);
+    --pg-text-3xl: clamp(1.9rem, 1.4rem + 2.2vw, 3.2rem);
+    --pg-text-4xl: clamp(2.3rem, 1.4rem + 4vw, 4.8rem);
+    --pg-leading-tight: 1.04;
+    --pg-leading-snug: 1.25;
+    --pg-leading-body: 1.6;
+    --pg-measure: 68ch;
+
+    /* ---- Spacing (4px base) ---- */
+    --pg-space-1: 0.25rem;
+    --pg-space-2: 0.5rem;
+    --pg-space-3: 0.75rem;
+    --pg-space-4: 1rem;
+    --pg-space-5: 1.5rem;
+    --pg-space-6: 2rem;
+    --pg-space-7: 3rem;
+    --pg-space-8: 4rem;
+    --pg-space-9: 6rem;
+    --pg-gutter: clamp(1rem, 0.4rem + 3vw, 2.5rem);
+    --pg-section: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+    --pg-container: 82rem;
+    --pg-container-narrow: 46rem;
+
+    /* ---- Shape ---- */
+    --pg-radius-xs: 2px;
+    --pg-radius-sm: 4px;
+    --pg-radius-md: 8px;
+    --pg-radius-pill: 999px;
+    --pg-border: 1px;
+    --pg-target: 2.75rem; /* 44px minimum hit area */
+
+    /* ---- Elevation ---- */
+    --pg-shadow-1: 0 1px 2px rgb(13 15 17 / 0.08), 0 2px 8px rgb(13 15 17 / 0.06);
+    --pg-shadow-2: 0 6px 16px rgb(13 15 17 / 0.12), 0 18px 48px rgb(13 15 17 / 0.14);
+    --pg-shadow-focus: 0 0 0 3px var(--pg-bg), 0 0 0 6px var(--pg-focus);
+
+    /* ---- Motion ---- */
+    --pg-dur-1: 120ms;
+    --pg-dur-2: 240ms;
+    --pg-dur-3: 480ms;
+    --pg-dur-4: 900ms;
+    --pg-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --pg-ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+    --pg-ease-linear: linear;
+
+    /* ---- Layers ---- */
+    --pg-z-base: 1;
+    --pg-z-sticky: 100;
+    --pg-z-header: 200;
+    --pg-z-drawer: 300;
+    --pg-z-overlay: 400;
+    --pg-z-dialog: 500;
+    --pg-z-toast: 600;
+}
+
+/* Dark surface: apply to any block (header, hero, footer, dark sections). Controls inside adapt automatically. */
+.pg-theme-dark {
+    --pg-bg: var(--pg-graphite-900);
+    --pg-bg-alt: var(--pg-graphite-850);
+    --pg-surface: var(--pg-graphite-800);
+    --pg-text: #f1f2f3;
+    --pg-text-muted: #aab1b8; /* 8:1 on 900 */
+    --pg-line: var(--pg-graphite-700);
+    --pg-line-strong: var(--pg-graphite-400);
+    --pg-accent-text: var(--pg-red-300);
+    --pg-focus: #8ab4ff;
+    --pg-success: var(--pg-green-400);
+    --pg-warning: var(--pg-amber-400);
+    --pg-danger: var(--pg-red-300);
+    --pg-info: var(--pg-glass-300);
+    color: var(--pg-text);
+    background-color: var(--pg-bg);
+    color-scheme: dark;
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --pg-text-muted: #2d3237;
+        --pg-line: var(--pg-graphite-500);
+        --pg-accent-text: var(--pg-red-700);
+        --pg-accent-solid: var(--pg-red-700);
+    }
+
+    .pg-theme-dark {
+        --pg-text: #fff;
+        --pg-text-muted: #e9ebed;
+        --pg-line: var(--pg-graphite-300);
+        --pg-accent-text: #ffb1aa;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --pg-dur-1: 1ms;
+        --pg-dur-2: 1ms;
+        --pg-dur-3: 1ms;
+        --pg-dur-4: 1ms;
+    }
+}
+
+/* =========================================================================
+   Controls (shared with forms / portal)
+   ========================================================================= */
+
+.pg-btn {
+    --_bg: var(--pg-accent-solid);
+    --_fg: var(--pg-on-accent);
+    --_bd: var(--_bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: var(--pg-target);
+    padding: 0.7em 1.35em;
+    border: var(--pg-border) solid var(--_bd);
+    border-radius: var(--pg-radius-xs);
+    background: var(--_bg);
+    color: var(--_fg);
+    font: inherit;
+    font-weight: 650;
+    font-stretch: 108%;
+    line-height: 1.15;
+    letter-spacing: 0.005em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color var(--pg-dur-1) var(--pg-ease-out),
+        border-color var(--pg-dur-1) var(--pg-ease-out),
+        color var(--pg-dur-1) var(--pg-ease-out);
+}
+
+.pg-btn:hover {
+    --_bg: var(--pg-accent-solid-hover);
+}
+
+.pg-btn:active {
+    translate: 0 1px;
+}
+
+.pg-btn[disabled],
+.pg-btn[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.pg-btn .pg-icon {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+}
+
+.pg-btn--secondary {
+    --_bg: var(--pg-text);
+    --_fg: var(--pg-bg);
+}
+
+.pg-btn--secondary:hover {
+    --_bg: var(--pg-text-muted);
+}
+
+.pg-btn--ghost {
+    --_bg: transparent;
+    --_fg: var(--pg-text);
+    --_bd: var(--pg-line-strong);
+}
+
+.pg-btn--ghost:hover {
+    --_bg: transparent;
+    --_bd: var(--pg-text);
+}
+
+.pg-btn--quiet {
+    --_bg: transparent;
+    --_fg: var(--pg-accent-text);
+    --_bd: transparent;
+    padding-inline: 0.4em;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.pg-btn--quiet:hover {
+    --_bg: transparent;
+    text-decoration-thickness: 2px;
+}
+
+.pg-btn--sm {
+    min-height: 2.25rem;
+    padding: 0.4em 0.9em;
+    font-size: var(--pg-text-sm);
+}
+
+.pg-btn--lg {
+    min-height: 3.25rem;
+    padding: 0.85em 1.7em;
+    font-size: var(--pg-text-lg);
+}
+
+.pg-btn--block {
+    display: flex;
+    width: 100%;
+}
+
+.pg-field {
+    display: grid;
+    gap: var(--pg-space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.pg-label {
+    font-size: var(--pg-text-sm);
+    font-weight: 600;
+    color: var(--pg-text);
+}
+
+.pg-label__req {
+    color: var(--pg-accent-text);
+}
+
+.pg-hint {
+    font-size: var(--pg-text-xs);
+    color: var(--pg-text-muted);
+}
+
+.pg-error {
+    font-size: var(--pg-text-sm);
+    font-weight: 600;
+    color: var(--pg-danger);
+}
+
+.pg-input,
+.pg-select,
+.pg-textarea {
+    width: 100%;
+    min-height: var(--pg-target);
+    padding: 0.6em 0.8em;
+    border: var(--pg-border) solid var(--pg-line-strong);
+    border-radius: var(--pg-radius-xs);
+    background-color: var(--pg-surface);
+    color: var(--pg-text);
+    font: inherit;
+    font-size: max(1rem, var(--pg-text-base)); /* ≥16px: no iOS zoom */
+    line-height: 1.4;
+    transition: border-color var(--pg-dur-1) var(--pg-ease-out);
+    appearance: none;
+}
+
+.pg-textarea {
+    min-height: 7.5rem;
+    resize: vertical;
+}
+
+.pg-select {
+    padding-right: 2.4em;
+    background-image:
+        linear-gradient(45deg, transparent 50%, currentcolor 50%),
+        linear-gradient(135deg, currentcolor 50%, transparent 50%);
+    background-position:
+        calc(100% - 1.15em) 55%,
+        calc(100% - 0.8em) 55%;
+    background-size:
+        0.36em 0.36em,
+        0.36em 0.36em;
+    background-repeat: no-repeat;
+}
+
+.pg-input::placeholder,
+.pg-textarea::placeholder {
+    color: var(--pg-text-muted);
+    opacity: 0.8;
+}
+
+.pg-input:hover,
+.pg-select:hover,
+.pg-textarea:hover {
+    border-color: var(--pg-text);
+}
+
+.pg-input[aria-invalid='true'],
+.pg-select[aria-invalid='true'],
+.pg-textarea[aria-invalid='true'],
+.pg-field--invalid :is(.pg-input, .pg-select, .pg-textarea) {
+    border-color: var(--pg-danger);
+    box-shadow: inset 3px 0 0 var(--pg-danger);
+}
+
+.pg-check {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--pg-space-3);
+    align-items: start;
+    min-height: var(--pg-target);
+    padding-block: 0.55rem;
+    font-size: var(--pg-text-sm);
+    cursor: pointer;
+}
+
+.pg-check input {
+    width: 1.375rem;
+    height: 1.375rem;
+    margin: 0;
+    accent-color: var(--pg-accent-solid);
+}
+
+/* Selectable chip: <label class="pg-chip"><input type="checkbox|radio"><span>Text</span></label> */
+.pg-chip {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+}
+
+.pg-chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.pg-chip > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: var(--pg-target);
+    padding: 0.45em 1em;
+    border: var(--pg-border) solid var(--pg-line-strong);
+    border-radius: var(--pg-radius-pill);
+    background: var(--pg-surface);
+    color: var(--pg-text);
+    font-size: var(--pg-text-sm);
+    font-weight: 550;
+    transition:
+        background-color var(--pg-dur-1) var(--pg-ease-out),
+        border-color var(--pg-dur-1) var(--pg-ease-out);
+}
+
+.pg-chip:hover > span {
+    border-color: var(--pg-text);
+}
+
+.pg-chip input:checked + span {
+    border-color: var(--pg-text);
+    background: var(--pg-text);
+    color: var(--pg-bg);
+}
+
+.pg-chip input:checked + span::before {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: var(--pg-accent);
+}
+
+.pg-chip input:focus-visible + span {
+    outline: 3px solid var(--pg-focus);
+    outline-offset: 2px;
+}
+
+.pg-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pg-space-2);
+}
+
+.pg-alert {
+    --_c: var(--pg-info);
+    display: grid;
+    gap: var(--pg-space-1);
+    padding: var(--pg-space-4) var(--pg-space-5);
+    border: var(--pg-border) solid var(--pg-line);
+    border-left: 4px solid var(--_c);
+    border-radius: var(--pg-radius-xs);
+    background: var(--pg-bg-alt);
+    color: var(--pg-text);
+    font-size: var(--pg-text-sm);
+}
+
+.pg-alert__title {
+    font-weight: 700;
+    color: var(--_c);
+}
+
+.pg-alert--success {
+    --_c: var(--pg-success);
+}
+
+.pg-alert--warning {
+    --_c: var(--pg-warning);
+}
+
+.pg-alert--danger {
+    --_c: var(--pg-danger);
+}
+
+/* Step progress: <ol class="pg-steps"><li class="is-done">…</li><li aria-current="step">…</li><li>…</li></ol> */
+.pg-steps {
+    display: flex;
+    gap: var(--pg-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: pg-step;
+    font-size: var(--pg-text-xs);
+    font-stretch: var(--pg-wdth-data);
+    font-weight: 600;
+    color: var(--pg-text-muted);
+}
+
+.pg-steps > li {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-top: var(--pg-space-2);
+    border-top: 3px solid var(--pg-line);
+    counter-increment: pg-step;
+}
+
+.pg-steps > li::before {
+    content: counter(pg-step, decimal-leading-zero) ' ';
+    font-variant-numeric: tabular-nums;
+}
+
+.pg-steps > li.is-done {
+    border-color: var(--pg-text);
+    color: var(--pg-text);
+}
+
+.pg-steps > li[aria-current] {
+    border-color: var(--pg-accent);
+    color: var(--pg-text);
+}
+
+.pg-dropzone {
+    display: grid;
+    justify-items: center;
+    gap: var(--pg-space-2);
+    padding: var(--pg-space-6) var(--pg-space-5);
+    border: 2px dashed var(--pg-line-strong);
+    border-radius: var(--pg-radius-sm);
+    background: var(--pg-bg-alt);
+    color: var(--pg-text-muted);
+    font-size: var(--pg-text-sm);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color var(--pg-dur-1) var(--pg-ease-out);
+}
+
+.pg-dropzone:hover,
+.pg-dropzone.is-dragover {
+    border-color: var(--pg-accent);
+    color: var(--pg-text);
+}
+
+.pg-dropzone:focus-within {
+    outline: 3px solid var(--pg-focus);
+    outline-offset: 2px;
+}
+
+.pg-card {
+    padding: var(--pg-space-5);
+    border: var(--pg-border) solid var(--pg-line);
+    border-radius: var(--pg-radius-sm);
+    background: var(--pg-surface);
+    color: var(--pg-text);
+}
+
+.pg-card--raised {
+    border-color: transparent;
+    box-shadow: var(--pg-shadow-1);
+}
+
+:where(.pg-btn, .pg-input, .pg-select, .pg-textarea, .pg-check input):focus-visible {
+    outline: 3px solid var(--pg-focus);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    .pg-btn,
+    .pg-chip > span {
+        border: 1px solid ButtonText;
+    }
+}

@@ -35,6 +35,9 @@ class AiKnowledgeEntry extends Model
         'is_published',
         'sort_order',
         'updated_by',
+        'needs_review',
+        'source',
+        'source_key',
     ];
 
     /**
@@ -45,6 +48,7 @@ class AiKnowledgeEntry extends Model
         return [
             'is_published' => 'boolean',
             'sort_order' => 'integer',
+            'needs_review' => 'boolean',
         ];
     }
 
