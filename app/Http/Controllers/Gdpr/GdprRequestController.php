@@ -21,7 +21,7 @@ use Illuminate\Validation\Rule;
  *  POST /gdpr/cerere                      – stores the request and e-mails a verification link
  *  GET  /gdpr/verificare/{reference}/{token} – confirms the request (→ in_progress, handlers notified)
  *
- * Anti-abuse: honeypot field, minimum fill time, throttle (see SystemServiceProvider), and the response is the
+ * Anti-abuse: honeypot field, throttle (see SystemServiceProvider), and the response is the
  * same whether or not the address is known (no account enumeration).
  */
 class GdprRequestController extends Controller

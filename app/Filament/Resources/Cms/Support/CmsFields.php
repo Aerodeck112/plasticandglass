@@ -3,10 +3,12 @@
 namespace App\Filament\Resources\Cms\Support;
 
 use App\Filament\Resources\Cms\Components\MediaPicker;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
@@ -24,18 +26,67 @@ class CmsFields
     ];
 
     /** Icon sprite names of the public site (docs/internal/HOME_SECTIONS_CONTRACT.md). */
+    /** Romanian labels for the icons of the site sprite (names without a label are listed under their own name). */
     public const ICONS = [
-        'windshield' => 'Parbriz', 'bumper' => 'Bară de protecție', 'bodywork' => 'Caroserie', 'paint' => 'Vopsitorie',
-        'diagnostic' => 'Diagnoză', 'claim' => 'Dosar de daună', 'fleet' => 'Flotă', 'camera' => 'Aparat foto',
-        'calendar' => 'Calendar', 'check' => 'Bifă', 'shield' => 'Scut', 'clock' => 'Ceas', 'tools' => 'Unelte',
-        'document' => 'Document', 'phone' => 'Telefon', 'pin' => 'Locație',
+        'windshield' => 'Parbriz', 'glass' => 'Geam', 'bumper' => 'Bară de protecție', 'bodywork' => 'Caroserie',
+        'paint' => 'Vopsitorie', 'polish' => 'Polish', 'plastic' => 'Plastic', 'weld' => 'Sudură', 'sand' => 'Șlefuire',
+        'uv' => 'Lampă UV', 'drop' => 'Picătură', 'layers' => 'Straturi', 'diagnostic' => 'Diagnoză', 'gauge' => 'Indicator',
+        'tools' => 'Unelte', 'claim' => 'Dosar de daună', 'document' => 'Document', 'camera' => 'Aparat foto',
+        'calendar' => 'Calendar', 'clock' => 'Ceas', 'check' => 'Bifă', 'shield' => 'Scut', 'handshake' => 'Strângere de mână',
+        'fleet' => 'Flotă', 'car' => 'Autoturism', 'van' => 'Autoutilitară', 'building' => 'Clădire', 'route' => 'Traseu',
+        'user' => 'Persoană', 'phone' => 'Telefon', 'mail' => 'E-mail', 'whatsapp' => 'WhatsApp', 'pin' => 'Locație',
+        'marker' => 'Marcaj pe hartă', 'info' => 'Informație', 'search' => 'Căutare',
     ];
+
+    /** Sprite symbols that are interface controls, not content icons. */
+    public const ICONS_HIDDEN = [
+        'arrow-left', 'arrow-right', 'chevron-down', 'chevron-right', 'close', 'expand', 'external', 'menu', 'pause', 'play',
+        'plus', 'replay', 'facebook', 'instagram', 'tiktok', 'youtube',
+    ];
+
+    /**
+     * Icons an editor can pick: the symbols of the public sprite (public/img/site/icons.svg) when it is present,
+     * otherwise the labelled list above.
+     *
+     * @return array<string, string>
+     */
+    public static function iconOptions(): array
+    {
+        static $options = null;
+
+        if ($options !== null) {
+            return $options;
+        }
+
+        $sprite = public_path('img/site/icons.svg');
+        $names = [];
+
+        if (is_file($sprite) && preg_match_all('/<symbol[^>]*\sid="([a-z0-9\-]+)"/i', (string) file_get_contents($sprite), $matches)) {
+            $names = array_values(array_diff($matches[1], self::ICONS_HIDDEN));
+        }
+
+        if ($names === []) {
+            return $options = self::ICONS;
+        }
+
+        $options = [];
+
+        foreach ($names as $name) {
+            $options[$name] = self::ICONS[$name] ?? $name;
+        }
+
+        asort($options, SORT_LOCALE_STRING);
+
+        return $options;
+    }
 
     public static function icon(string $name = 'icon'): Select
     {
         return Select::make($name)
             ->label('Pictogramă')
-            ->options(self::ICONS)
+            // A value saved earlier that is no longer in the sprite stays selectable (the site falls back to a neutral marker).
+            ->options(fn (?string $state): array => self::iconOptions() + (filled($state) ? [$state => self::ICONS[$state] ?? $state] : []))
+            ->rule('regex:/^[a-z0-9\-]{1,40}$/')
             ->placeholder('Fără pictogramă')
             ->native(false);
     }
@@ -55,9 +106,9 @@ class CmsFields
     /**
      * Repeater of {title, text, icon} items (plain text), the shape used by home sections and page blocks.
      */
-    public static function items(string $name = 'items', string $label = 'Elemente'): \Filament\Forms\Components\Repeater
+    public static function items(string $name = 'items', string $label = 'Elemente'): Repeater
     {
-        return \Filament\Forms\Components\Repeater::make($name)
+        return Repeater::make($name)
             ->label($label)
             ->addActionLabel('Adaugă element')
             ->collapsible()
@@ -137,7 +188,7 @@ class CmsFields
     }
 
     /**
-     * @return array<int, \Filament\Schemas\Components\Component>
+     * @return array<int, Component>
      */
     public static function seoFields(bool $withImage = true): array
     {

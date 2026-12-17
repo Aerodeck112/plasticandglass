@@ -9,7 +9,7 @@
                 @if ($founded && $site->yearsLabel())
                     <p class="pg-figure">
                         <strong>{{ $founded['years'] }}</strong>
-                        <span>{{ __('site.about.years_caption', ['year' => $founded['year']]) }}</span>
+                        <span>{{ $site->yearsCaption() }}</span>
                     </p>
                 @endif
                 <dl class="pg-facts__list">

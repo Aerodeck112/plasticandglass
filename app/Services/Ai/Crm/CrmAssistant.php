@@ -79,6 +79,22 @@ class CrmAssistant
         $pseudonymizer = $this->ai->newPseudonymizer();
         $mask = fn (string $value, array $pii = []): string => $pseudonymizer ? $pseudonymizer->pseudonymize($value, $pii) : $value;
 
+        // Leads the user mentions by reference: learn their personal data up front, so a name typed next to the
+        // reference is masked in the very first request (not only after the tool result arrives).
+        if ($pseudonymizer && $user->can('leads.view')) {
+            $mentioned = $text.' '.implode(' ', array_column($history, 'content'));
+
+            if (preg_match_all('/\bPG-[A-Z]{1,3}-\d{4}-\d{4,8}\b/u', $mentioned, $matches)) {
+                foreach (array_slice(array_unique($matches[0]), 0, 10) as $reference) {
+                    $lead = LeadData::find($reference);
+
+                    if ($lead !== null) {
+                        $pseudonymizer->learn(LeadData::pii($lead));
+                    }
+                }
+            }
+        }
+
         $tools = $this->tools->for($user);
         $definitions = array_values(array_map(fn ($tool): array => [
             'name' => $tool->name(),

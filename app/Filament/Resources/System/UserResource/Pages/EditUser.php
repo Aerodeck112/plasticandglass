@@ -38,7 +38,11 @@ class EditUser extends EditRecord
 
         $data['role_names'] = $user->getRoleNames()->all();
 
-        return $data + PermissionMatrix::state($user->getDirectPermissions()->pluck('name')->all(), 'direct_');
+        $actor = UserResource::actor();
+        $grantable = $actor ? app(UserAdministration::class)->grantablePermissions($actor) : [];
+
+        // Only permissions offered in the form are loaded; direct permissions outside the actor's reach are preserved on save.
+        return $data + PermissionMatrix::state(array_values(array_intersect($user->getDirectPermissions()->pluck('name')->all(), $grantable)), 'direct_');
     }
 
     protected function mutateFormDataBeforeSave(array $data): array

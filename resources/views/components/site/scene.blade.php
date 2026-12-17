@@ -34,7 +34,7 @@
     <rect y="742" width="1600" height="158" fill="url(#{{ $uid }}-floor)"/>
     <path d="M0 742h1600" stroke="#fff" stroke-opacity=".16"/>
 
-    <g transform="translate(500 332) scale(.86)">
+    <g transform="translate(790 424) scale(.69)">
         <ellipse cx="610" cy="478" rx="560" ry="14" fill="#000" opacity=".55"/>
 
         {{-- body --}}
@@ -93,9 +93,9 @@
 
     @if ($anchor)
         @php
-            $ax = 500 + $anchor[0] * .86;
-            $ay = 332 + $anchor[1] * .86;
-            [$lx, $ly] = [1372, 322];
+            $ax = 700 + $anchor[0] * .76;
+            $ay = 408 + $anchor[1] * .76;
+            [$lx, $ly] = [1400, 318];
         @endphp
         {{-- leader line + enlarged detail ("Detail A" of a workshop drawing) --}}
         <path d="M{{ $ax }} {{ $ay }}L{{ $lx }} {{ $ly }}" stroke="#f00809" stroke-width="2"/>

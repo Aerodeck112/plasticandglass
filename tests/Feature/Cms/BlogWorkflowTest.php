@@ -11,6 +11,7 @@ use App\Filament\Resources\Cms\PostResource\Pages\ListPosts;
 use App\Models\AuditLog;
 use App\Models\Post;
 use App\Models\PostCategory;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 
@@ -107,7 +108,7 @@ class BlogWorkflowTest extends CmsTestCase
             $this->assertArrayHasKey('status', $exception->errors());
         }
 
-        $this->assertSame('draft', Post::query()->whereKey($post->id)->value('status'));
+        $this->assertSame('draft', DB::table('posts')->where('id', $post->id)->value('status'));
 
         // … and so is creating an already published AI post.
         try {

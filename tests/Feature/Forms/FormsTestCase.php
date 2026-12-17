@@ -66,7 +66,7 @@ abstract class FormsTestCase extends TestCase
     protected function quotePayload(array $overrides = []): array
     {
         return array_merge([
-            'services' => ['Tinichigerie auto'],
+            'services' => ['Tinichigerie'],
             'car_plate' => 'B 123 ABC',
             'vin' => 'WVWZZZ1JZXW000001',
             'request_desc' => 'Zgârietură pe aripa stângă față.',

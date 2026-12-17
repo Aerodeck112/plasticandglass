@@ -2,7 +2,6 @@
 
 namespace App\Providers\Modules;
 
-use App\Enums\PostStatus;
 use App\Filament\Resources\Cms\Support\ContentGuards;
 use App\Filament\Resources\Cms\Support\Slugger;
 use App\Http\Controllers\MediaAttachmentDownloadController;

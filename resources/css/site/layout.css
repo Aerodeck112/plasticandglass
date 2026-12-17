@@ -60,6 +60,7 @@
 
 .pg-header__cta {
     display: none;
+    white-space: nowrap;
 }
 
 .pg-nav {
@@ -72,7 +73,7 @@
     }
 }
 
-@media (min-width: 72em) {
+@media (min-width: 77em) {
     .pg-header {
         --pg-header-h: 5rem;
     }
@@ -86,16 +87,19 @@
         height: 100%;
     }
 
+
+    .pg-drawer {
+        display: none;
+    }
+}
+
+@media (min-width: 88em) {
     .pg-header__phone-text {
         display: inline;
     }
 
     .pg-header__phone {
         margin-right: var(--pg-space-3);
-    }
-
-    .pg-drawer {
-        display: none;
     }
 }
 

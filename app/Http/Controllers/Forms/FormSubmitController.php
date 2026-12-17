@@ -161,7 +161,7 @@ class FormSubmitController extends Controller
             'form_name' => $schema->name,
             'message' => $schema->successMessage ?: __('forms.thanks.default_message'),
             // Analytics payload: event name + form key only – never personal data.
-            'track' => ['event' => (string) $schema->setting('track_event', 'generate_lead'), 'form' => $schema->key, 'lead_type' => (string) $schema->setting('lead_type', 'other')],
+            'track' => ['name' => (string) $schema->setting('track_event', 'generate_lead'), 'params' => ['form_key' => $schema->key, 'lead_type' => (string) $schema->setting('lead_type', 'other')]],
             'tracked' => false,
         ]);
     }

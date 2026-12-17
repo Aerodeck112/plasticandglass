@@ -78,7 +78,7 @@ class AiSettings
 
     public function int(string $key): int
     {
-        return (int) $this->get($key, 0);
+        return (int) ($this->get($key) ?? 0);
     }
 
     public function masterEnabled(): bool

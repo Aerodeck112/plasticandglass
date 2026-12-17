@@ -59,10 +59,21 @@ class VehicleResource extends Resource
                 ->helperText('Se salvează normalizat: majuscule, fără spații sau cratime (ex. B123ABC).'),
             TextInput::make('vin')->label('Serie șasiu (VIN)')->maxLength(32)
                 ->dehydrateStateUsing(fn (?string $state): ?string => Vehicle::normalizeVin($state))
-                ->rule(fn () => function (string $attribute, $value, \Closure $fail): void {
+                ->rule(fn (?\Illuminate\Database\Eloquent\Model $record) => function (string $attribute, $value, \Closure $fail) use ($record): void {
                     $vin = Vehicle::normalizeVin((string) $value);
-                    if ($vin !== null && ! preg_match(self::VIN_REGEX, $vin)) {
+                    if ($vin === null) {
+                        return;
+                    }
+                    if (! preg_match(self::VIN_REGEX, $vin)) {
                         $fail('Seria de șasiu (VIN) trebuie să aibă exact 17 caractere și nu poate conține literele I, O sau Q.');
+
+                        return;
+                    }
+                    // a VIN identifies exactly one vehicle
+                    $existing = Vehicle::query()->where('vin', $vin)
+                        ->when($record instanceof Vehicle, fn ($q) => $q->whereKeyNot($record->getKey()))->first();
+                    if ($existing) {
+                        $fail('Există deja un autovehicul cu această serie de șasiu: '.$existing->label.'.');
                     }
                 }),
             TextInput::make('make')->label('Marcă')->maxLength(64),

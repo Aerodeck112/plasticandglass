@@ -14,7 +14,7 @@ return [
     ],
 
     'auth' => [
-        'locked' => '{1} Prea multe încercări eșuate. Autentificarea este blocată temporar. Încercați din nou peste un minut.|[2,*] Prea multe încercări eșuate. Autentificarea este blocată temporar. Încercați din nou peste :minutes minute.',
+        'locked' => 'Prea multe încercări eșuate. Autentificarea este blocată temporar. Încercați din nou peste aproximativ :minutes min.',
     ],
 
     'users' => [
@@ -44,7 +44,7 @@ return [
         'confirm_revoke_all' => 'Închideți toate sesiunile acestui utilizator? Va fi deconectat de pe toate dispozitivele.',
         'confirm_revoke_others' => 'Închideți toate celelalte sesiuni? Veți rămâne autentificat doar pe acest dispozitiv.',
         'revoked' => 'Sesiunea a fost închisă.',
-        'revoked_all' => '{0} Nu existau alte sesiuni de închis.|{1} A fost închisă o sesiune.|[2,*] Au fost închise :count sesiuni.',
+        'revoked_all' => 'Sesiuni închise: :count.',
         'not_found' => 'Sesiunea nu mai există.',
         'cannot_revoke_current' => 'Sesiunea curentă nu poate fi închisă de aici. Folosiți „Deconectare”.',
         'columns' => [

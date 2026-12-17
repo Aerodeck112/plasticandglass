@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Cms\Support;
 
+use App\Filament\Resources\Cms\CmsResource;
 use App\Filament\Resources\Cms\Components\MediaPicker;
 use App\Models\Media;
 use Filament\Actions\BulkAction;
@@ -55,7 +56,7 @@ class CmsTable
     /**
      * "Turn on / turn off" bulk actions for a boolean column plus bulk delete, gated by the resource permissions.
      *
-     * @param  class-string<\App\Filament\Resources\Cms\CmsResource>  $resource
+     * @param  class-string<CmsResource>  $resource
      */
     public static function bulkActions(string $resource, ?string $column = null, string $onLabel = 'Publică', string $offLabel = 'Retrage din publicare'): BulkActionGroup
     {

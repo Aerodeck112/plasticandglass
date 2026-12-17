@@ -7,8 +7,8 @@
             <x-site.items :items="$items" :columns="1" />
         </div>
         <div class="pg-formbox">
-            @if (view()->exists('forms.partials.quick-quote'))
-                @include('forms.partials.quick-quote')
+            @if ($data['form'] ?? null)
+                {{ $data['form'] }}
             @else
                 <div class="pg-stack">
                     <p>{{ __('site.home.quick_quote.fallback') }}</p>

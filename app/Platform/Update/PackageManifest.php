@@ -69,12 +69,12 @@ final class PackageManifest
         $php = $requires['php'] ?? '8.3.0';
         $extensions = $requires['extensions'] ?? [];
 
-        if (! is_string($php) || ! preg_match('/^\d+\.\d+(\.\d+)?$/', $php) || ! is_array($extensions)) {
+        if (! is_string($php) || ! preg_match('/^\d+\.\d+(\.\d+)?$/D', $php) || ! is_array($extensions)) {
             throw new UpdateException('Manifest invalid: secțiunea „requires”.');
         }
 
         foreach ($extensions as $extension) {
-            if (! is_string($extension) || ! preg_match('/^[A-Za-z0-9_]{1,40}$/', $extension)) {
+            if (! is_string($extension) || ! preg_match('/^[A-Za-z0-9_]{1,40}$/D', $extension)) {
                 throw new UpdateException('Manifest invalid: nume de extensie PHP.');
             }
         }
@@ -89,7 +89,7 @@ final class PackageManifest
         $clean = [];
 
         foreach ($files as $path => $info) {
-            if (! is_string($path) || ! is_array($info) || ! is_string($info['sha256'] ?? null) || ! preg_match('/^[a-f0-9]{64}$/', $info['sha256']) || ! is_int($info['size'] ?? null) || $info['size'] < 0) {
+            if (! is_string($path) || ! is_array($info) || ! is_string($info['sha256'] ?? null) || ! preg_match('/^[a-f0-9]{64}$/D', $info['sha256']) || ! is_int($info['size'] ?? null) || $info['size'] < 0) {
                 throw new UpdateException('Manifest invalid: intrare de fișier incorectă.');
             }
 

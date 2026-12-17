@@ -104,11 +104,11 @@ class AppointmentCalendar extends Page
         $direction = $direction < 0 ? -1 : 1;
         $current = $this->current();
 
-        $this->date = match ($this->mode) {
+        $this->date = (match ($this->mode) {
             'day' => $current->addDays($direction),
             'month' => $current->startOfMonth()->addMonthsNoOverflow($direction),
             default => $current->addWeeks($direction),
-        }->toDateString();
+        })->toDateString();
     }
 
     public function showDay(string $date): void

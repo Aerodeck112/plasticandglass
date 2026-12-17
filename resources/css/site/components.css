@@ -517,7 +517,18 @@
     }
 
     .pg-ba-grid--single {
-        grid-template-columns: minmax(0, 56rem);
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pg-ba-grid--single .pg-ba {
+        grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+        gap: var(--pg-space-6);
+        align-items: end;
+    }
+
+    .pg-ba-grid--single .pg-ba__caption {
+        padding-top: var(--pg-space-4);
+        border-top: 1px solid var(--pg-line-strong);
     }
 }
 

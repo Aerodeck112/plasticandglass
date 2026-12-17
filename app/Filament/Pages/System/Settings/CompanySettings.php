@@ -85,7 +85,14 @@ class CompanySettings extends SettingsPage
                     ->requiredWith("schedule.{$day}.close"),
                 TimePicker::make("schedule.{$day}.close")->label('Închidere')->seconds(false)
                     ->hidden(fn (Get $get): bool => (bool) $get("schedule.{$day}.closed"))
-                    ->requiredWith("schedule.{$day}.open"),
+                    ->requiredWith("schedule.{$day}.open")
+                    ->rule(fn (Get $get): \Closure => function (string $attribute, mixed $value, \Closure $fail) use ($get, $day): void {
+                        $open = $get("schedule.{$day}.open");
+
+                        if (filled($open) && filled($value) && strtotime((string) $value) <= strtotime((string) $open)) {
+                            $fail('Ora de închidere trebuie să fie după ora de deschidere.');
+                        }
+                    }),
             ]);
         }
 

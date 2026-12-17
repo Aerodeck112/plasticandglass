@@ -78,6 +78,7 @@ return [
         'unauthenticated' => 'Neautentificat. Trimiteți un token valid în antetul Authorization: Bearer.',
         'forbidden' => 'Nu aveți permisiunea necesară pentru această operațiune.',
         'not_found' => 'Înregistrarea nu a fost găsită.',
+        'appointment_conflict' => 'Intervalul se suprapune cu o altă programare a aceluiași responsabil sau a aceleiași resurse.',
     ],
 
     'mail' => [

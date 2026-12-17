@@ -6,7 +6,7 @@
     @foreach ($photos as $photo)
         @php
             $caption = $captions[$photo->id] ?? null;
-            $large = $photo->variantUrl('webp_1600');
+            $large = $photo->variantUrl('webp_1920');
         @endphp
         <li>
             <a class="pg-gallery__link" href="{{ $large }}" data-lightbox data-caption="{{ $caption ?: $photo->alt }}"

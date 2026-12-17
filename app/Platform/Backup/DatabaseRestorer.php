@@ -41,12 +41,14 @@ class DatabaseRestorer
         $inTransaction = false;
 
         try {
-            $dropped = $this->dropAllTables();
-
+            // SQLite DDL is transactional: a failed restore leaves the previous database untouched.
+            // (MySQL/MariaDB DDL auto-commits – there the pre-restore safety backup is the way back.)
             if ($this->driver === 'sqlite') {
                 $this->pdo->beginTransaction();
                 $inTransaction = true;
             }
+
+            $dropped = $this->dropAllTables();
 
             foreach (SqlScript::statements($sqlPath) as $statement) {
                 if ($this->driver === 'sqlite' && preg_match('/^PRAGMA\s+foreign_keys/i', $statement)) {

@@ -6,6 +6,7 @@ use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -20,6 +21,8 @@ abstract class CmsTestCase extends TestCase
 
     protected User $limited;
 
+    protected ?string $diskRoot = null;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -27,12 +30,39 @@ abstract class CmsTestCase extends TestCase
         $this->seed(RolesAndPermissionsSeeder::class);
 
         Filament::setCurrentPanel(Filament::getPanel('admin'));
-        Storage::fake('public');
-        Storage::fake('private');
+        $this->isolateDisks();
 
         // `marketing` holds every CMS module + seo + redirects; `limited` only has panel access.
         $this->editor = $this->userWithRole('marketing');
         $this->limited = $this->userWithRole('limited');
+    }
+
+    /**
+     * Like Storage::fake(), but in a directory unique to this test: Storage::fake() always uses the same folder
+     * (storage/framework/testing/disks/<disk>) and empties it on set-up, so two test processes running at the same
+     * time (e.g. several developers / agents on one checkout) would delete each other's files mid-test.
+     */
+    protected function isolateDisks(): void
+    {
+        $this->diskRoot = storage_path('framework/testing/cms-'.getmypid().'-'.bin2hex(random_bytes(4)));
+
+        foreach (['public', 'private'] as $disk) {
+            Storage::set($disk, Storage::createLocalDriver([
+                'root' => $this->diskRoot.'/'.$disk,
+                'url' => $disk === 'public' ? '/storage' : null,
+                'visibility' => $disk === 'public' ? 'public' : 'private',
+                'throw' => false,
+            ]));
+        }
+    }
+
+    protected function tearDown(): void
+    {
+        if ($this->diskRoot !== null) {
+            File::deleteDirectory($this->diskRoot);
+        }
+
+        parent::tearDown();
     }
 
     protected function userWithRole(string $role): User

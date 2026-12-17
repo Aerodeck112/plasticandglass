@@ -82,7 +82,7 @@
 }
 
 .pg-figure span {
-    max-width: 12ch;
+    max-width: 22ch;
     font-stretch: var(--pg-wdth-data);
     font-weight: 650;
     line-height: 1.2;
@@ -113,6 +113,10 @@
     .pg-work--feature .pg-workcard--feature {
         grid-column: span 2;
         grid-row: span 2;
+    }
+
+    .pg-work--trio {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 

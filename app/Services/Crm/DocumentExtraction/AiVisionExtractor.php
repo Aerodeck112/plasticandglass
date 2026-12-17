@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * Vision extraction through the application's AiManager (limits, cost logging and provider choice live there).
- * The image is passed in `$options['images']` as [['mime' => ..., 'data' => base64]].
+ * The image is passed in `$options['images']` as [['media_type' => ..., 'data' => base64]] (AiManager contract).
+ * Available only when AI is configured AND the `document_extraction` feature is switched on.
  */
 class AiVisionExtractor implements ExtractorInterface
 {
@@ -23,7 +24,7 @@ class AiVisionExtractor implements ExtractorInterface
 
     public function isConfigured(): bool
     {
-        return $this->ai->isConfigured();
+        return method_exists($this->ai, 'isAvailable') ? $this->ai->isAvailable(self::FEATURE) : $this->ai->isConfigured();
     }
 
     public function extract(Attachment $attachment): ExtractionResult
@@ -41,9 +42,14 @@ class AiVisionExtractor implements ExtractorInterface
         $user = 'Extrage datele din imaginea atașată a talonului.';
 
         $result = $this->ai->generate(self::FEATURE, $system, $user, [
-            'images' => [['mime' => (string) $attachment->mime, 'data' => base64_encode($bytes)]],
-            'json' => true,
-            'temperature' => 0,
+            'images' => [['media_type' => (string) $attachment->mime, 'data' => base64_encode($bytes)]],
+            'json_schema' => [
+                'type' => 'object',
+                'properties' => array_fill_keys(array_keys(DocumentExtractionService::fields()), ['type' => ['string', 'null']]),
+                'required' => array_keys(DocumentExtractionService::fields()),
+                'additionalProperties' => false,
+            ],
+            'max_tokens' => 600,
         ]);
 
         if (! $result->ok || blank($result->text)) {

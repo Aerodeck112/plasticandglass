@@ -104,7 +104,7 @@ final class EnvWriter
             throw new InvalidArgumentException('Valoarea conține caractere de control (linie nouă, NUL etc.) și nu poate fi scrisă în .env.');
         }
 
-        if ($value === '' || preg_match('/^[A-Za-z0-9_.:\/@+-]+$/', $value)) {
+        if ($value === '' || preg_match('/^[A-Za-z0-9_.:\/@+-]+$/D', $value)) {
             return $value;
         }
 
@@ -125,7 +125,7 @@ final class EnvWriter
         $pending = [];
 
         foreach ($values as $key => $value) {
-            if (! is_string($key) || ! preg_match('/^[A-Z_][A-Z0-9_]*$/', $key)) {
+            if (! is_string($key) || ! preg_match('/^[A-Z_][A-Z0-9_]*$/D', $key)) {
                 throw new InvalidArgumentException("Nume de variabilă invalid: [{$key}]");
             }
 

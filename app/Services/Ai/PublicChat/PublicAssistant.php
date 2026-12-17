@@ -83,15 +83,21 @@ class PublicAssistant
         $forms = $this->forms->all();
         $formKeys = array_keys($forms);
 
+        // Contact details the visitor typed are masked before they leave the server and restored in the reply.
+        // Company data and the knowledge base are public, approved content and are sent as they are.
+        $pseudonymizer = $this->ai->newPseudonymizer();
+        $mask = fn (string $value): string => $pseudonymizer ? $pseudonymizer->pseudonymize($value) : $value;
+
         $result = $this->ai->generate(
             AiFeature::PUBLIC_ASSISTANT,
             $this->prompts->system(),
-            $this->prompts->userTurn($text, $chunks, $forms),
+            $this->prompts->userTurn($mask($text), $chunks, $forms),
             [
                 'user_id' => null,
                 'channel' => 'public',
-                'history' => $this->history($conversation),
+                'history' => $this->history($conversation, $mask),
                 'json_schema' => ReplySchema::jsonSchema($formKeys),
+                'pseudonymize' => false,
             ],
         );
 
@@ -101,6 +107,10 @@ class PublicAssistant
         }
 
         $parsed = ReplySchema::parse($result->text, $formKeys);
+
+        if ($parsed !== null && $pseudonymizer) {
+            $parsed['reply'] = $pseudonymizer->restore($parsed['reply']);
+        }
 
         if ($parsed === null) {
             return $this->respond($conversation, __('ai.public.fallback_generic'), 'offer_handoff', null, 'ai', [
@@ -143,20 +153,27 @@ class PublicAssistant
         $forms = $this->forms->all();
         $formKeys = array_keys($forms);
         $chunks = $note !== '' ? $this->retriever->search($note, 3) : [];
+        $pseudonymizer = $this->ai->newPseudonymizer();
 
         $result = $this->ai->generate(
             AiFeature::PHOTO_ANALYSIS,
             $this->prompts->system(photo: true),
-            $this->prompts->userTurn($note !== '' ? $note : '(photo attached, no text)', $chunks, $forms),
+            $this->prompts->userTurn($note !== '' ? ($pseudonymizer ? $pseudonymizer->pseudonymize($note) : $note) : '(photo attached, no text)', $chunks, $forms),
             [
                 'user_id' => null,
                 'channel' => 'public',
+                'pseudonymize' => false,
                 'images' => [['media_type' => 'image/jpeg', 'data' => base64_encode($jpegBytes)]],
                 'json_schema' => ReplySchema::jsonSchema($formKeys),
             ],
         );
 
         $parsed = $result->ok ? ReplySchema::parse($result->text, $formKeys) : null;
+
+        if ($parsed !== null && $pseudonymizer) {
+            $parsed['reply'] = $pseudonymizer->restore($parsed['reply']);
+        }
+
         $meta = ['photo' => true];
         $flagged = false;
 
@@ -335,10 +352,13 @@ class PublicAssistant
     /**
      * Previous turns (without the message just stored), visitor text wrapped as data.
      *
+     * @param  (\Closure(string): string)|null  $mask
      * @return array<int, array{role: string, content: string}>
      */
-    protected function history(AiConversation $conversation): array
+    protected function history(AiConversation $conversation, ?\Closure $mask = null): array
     {
+        $mask ??= fn (string $value): string => $value;
+
         $messages = $conversation->messages()
             ->whereIn('role', [AiMessageRole::User->value, AiMessageRole::Assistant->value])
             ->reorder('id', 'desc')
@@ -353,10 +373,10 @@ class PublicAssistant
 
         foreach ($messages as $message) {
             if ($message->role === AiMessageRole::User) {
-                $history[] = ['role' => 'user', 'content' => $this->prompts->wrapUserMessage((string) $message->content)];
+                $history[] = ['role' => 'user', 'content' => $this->prompts->wrapUserMessage($mask((string) $message->content))];
             } else {
                 $history[] = ['role' => 'assistant', 'content' => json_encode([
-                    'reply' => (string) $message->content,
+                    'reply' => $mask((string) $message->content),
                     'suggested_action' => 'none',
                     'form_key' => null,
                 ], JSON_UNESCAPED_UNICODE)];

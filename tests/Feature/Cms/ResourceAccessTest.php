@@ -6,6 +6,8 @@ use App\Filament\Pages\Cms\SeoManager;
 use App\Filament\Resources\Cms;
 use App\Models\FormSubmission;
 use App\Models\Media;
+use App\Models\Page;
+use App\Models\Service;
 use Filament\Facades\Filament;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -157,8 +159,8 @@ class ResourceAccessTest extends CmsTestCase
             $this->assertContains($attribute, $resource::getGloballySearchableAttributes(), $resource);
         }
 
-        \App\Models\Page::factory()->create(['title' => 'Reparații prin asigurare']);
-        \App\Models\Service::factory()->create(['title' => 'Reparații parbriz']);
+        Page::factory()->create(['title' => 'Reparații prin asigurare']);
+        Service::factory()->create(['title' => 'Reparații parbriz']);
         Media::factory()->create(['filename' => 'reparatii-atelier.jpg']);
 
         $results = Cms\PageResource::getGlobalSearchResults('Reparații');

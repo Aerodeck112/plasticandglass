@@ -90,7 +90,7 @@ class Updater
      */
     public function state(string $id): ?array
     {
-        if (! preg_match('/^[a-z0-9]{8,40}$/', $id)) {
+        if (! preg_match('/^[a-z0-9]{8,40}$/D', $id)) {
             return null;
         }
 

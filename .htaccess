@@ -1,0 +1,27 @@
+# Plastic and Glass – application root.
+#
+# Used ONLY in installation layout C (the whole project was unpacked inside public_html because the
+# hosting plan cannot change the document root). It makes "public/" the visible site and hides every
+# other file of the project (.env, storage, vendor, backups, source code).
+# Preferred layouts are A or B – see docs/INSTALLATION_CPANEL.md.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Everything is served from public/ – nothing outside it can be requested.
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    # Without mod_rewrite the project must NOT be exposed: block everything.
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</IfModule>

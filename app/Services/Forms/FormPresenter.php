@@ -105,6 +105,9 @@ class FormPresenter
                 ] : null,
                 'image' => ['maxEdge' => 2000, 'quality' => 0.8],
                 'messages' => __('forms.js'),
+                'uploadMessages' => ['type' => __('forms.upload.type', ['types' => 'JPG, PNG, WebP, PDF']), 'too_large' => __('forms.upload.too_large'), 'too_many' => trans_choice('forms.upload.too_many', 2)],
+                'removeLabel' => __('forms.buttons.remove'),
+                'retryLabel' => __('forms.buttons.retry'),
                 'validation' => __('forms.validation'),
             ],
         ];

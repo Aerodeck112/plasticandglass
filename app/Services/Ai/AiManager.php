@@ -34,6 +34,7 @@ use Throwable;
  *   json_schema  array     request a JSON reply matching the schema (callers must still validate)
  *   pii          array     known personal values to pseudonymise: ['name' => [...], 'email' => [...], 'phone' => [...], 'plate' => [...], 'vin' => [...]]
  *   pseudonymizer Pseudonymizer  reuse a mapping across calls
+ *   pseudonymize bool      false = the caller already masked what must be masked (public chat: visitor text only)
  */
 class AiManager
 {
@@ -319,7 +320,7 @@ class AiManager
      */
     protected function pseudonymizerFor(array $options): ?Pseudonymizer
     {
-        if ($this->settings->bool('ai.send_pii')) {
+        if ($this->settings->bool('ai.send_pii') || ($options['pseudonymize'] ?? true) === false) {
             return null;
         }
 

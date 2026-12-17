@@ -62,11 +62,15 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
-                Dashboard::class,
+                \App\Filament\Pages\Crm\Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
+                \App\Filament\Widgets\CrmKpiWidget::class,
+                \App\Filament\Widgets\LeadSourcesChart::class,
+                \App\Filament\Widgets\CommercialPerformanceChart::class,
+                \App\Filament\Widgets\EmployeeActivityWidget::class,
+                \App\Filament\Widgets\MyTasksWidget::class,
             ])
             ->middleware([
                 DisableBladeIconComponents::class,

@@ -12,6 +12,7 @@ use App\Models\PortfolioItem;
 use App\Models\Service;
 use App\Models\Slide;
 use App\Models\Testimonial;
+use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 
 /**
@@ -416,7 +417,7 @@ class ContentResourcesTest extends CmsTestCase
         $this->assertTrue($testimonial->refresh()->is_verified);
 
         // The rule also holds outside the admin form.
-        $this->expectException(\Illuminate\Validation\ValidationException::class);
+        $this->expectException(ValidationException::class);
         $testimonial->update(['source_url' => null]);
     }
 }

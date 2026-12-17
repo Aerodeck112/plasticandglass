@@ -144,7 +144,21 @@ class SiteData
             }
         }
 
-        return $rows;
+        // Merge runs of consecutive days with identical hours: "Luni–Vineri 08:00–17:00".
+        $merged = [];
+        foreach ($rows as $row) {
+            $last = count($merged) - 1;
+            if ($last >= 0 && $row['hours'] !== null && $merged[$last]['hours'] === $row['hours']) {
+                $merged[$last]['last'] = $row['days'];
+            } else {
+                $merged[] = $row + ['last' => null];
+            }
+        }
+
+        return array_map(fn (array $row) => [
+            'days' => $row['last'] ? $row['days'].'–'.$row['last'] : $row['days'],
+            'hours' => $row['hours'],
+        ], $merged);
     }
 
     /**
@@ -189,6 +203,22 @@ class SiteData
     }
 
     /**
+     * Caption placed next to the big years figure: "de ani de activitate, din 2002" (number shown separately).
+     */
+    public function yearsCaption(): ?string
+    {
+        $founded = $this->founded();
+        if ($founded === null || $founded['years'] < 1) {
+            return null;
+        }
+
+        $n = $founded['years'];
+        $key = $n === 1 ? 'one' : (($n % 100 === 0 || $n % 100 >= 20) ? 'many' : 'few');
+
+        return __('site.about.years_caption.'.$key, ['year' => $founded['year']]);
+    }
+
+    /**
      * @return array<string, string> network => url
      */
     public function socials(): array
@@ -222,6 +252,25 @@ class SiteData
     public function routeIf(string $name, array $params = []): ?string
     {
         return Route::has($name) ? route($name, $params) : null;
+    }
+
+    /**
+     * Pre-render a partial owned by another module (forms). Must be called from a controller, BEFORE the page view starts
+     * rendering: a failing partial is reported and null is returned, so the page shows its fallback instead of a 500.
+     */
+    public function partial(string $name, array $data = []): ?\Illuminate\Support\HtmlString
+    {
+        if (! view()->exists($name)) {
+            return null;
+        }
+
+        try {
+            return new \Illuminate\Support\HtmlString(view($name, $data)->render());
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return null;
+        }
     }
 
     public function quoteUrl(?Service $service = null): string

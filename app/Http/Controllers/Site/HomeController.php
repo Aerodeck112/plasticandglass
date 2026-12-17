@@ -94,7 +94,7 @@ class HomeController extends SiteController
 
             case 'portfolio':
                 $data['items'] = PortfolioItem::query()->published()->with(['coverMedia', 'service'])
-                    ->orderByDesc('completed_on')->orderByDesc('id')->limit($limit(4, 8))->get();
+                    ->orderByDesc('completed_on')->orderByDesc('id')->limit($limit(5, 8))->get();
                 if ($data['items']->isEmpty()) {
                     return null;
                 }
@@ -106,6 +106,10 @@ class HomeController extends SiteController
                 if ($data['testimonials']->isEmpty()) {
                     return null; // never an empty or invented reviews block
                 }
+                break;
+
+            case 'quick_quote':
+                $data['form'] = $site->partial('forms.partials.quick-quote');
                 break;
 
             case 'faq':

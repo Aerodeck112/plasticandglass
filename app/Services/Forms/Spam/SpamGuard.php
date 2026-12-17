@@ -49,6 +49,11 @@ class SpamGuard
             $add(100, 'honeypot');
         }
 
+        // Optional captcha hook (off unless a verifier is bound AND forms.captcha_provider is set).
+        if (filled(settings('forms.captcha_provider')) && app()->bound(CaptchaVerifier::class) && ! app(CaptchaVerifier::class)->verify($request)) {
+            $add(100, 'captcha');
+        }
+
         $token = $this->tokens->read($schema->key, $request->input(self::TOKEN));
         $minimum = max(0, (int) ($schema->setting('min_fill_seconds') ?? settings('forms.min_fill_seconds', 3)));
 

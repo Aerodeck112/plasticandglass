@@ -1,0 +1,64 @@
+old_url,old_path,http_status,page_type,title,proposed_new_path,redirect_type,notes
+https://plasticandglass.ro/,/,200,page,Acasă - Plastic and Glass,/,none (aceeași cale),Home
+https://plasticandglass.ro/despre-noi/,/despre-noi/,200,page,Despre Plastic and Glass Targu Mures - echipa auto cu experienta,/despre-noi,301,
+https://plasticandglass.ro/parbrize-vopsitorie-tinichigerie/,/parbrize-vopsitorie-tinichigerie/,200,page,Parbrize vopsitorie tinichigerie Targu Mures,/servicii,301,Pagina „Servicii”
+https://plasticandglass.ro/constatare/,/constatare/,200,page,Constatare Auto - Plastic and Glass,/servicii/constatare-auto,301,"Serviciu găsit pe site, în afara listei-țintă; alternativă: /dosare-de-dauna"
+https://plasticandglass.ro/vopsitorie-auto/,/vopsitorie-auto/,200,page,Vopsitorie auto Targu Mures - finisaj profesional | Plastic Glass,/servicii/vopsitorie-auto,301,
+https://plasticandglass.ro/tinichigerie/,/tinichigerie/,200,page,Tinichigerie auto Targu Mures - reparatii caroserie | Plastic Glass,/servicii/tinichigerie-auto,301,
+https://plasticandglass.ro/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/,/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/,200,page,Parbrize - Plastic and Glass,/servicii/inlocuire-parbrize,301,"Pagina acoperă reparare + înlocuire; dacă se creează și /servicii/reparatii-parbrize, redirectul rămâne spre pagina principală de parbrize"
+https://plasticandglass.ro/bare-de-protectie/,/bare-de-protectie/,200,page,Bare de protectie Targu Mures - protectii auto | Plastic Glass,/servicii/reparatii-bare-protectie,301,
+https://plasticandglass.ro/dosare-de-dauna/,/dosare-de-dauna/,200,page,Dosare de dauna RCA Targu Mures | Plastic Glass,/dosare-de-dauna,301,
+https://plasticandglass.ro/galerie/,/galerie/,200,page,Galerie - Plastic and Glass,/galerie-foto,301,Galerie
+https://plasticandglass.ro/contact/,/contact/,200,page,Contact - Plastic and Glass,/contact,301,
+https://plasticandglass.ro/solicitare-serviciu-pag/,/solicitare-serviciu-pag/,200,page,Solicitare serviciu PAG - Plastic and Glass,/cerere-oferta,301,Formular solicitare deviz → pagina nouă de cerere ofertă
+https://plasticandglass.ro/solicitare-deviz-dauna-auto-asigurare/,/solicitare-deviz-dauna-auto-asigurare/,200,page,Solicitare deviz dauna auto asigurare - Plastic and Glass,/reparatii-prin-asigurare,301,Formular daune/programare; alternativă: /programari
+https://plasticandglass.ro/crm/,/crm/,200,page (aplicație internă),CRM - Plastic and Glass,,410,"Pagina de intrare în CRM-ul vechi (în sitemap, indexabilă!). Nu se migrează public; noul panou este /admin. Alternativ 302 → /admin doar dacă personalul are bookmark-uri."
+https://plasticandglass.ro/galerie/page/2/,/galerie/page/2/,200,paginare,Galerie - Plastic and Glass,/galerie-foto,301,"Paginare „load more”; canonical deja spre /galerie/. Pagina 4+ este goală („No Images Found!”), iar /galerie/page/N/ răspunde 200 pentru orice N."
+https://plasticandglass.ro/galerie/page/3/,/galerie/page/3/,200,paginare,Galerie - Plastic and Glass,/galerie-foto,301,"Paginare „load more”; canonical deja spre /galerie/. Pagina 4+ este goală („No Images Found!”), iar /galerie/page/N/ răspunde 200 pentru orice N."
+https://plasticandglass.ro/galerie/page/4/,/galerie/page/4/,200,paginare,Galerie - Plastic and Glass,/galerie-foto,301,"Paginare „load more”; canonical deja spre /galerie/. Pagina 4+ este goală („No Images Found!”), iar /galerie/page/N/ răspunde 200 pentru orice N."
+https://plasticandglass.ro/galerie/page/{N}/,/galerie/page/{N}/,200,paginare (tipar),,/galerie-foto,301,Regulă: ^/galerie/page/\d+/?$
+https://plasticandglass.ro/parbrize/,/parbrize/,301,redirect existent,→ /parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/,/servicii/inlocuire-parbrize,301,"Redirect „ghicit” de WordPress; folosit în linkuri interne (slider, home, Servicii). Trebuie păstrat."
+https://plasticandglass.ro/tinichigerie-auto-mures/,/tinichigerie-auto-mures/,404,link intern rupt,,/servicii/tinichigerie-auto,301,Legat din home (secțiunea „Asistență clienți”); 404 azi.
+https://plasticandglass.ro/vopsitorie-auto-mures/,/vopsitorie-auto-mures/,404,link intern rupt,,/servicii/vopsitorie-auto,301,Legat din home; 404 azi.
+https://plasticandglass.ro/constatare-auto/,/constatare-auto/,404,link intern rupt,,/servicii/constatare-auto,301,Legat din pagina Servicii; 404 azi.
+https://plasticandglass.ro/service-auto-targu-mures/,/service-auto-targu-mures/,301,slug vechi home,→ /,/,301,Slug-ul WP al paginii de start (pagina 525); azi 301 → /.
+https://plasticandglass.ro/service-auto-targu-mures/{attachment-slug}/,/service-auto-targu-mures/{attachment-slug}/,DE VERIFICAT MANUAL,attachment (tipar),,/galerie-foto,301,Pagini de atașament; Yoast le redirecționează către fișier (ex. ?attachment_id=643 → 301 spre .png).
+https://plasticandglass.ro/?attachment_id={ID},/?attachment_id={ID},301,attachment (tipar),,/galerie-foto,301,Azi 301 către fișierul media.
+"https://plasticandglass.ro/?p={ID} , /?page_id={ID}","/?p={ID} , /?page_id={ID}",301,permalink scurt (tipar),,(pagina corespunzătoare),301,"Mapare: 525→/, 13→/despre-noi, 12→/servicii, 27→/contact, 640→/galerie-foto, 775→/servicii/vopsitorie-auto, 776→/servicii/constatare-auto, 777→/servicii/tinichigerie-auto, 778→/servicii/inlocuire-parbrize, 779→/servicii/reparatii-bare-protectie, 780→/dosare-de-dauna, 1172→/reparatii-prin-asigurare, 1177→/cerere-oferta"
+https://plasticandglass.ro/author/plastic/,/author/plastic/,200,arhivă autor,"plastic, autor la Plastic and Glass",,410,noindex; fără conținut. Expune numele de utilizator.
+https://plasticandglass.ro/author/zoli/,/author/zoli/,200,arhivă autor,"Zoli, autor la Plastic and Glass",,410,noindex; fără conținut. Expune numele de utilizator.
+https://plasticandglass.ro/category/uncategorized/,/category/uncategorized/,200,arhivă categorie,Arhive Uncategorized - Plastic and Glass,,410,Indexabilă dar goală (0 articole). Alternativ 301 → /blog când blogul are conținut.
+https://plasticandglass.ro/feed/,/feed/,200,feed RSS,Plastic and Glass,,410,Feed gol (0 articole). Dacă noul blog are RSS: 301 → /blog/feed.
+https://plasticandglass.ro/comments/feed/,/comments/feed/,200,feed RSS,,,410,
+https://plasticandglass.ro/{orice}/feed/,/{orice}/feed/,DE VERIFICAT MANUAL,feed (tipar),,,410,
+https://plasticandglass.ro/?s={termen},/?s={termen},200,căutare,Ai căutat după … - Plastic and Glass,,410 sau ignorat,noindex. Noul site nu are căutare pe /?s=.
+https://plasticandglass.ro/sitemap_index.xml,/sitemap_index.xml,200,sitemap,,/sitemap.xml,301,Declarat în robots.txt și probabil în Search Console.
+https://plasticandglass.ro/page-sitemap.xml,/page-sitemap.xml,200,sitemap,,/sitemap.xml,301,
+https://plasticandglass.ro/wpr_templates-sitemap.xml,/wpr_templates-sitemap.xml,200,sitemap,,/sitemap.xml,301,Conține șabloanele de header/footer – nu trebuia indexat.
+https://plasticandglass.ro/sitemap.xml,/sitemap.xml,301,sitemap,→ /sitemap_index.xml,/sitemap.xml,none,Devine sitemap-ul real.
+https://plasticandglass.ro/wp-sitemap.xml,/wp-sitemap.xml,301,sitemap,→ /sitemap_index.xml,/sitemap.xml,301,
+https://plasticandglass.ro/?wpr_templates=user-header-carwash-v1-header,/?wpr_templates=user-header-carwash-v1-header,301,șablon Elementor (în sitemap),→ /,/,301,În sitemap; azi redirecționează spre home.
+https://plasticandglass.ro/?wpr_templates=user-footer-carwash-v1-footer,/?wpr_templates=user-footer-carwash-v1-footer,301,șablon Elementor (în sitemap),→ /,/,301,
+https://plasticandglass.ro/?elementor_library=kit-implicit,/?elementor_library=kit-implicit,301,șablon Elementor,→ /,/,301,
+https://plasticandglass.ro/?elementor_library=default-kit,/?elementor_library=default-kit,301,șablon Elementor,→ /,/,301,
+https://plasticandglass.ro/plasticglassvitim/,/plasticglassvitim/,200,login WordPress ascuns,Autentificare,,410,"URL de login (ascuns cu plugin, dar legat public din /crm/). Fără redirect către noul /admin."
+https://plasticandglass.ro/glass/*,/glass/*,DE VERIFICAT MANUAL,wp-admin mutat,,,410,Interzis în robots.txt; necrawl-at. Include admin-post.php și admin-ajax.php (endpoint-urile formularelor).
+https://plasticandglass.ro/wp-login.php,/wp-login.php,404,login WordPress,,,410,
+https://plasticandglass.ro/xmlrpc.php,/xmlrpc.php,405,XML-RPC,,,410,
+https://plasticandglass.ro/wp-json/*,/wp-json/*,200,REST API,,,410,
+https://plasticandglass.ro/crm-manifest.json,/crm-manifest.json,301,PWA CRM,,,410,
+https://plasticandglass.ro/crm-sw.js,/crm-sw.js,301,PWA CRM (service worker),,,410,Atenție: un service worker vechi poate rămâne înregistrat pe telefoanele personalului; răspunsul 410/404 îl dezînregistrează.
+https://plasticandglass.ro/wp-content/uploads/{an}/{luna}/{fișier},/wp-content/uploads/{an}/{luna}/{fișier},200,fișiere media (tipar),,"(noua cale media, dacă imaginea este păstrată)",301 pentru imaginile păstrate / 410 pentru rest,Imaginile sunt indexabile în Google Imagini. Lista completă: assets/manifest.json. Fișierele încărcate de clienți (2026/*) trebuie să răspundă 410 și să fie șterse de pe serverul vechi.
+https://plasticandglass.ro/wp-content/uploads/2024/04/sitemap.xml,/wp-content/uploads/2024/04/sitemap.xml,200,fișier încărcat,,,410,Fișier XML rătăcit în biblioteca media.
+"https://plasticandglass.ro/wp-content/*, /wp-includes/*","/wp-content/*, /wp-includes/*",200,resurse WP (tipar),,,410,
+https://plasticandglass.ro/blog/,/blog/,404,inexistent pe site-ul vechi,,/blog,none,Calea-țintă este liberă (404 azi) – nicio coliziune.
+https://plasticandglass.ro/servicii/,/servicii/,404,inexistent pe site-ul vechi,,/servicii,none,Calea-țintă este liberă (404 azi) – nicio coliziune.
+https://plasticandglass.ro/programari/,/programari/,404,inexistent pe site-ul vechi,,/programari,none,Calea-țintă este liberă (404 azi) – nicio coliziune.
+https://plasticandglass.ro/galerie-foto/,/galerie-foto/,404,inexistent pe site-ul vechi,,/galerie-foto,none,Calea-țintă este liberă (404 azi) – nicio coliziune.
+https://plasticandglass.ro/politica-de-confidentialitate/,/politica-de-confidentialitate/,404,inexistent pe site-ul vechi,,/politica-de-confidentialitate,none,Calea-țintă este liberă (404 azi) – nicio coliziune.
+https://plasticandglass.ro/politica-cookies/,/politica-cookies/,404,inexistent pe site-ul vechi,,/politica-cookies,none,Calea-țintă este liberă (404 azi) – nicio coliziune.
+https://plasticandglass.ro/termeni-si-conditii/,/termeni-si-conditii/,404,inexistent pe site-ul vechi,,/termeni-si-conditii,none,Calea-țintă este liberă (404 azi) – nicio coliziune.
+https://plasticandglass.ro/Contact/ (variante cu majuscule),/Contact/ (variante cu majuscule),200,duplicat,,(forma cu minuscule),301,WordPress răspunde 200 la variante de majuscule; canonical corect. Noul site: normalizare la minuscule.
+https://plasticandglass.ro/{cale} fără slash final,/{cale} fără slash final,301,normalizare,→ cu slash final,(noua formă fără slash final),301,Site-ul vechi folosește slash final; arhitectura nouă nu. Un singur salt: /contact/ → /contact.
+https://www.plasticandglass.ro/*,https://www.plasticandglass.ro/*,301,gazdă www,→ https://plasticandglass.ro/*,https://plasticandglass.ro/{cale nouă},301,Canonic = fără www. De făcut într-un singur salt (www + cale veche → cale nouă).
+"http://plasticandglass.ro/* , http://www.plasticandglass.ro/*","http://plasticandglass.ro/* , http://www.plasticandglass.ro/*",DE VERIFICAT MANUAL,HTTP,,https://plasticandglass.ro/{cale nouă},301,Nu a putut fi testat din mediul de audit (portul 80 blocat de proxy) – DE VERIFICAT MANUAL

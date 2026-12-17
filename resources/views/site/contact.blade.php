@@ -15,8 +15,8 @@
             </div>
             <div class="pg-formbox">
                 <h2 class="pg-h3">{{ __('site.contact.form_title') }}</h2>
-                @if (view()->exists('forms.partials.contact'))
-                    @include('forms.partials.contact')
+                @if ($form)
+                    {{ $form }}
                 @else
                     <div class="pg-stack">
                         <p>{{ __('site.contact.form_fallback') }}</p>

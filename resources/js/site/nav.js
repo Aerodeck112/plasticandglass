@@ -51,7 +51,7 @@ export function initNav() {
         }
     });
     drawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => (drawer.open = false)));
-    window.matchMedia('(min-width: 72em)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 77em)').addEventListener('change', (event) => {
         if (event.matches) drawer.open = false;
     });
 }

@@ -4,6 +4,7 @@ namespace App\Services\Media;
 
 use App\Models\Media;
 use GdImage;
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -517,7 +518,7 @@ class MediaManager
         return $value === '' ? null : Str::limit($value, 255, '');
     }
 
-    protected function disk(): \Illuminate\Contracts\Filesystem\Filesystem
+    protected function disk(): Filesystem
     {
         return Storage::disk(self::DISK);
     }

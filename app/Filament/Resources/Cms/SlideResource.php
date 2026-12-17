@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Cms;
 
 use App\Filament\Resources\Cms\Components\MediaPicker;
+use App\Filament\Resources\Cms\Support\CmsFields;
 use App\Filament\Resources\Cms\Support\CmsTable;
 use App\Models\Slide;
 use BackedEnum;
@@ -40,7 +41,7 @@ class SlideResource extends CmsResource
 
     public static function linkInput(string $name, string $label): TextInput
     {
-        return \App\Filament\Resources\Cms\Support\CmsFields::link($name, $label);
+        return CmsFields::link($name, $label);
     }
 
     public static function form(Schema $schema): Schema

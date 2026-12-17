@@ -138,6 +138,7 @@ return [
         'file_count' => ':count din :max',
         'min_files' => 'Încarcă cel puțin :min fișiere.',
         'required_file' => 'Încarcă documentul cerut.',
+        'step_count' => 'Pasul :current din :total: :title',
         'plate_duplicate' => 'Avem deja o solicitare în lucru pentru acest număr de înmatriculare.',
     ],
 

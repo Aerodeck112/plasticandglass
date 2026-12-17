@@ -262,7 +262,7 @@ class DatabaseDumper
 
         $value = (string) $value;
 
-        if ($numeric && preg_match('/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/', $value)) {
+        if ($numeric && preg_match('/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/D', $value)) {
             return $value;
         }
 
@@ -302,7 +302,7 @@ class DatabaseDumper
 
     protected function number(mixed $value): string
     {
-        return is_int($value) || (is_string($value) && preg_match('/^-?\d+$/', $value)) ? (string) $value : '0';
+        return is_int($value) || (is_string($value) && preg_match('/^-?\d+$/D', $value)) ? (string) $value : '0';
     }
 
     /**

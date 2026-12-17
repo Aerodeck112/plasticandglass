@@ -364,7 +364,11 @@ return [
 
     'about' => [
         'facts_label' => 'Date despre companie',
-        'years_caption' => 'ani de activitate, din :year',
+        'years_caption' => [
+            'one' => 'an de activitate, din :year',
+            'few' => 'ani de activitate, din :year',
+            'many' => 'de ani de activitate, din :year',
+        ],
         'legal_name' => 'Denumire',
         'cui' => 'Cod unic de înregistrare',
         'reg_com' => 'Nr. Registrul Comerțului',

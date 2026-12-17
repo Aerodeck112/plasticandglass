@@ -25,7 +25,8 @@ class EditRole extends EditRecord
         /** @var Role $role */
         $role = $this->getRecord();
 
-        return $data + PermissionMatrix::state($role->permissions->pluck('name')->all());
+        // Only permissions offered in the matrix (those the actor may grant) are loaded; the rest are preserved on save.
+        return $data + PermissionMatrix::state(array_values(array_intersect($role->permissions->pluck('name')->all(), RoleResource::grantable())));
     }
 
     protected function mutateFormDataBeforeSave(array $data): array

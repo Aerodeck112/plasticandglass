@@ -306,4 +306,22 @@ return [
     'legal_basis' => [
         'confirmation' => 'Confirm că am verificat temeiul legal ales, că adresa este o adresă generală a companiei (nu a unei persoane) și că mesajele vor conține identitatea expeditorului și un link de dezabonare.',
     ],
+
+    'review' => [
+        'lead_title' => 'Colaborare B2B – :company',
+        'rejected_note' => 'Prospect respins. Motiv: :reason',
+        'dnc_note' => 'Marcat „nu contacta”. Motiv: :reason',
+        'errors' => [
+            'forbidden' => 'Nu aveți permisiunea necesară pentru această acțiune.',
+            'locked' => 'Prospectul este în starea „:status” și nu mai poate fi modificat astfel.',
+            'convert_status' => 'Doar un prospect aprobat poate fi transformat în client.',
+            'no_email' => 'Prospectul nu are o adresă de e-mail generală.',
+            'not_approved' => 'Prospectul trebuie mai întâi aprobat.',
+            'not_eligible' => 'Adresa nu este clasificată ca adresă generală de companie, deci nu poate fi folosită pentru comunicări comerciale.',
+            'suppressed' => 'Adresa se află pe lista de excludere.',
+            'opted_out' => 'Adresa a fost dezabonată sau respinsă anterior și nu poate fi reabonată.',
+            'basis' => 'Alegeți un temei legal valid.',
+            'confirmation' => 'Indicați sursa temeiului legal și bifați confirmarea.',
+        ],
+    ],
 ];
