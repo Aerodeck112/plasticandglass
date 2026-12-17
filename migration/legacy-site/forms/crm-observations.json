@@ -1,0 +1,36 @@
+{
+ "_note": "Dedus exclusiv din JS-ul inline public al paginii /crm/ (forms/src__pgcrm-front-js-after.js). Niciun apel către endpoint-uri nu a fost făcut. Util pentru maparea lead-urilor în noul CRM.",
+ "lead_fields": [
+  "id",
+  "name",
+  "crm_type",
+  "subtitle",
+  "date",
+  "email",
+  "phone",
+  "plate",
+  "vin",
+  "status",
+  "assignee",
+  "followup",
+  "appointment",
+  "admin_link",
+  "timeline[{t,e}]"
+ ],
+ "default_status": "Nou",
+ "status_list": "DE VERIFICAT MANUAL (coloanele kanban sunt randate doar pentru utilizatori autentificați)",
+ "ajax_actions": [
+  "pag_crm_list (q, type)",
+  "pag_crm_update (status, assignee, followup, appointment)",
+  "pag_crm_note (note)",
+  "pag_crm_delete (doar admin)"
+ ],
+ "features": [
+  "kanban drag&drop pe status",
+  "căutare + filtru pe tip",
+  "sertar detalii cu istoric (timeline) și notițe",
+  "butoane Apel (tel:) și WhatsApp (wa.me, 0→40)",
+  "PWA: /crm-manifest.json + service worker /crm-sw.js"
+ ],
+ "login_url_linked_publicly": "https://plasticandglass.ro/plasticglassvitim/ (URL de login ascuns, dar legat public din /crm/)"
+}

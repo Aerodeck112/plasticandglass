@@ -38,6 +38,17 @@ return [
             'report' => false,
         ],
 
+        // Private files (attachments, claim documents, backups, generated PDFs).
+        // Never web-accessible; downloads go through authorised controllers only.
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private'),
+            'visibility' => 'private',
+            'serve' => false,
+            'throw' => false,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

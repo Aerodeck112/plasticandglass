@@ -1,0 +1,133 @@
+{
+ "form_key": "contact-scurt-servicii",
+ "title": "Formular scurt „Contactează-ne acum pentru o consultanță profesională !” (pagini de servicii)",
+ "technology": {
+  "plugin": "Royal Elementor Addons 1.7.1065 – widget „Form Builder” (wpr-form-builder)",
+  "transport": "AJAX către https://plasticandglass.ro/glass/admin-ajax.php (WprConfig.ajaxurl) cu nonce WprConfig.nonce; acțiune configurată: [\"email\"]",
+  "recaptcha": "neconfigurat (site_key gol)"
+ },
+ "source_pages": [
+  {
+   "url": "https://plasticandglass.ro/constatare/",
+   "widget_id": "955a764",
+   "post_id": 776
+  },
+  {
+   "url": "https://plasticandglass.ro/vopsitorie-auto/",
+   "widget_id": "b81e874",
+   "post_id": 775
+  },
+  {
+   "url": "https://plasticandglass.ro/tinichigerie/",
+   "widget_id": "9426967",
+   "post_id": 777
+  },
+  {
+   "url": "https://plasticandglass.ro/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/",
+   "widget_id": "be6964d",
+   "post_id": 778
+  },
+  {
+   "url": "https://plasticandglass.ro/bare-de-protectie/",
+   "widget_id": "4f0f554",
+   "post_id": 779
+  },
+  {
+   "url": "https://plasticandglass.ro/dosare-de-dauna/",
+   "widget_id": "62e86d7",
+   "post_id": 780
+  }
+ ],
+ "html": {
+  "form_class": "wpr-form",
+  "name": "Bare de Protecție",
+  "name_note": "Același nume intern pe toate cele 6 pagini (formular copiat).",
+  "method": "post",
+  "novalidate": true
+ },
+ "hidden_fields": [
+  {
+   "name": "post_id",
+   "value": "<ID pagină>"
+  },
+  {
+   "name": "form_id",
+   "value": "<ID widget>"
+  },
+  {
+   "name": "referer_title",
+   "value": "<titlul SEO al paginii>"
+  },
+  {
+   "name": "queried_id",
+   "value": "<ID pagină>"
+  }
+ ],
+ "heading_above": "Contactează-ne acum pentru o consultanță profesională !",
+ "steps": [
+  {
+   "step": 1,
+   "groups": [
+    {
+     "group": "main",
+     "fields": [
+      {
+       "name": "form_fields[name]",
+       "label": "Nume Prenume",
+       "type": "text",
+       "required": false,
+       "id": "form-field-name",
+       "placeholder": "Nume",
+       "default": null
+      },
+      {
+       "name": "form_fields[9820f57]",
+       "label": "Număr de telefon",
+       "type": "number",
+       "required": false,
+       "id": "form-field-9820f57",
+       "placeholder": "Număr de telefon",
+       "default": null,
+       "note": "type=number: nu acceptă „+”, spații sau 0 inițial corect – defect de preluat ca type=tel."
+      },
+      {
+       "name": "form_fields[message]",
+       "label": "Mesaj",
+       "type": "textarea",
+       "required": false,
+       "id": "form-field-message",
+       "placeholder": "Mesaj",
+       "default": null,
+       "rows": 7
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "submit": {
+  "label": "Trimite"
+ },
+ "conditional_logic": [],
+ "validation": {
+  "client": "Niciun câmp obligatoriu; novalidate.",
+  "server": "DE VERIFICAT MANUAL"
+ },
+ "messages": {
+  "success": "Solicitarea a fost trimisă",
+  "error": "Submission failed"
+ },
+ "consent": null,
+ "antispam": {
+  "captcha": null
+ },
+ "redirect_url": "",
+ "actions": [
+  "email"
+ ],
+ "email_recipient": "DE VERIFICAT MANUAL",
+ "screenshots": [
+  "screenshots/forms/desktop__service-page-form.png",
+  "screenshots/forms/mobile__service-page-form.png"
+ ]
+}

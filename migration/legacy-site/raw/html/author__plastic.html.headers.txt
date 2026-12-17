@@ -1,0 +1,14 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/2 200 
+content-type: text/html; charset=UTF-8
+link: <https://plasticandglass.ro/wp-json/>; rel="https://api.w.org/"
+link: <https://plasticandglass.ro/wp-json/wp/v2/users/1>; rel="alternate"; title="JSON"; type="application/json"
+x-litespeed-cache-control: public,max-age=604800
+x-litespeed-tag: 717_author,717_URL.da2580f67c7aec8f1a0fdc6d14cf47c2,717_A.1,717_
+etag: "106-1797494105;;;"
+x-litespeed-cache: miss
+date: Thu, 17 Dec 2026 07:55:05 GMT
+
+
+__CODE__200

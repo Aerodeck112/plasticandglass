@@ -1,0 +1,728 @@
+[
+ {
+  "url": "http://plasticandglass.ro/",
+  "final_url": "http://plasticandglass.ro/",
+  "status": 0,
+  "content_type": "",
+  "chain": [
+   {
+    "url": "http://plasticandglass.ro/",
+    "status": 0,
+    "location": null
+   }
+  ],
+  "file": null
+ },
+ {
+  "url": "http://www.plasticandglass.ro/",
+  "final_url": "http://www.plasticandglass.ro/",
+  "status": 0,
+  "content_type": "",
+  "chain": [
+   {
+    "url": "http://www.plasticandglass.ro/",
+    "status": 0,
+    "location": null
+   }
+  ],
+  "file": null
+ },
+ {
+  "url": "https://plasticandglass.ro/",
+  "final_url": "https://plasticandglass.ro/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/home.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/?elementor_library=default-kit",
+  "final_url": "https://plasticandglass.ro",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/?elementor_library=default-kit",
+    "status": 301,
+    "location": "https://plasticandglass.ro"
+   },
+   {
+    "url": "https://plasticandglass.ro",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/home.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/?elementor_library=kit-implicit",
+  "final_url": "https://plasticandglass.ro",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/?elementor_library=kit-implicit",
+    "status": 301,
+    "location": "https://plasticandglass.ro"
+   },
+   {
+    "url": "https://plasticandglass.ro",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/home.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/?s=parbriz",
+  "final_url": "https://plasticandglass.ro/?s=parbriz",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/?s=parbriz",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/home__q_s_parbriz.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/?wpr_templates=user-footer-carwash-v1-footer",
+  "final_url": "https://plasticandglass.ro",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/?wpr_templates=user-footer-carwash-v1-footer",
+    "status": 301,
+    "location": "https://plasticandglass.ro"
+   },
+   {
+    "url": "https://plasticandglass.ro",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/home.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/?wpr_templates=user-header-carwash-v1-header",
+  "final_url": "https://plasticandglass.ro",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/?wpr_templates=user-header-carwash-v1-header",
+    "status": 301,
+    "location": "https://plasticandglass.ro"
+   },
+   {
+    "url": "https://plasticandglass.ro",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/home.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/author-sitemap.xml",
+  "final_url": "https://plasticandglass.ro/author-sitemap.xml",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/author-sitemap.xml",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/author-sitemap.xml.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/author/plastic/",
+  "final_url": "https://plasticandglass.ro/author/plastic/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/author/plastic/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/author__plastic.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/author/zoli/",
+  "final_url": "https://plasticandglass.ro/author/zoli/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/author/zoli/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/author__zoli.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/bare-de-protectie/",
+  "final_url": "https://plasticandglass.ro/bare-de-protectie/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/bare-de-protectie/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/bare-de-protectie.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/blog/",
+  "final_url": "https://plasticandglass.ro/blog/",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/blog/",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/blog.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/category/uncategorized/",
+  "final_url": "https://plasticandglass.ro/category/uncategorized/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/category/uncategorized/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/category__uncategorized.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/comments/feed/",
+  "final_url": "https://plasticandglass.ro/comments/feed/",
+  "status": 200,
+  "content_type": "application/rss+xml; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/comments/feed/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/comments__feed.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/constatare/",
+  "final_url": "https://plasticandglass.ro/constatare/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/constatare/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/constatare.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/contact/",
+  "final_url": "https://plasticandglass.ro/contact/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/contact/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/contact.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/crm/",
+  "final_url": "https://plasticandglass.ro/crm/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/crm/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/crm.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/despre-noi/",
+  "final_url": "https://plasticandglass.ro/despre-noi/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/despre-noi/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/despre-noi.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/dosare-de-dauna/",
+  "final_url": "https://plasticandglass.ro/dosare-de-dauna/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/dosare-de-dauna/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/dosare-de-dauna.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/favicon.ico",
+  "final_url": "https://plasticandglass.ro/favicon.ico",
+  "status": 404,
+  "content_type": "text/html",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/favicon.ico",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/favicon.ico.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/feed/",
+  "final_url": "https://plasticandglass.ro/feed/",
+  "status": 200,
+  "content_type": "application/rss+xml; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/feed/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/feed.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/galerie-foto/",
+  "final_url": "https://plasticandglass.ro/galerie-foto/",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/galerie-foto/",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/galerie-foto.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/galerie/",
+  "final_url": "https://plasticandglass.ro/galerie/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/galerie/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/galerie.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/pagina-inexistenta-test-404/",
+  "final_url": "https://plasticandglass.ro/pagina-inexistenta-test-404/",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/pagina-inexistenta-test-404/",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/pagina-inexistenta-test-404.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/",
+  "final_url": "https://plasticandglass.ro/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/parbrize-vopsitorie-tinichigerie/",
+  "final_url": "https://plasticandglass.ro/parbrize-vopsitorie-tinichigerie/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/parbrize-vopsitorie-tinichigerie/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/parbrize-vopsitorie-tinichigerie.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/parbrize/",
+  "final_url": "https://plasticandglass.ro/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/parbrize/",
+    "status": 301,
+    "location": "https://plasticandglass.ro/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/"
+   },
+   {
+    "url": "https://plasticandglass.ro/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/politica-cookies/",
+  "final_url": "https://plasticandglass.ro/politica-cookies/",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/politica-cookies/",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/politica-cookies.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/politica-de-confidentialitate/",
+  "final_url": "https://plasticandglass.ro/politica-de-confidentialitate/",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/politica-de-confidentialitate/",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/politica-de-confidentialitate.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/programari/",
+  "final_url": "https://plasticandglass.ro/programari/",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/programari/",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/programari.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/servicii/",
+  "final_url": "https://plasticandglass.ro/servicii/",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/servicii/",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/servicii.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/sitemap.xml",
+  "final_url": "https://plasticandglass.ro/sitemap_index.xml",
+  "status": 200,
+  "content_type": "text/xml; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/sitemap.xml",
+    "status": 301,
+    "location": "https://plasticandglass.ro/sitemap_index.xml"
+   },
+   {
+    "url": "https://plasticandglass.ro/sitemap_index.xml",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/sitemap_index.xml.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/solicitare-deviz-dauna-auto-asigurare/",
+  "final_url": "https://plasticandglass.ro/solicitare-deviz-dauna-auto-asigurare/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/solicitare-deviz-dauna-auto-asigurare/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/solicitare-deviz-dauna-auto-asigurare.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/solicitare-serviciu-pag/",
+  "final_url": "https://plasticandglass.ro/solicitare-serviciu-pag/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/solicitare-serviciu-pag/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/solicitare-serviciu-pag.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/termeni-si-conditii/",
+  "final_url": "https://plasticandglass.ro/termeni-si-conditii/",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/termeni-si-conditii/",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/termeni-si-conditii.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/tinichigerie/",
+  "final_url": "https://plasticandglass.ro/tinichigerie/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/tinichigerie/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/tinichigerie.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/vopsitorie-auto/",
+  "final_url": "https://plasticandglass.ro/vopsitorie-auto/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/vopsitorie-auto/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/vopsitorie-auto.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-sitemap.xml",
+  "final_url": "https://plasticandglass.ro/sitemap_index.xml",
+  "status": 200,
+  "content_type": "text/xml; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/wp-sitemap.xml",
+    "status": 301,
+    "location": "https://plasticandglass.ro/sitemap_index.xml"
+   },
+   {
+    "url": "https://plasticandglass.ro/sitemap_index.xml",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/sitemap_index.xml.html"
+ },
+ {
+  "url": "https://www.plasticandglass.ro/contact/",
+  "final_url": "https://plasticandglass.ro/contact/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://www.plasticandglass.ro/contact/",
+    "status": 301,
+    "location": "https://plasticandglass.ro/contact/"
+   },
+   {
+    "url": "https://plasticandglass.ro/contact/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/contact.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/tinichigerie-auto-mures/",
+  "final_url": "https://plasticandglass.ro/tinichigerie-auto-mures/",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/tinichigerie-auto-mures/",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/tinichigerie-auto-mures.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/vopsitorie-auto-mures/",
+  "final_url": "https://plasticandglass.ro/vopsitorie-auto-mures/",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/vopsitorie-auto-mures/",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/vopsitorie-auto-mures.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/plasticglassvitim/?redirect_to=https%3A%2F%2Fplasticandglass.ro%2Fcrm%2F",
+  "final_url": "https://plasticandglass.ro/plasticglassvitim/?redirect_to=https%3A%2F%2Fplasticandglass.ro%2Fcrm%2F",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/plasticglassvitim/?redirect_to=https%3A%2F%2Fplasticandglass.ro%2Fcrm%2F",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/plasticglassvitim__q_redirect_to_https_3A_2F_2Fplasticandglass_ro_2Fcrm_2F.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/galerie/page/2/",
+  "final_url": "https://plasticandglass.ro/galerie/page/2/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/galerie/page/2/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/galerie__page__2.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/constatare-auto/",
+  "final_url": "https://plasticandglass.ro/constatare-auto/",
+  "status": 404,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/constatare-auto/",
+    "status": 404,
+    "location": null
+   }
+  ],
+  "file": "raw/html/constatare-auto.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/plasticglassvitim/?action=lostpassword",
+  "final_url": "https://plasticandglass.ro/plasticglassvitim/?action=lostpassword",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/plasticglassvitim/?action=lostpassword",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/plasticglassvitim__q_action_lostpassword.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/galerie/page/3/",
+  "final_url": "https://plasticandglass.ro/galerie/page/3/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/galerie/page/3/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/galerie__page__3.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/plasticglassvitim/",
+  "final_url": "https://plasticandglass.ro/plasticglassvitim/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/plasticglassvitim/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/plasticglassvitim.html"
+ },
+ {
+  "url": "https://plasticandglass.ro/galerie/page/4/",
+  "final_url": "https://plasticandglass.ro/galerie/page/4/",
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+   {
+    "url": "https://plasticandglass.ro/galerie/page/4/",
+    "status": 200,
+    "location": null
+   }
+  ],
+  "file": "raw/html/galerie__page__4.html"
+ }
+]

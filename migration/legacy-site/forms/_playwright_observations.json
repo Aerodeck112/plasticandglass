@@ -1,0 +1,291 @@
+{
+ "blocked": [],
+ "dialogs": [
+  {
+   "vp": "desktop",
+   "type": "alert",
+   "msg": "Te rugăm să selectezi zona afectată."
+  },
+  {
+   "vp": "mobile",
+   "type": "alert",
+   "msg": "Te rugăm să selectezi zona afectată."
+  }
+ ],
+ "obs": {
+  "desktop": {
+   "d_initial": {
+    "active": "1",
+    "fill": "33%",
+    "dots": [
+     "pda2-step is-active",
+     "pda2-step",
+     "pda2-step"
+    ],
+    "claimDisplay": "none"
+   },
+   "d_step1_empty_next": {
+    "active": "1",
+    "fill": "33%",
+    "dots": [
+     "pda2-step is-active",
+     "pda2-step",
+     "pda2-step"
+    ],
+    "claimDisplay": "none"
+   },
+   "d_step1_first_invalid": {
+    "name": "last_name",
+    "msg": "Please fill out this field."
+   },
+   "d_step1_bad_email": {
+    "state": "1",
+    "invalid": {
+     "name": "email",
+     "msg": "Please include an '@' in the email address. 'not-an-email' is missing an '@'."
+    }
+   },
+   "d_step1_bad_year": {
+    "state": "1",
+    "invalid": {
+     "name": "car_year",
+     "msg": "Value must be greater than or equal to 1950."
+    }
+   },
+   "d_after_step1": {
+    "active": "2",
+    "fill": "66%",
+    "dots": [
+     "pda2-step is-done",
+     "pda2-step is-active",
+     "pda2-step"
+    ],
+    "claimDisplay": "none"
+   },
+   "d_phone_abc_accepted": true,
+   "d_step2_empty_next": {
+    "state": "2",
+    "invalid": {
+     "name": "drivable",
+     "msg": "Please select an item in the list."
+    }
+   },
+   "d_claim_nu": "none",
+   "d_step2_no_area": {
+    "state": "2",
+    "dialog": [
+     {
+      "vp": "desktop",
+      "type": "alert",
+      "msg": "Te rugăm să selectezi zona afectată."
+     }
+    ]
+   },
+   "d_claim_da": "",
+   "d_after_step2": {
+    "active": "3",
+    "fill": "100%",
+    "dots": [
+     "pda2-step is-done",
+     "pda2-step is-done",
+     "pda2-step is-active"
+    ],
+    "claimDisplay": ""
+   },
+   "d_step3_empty_submit": {
+    "submitReached": 1,
+    "sitePrevented": true,
+    "invalid": {
+     "name": "request_type",
+     "type": "radio",
+     "msg": "Please select one of these options."
+    },
+    "loading": false
+   },
+   "d_file_label_1": "dummy1.png",
+   "d_file_label_2": "2 fișiere selectate",
+   "d_two_files_valid": true,
+   "d_back_from_3": {
+    "active": "2",
+    "fill": "66%",
+    "dots": [
+     "pda2-step is-done",
+     "pda2-step is-active",
+     "pda2-step"
+    ],
+    "claimDisplay": ""
+   },
+   "d_back_from_2": {
+    "active": "1",
+    "fill": "33%",
+    "dots": [
+     "pda2-step is-active",
+     "pda2-step",
+     "pda2-step"
+    ],
+    "claimDisplay": ""
+   },
+   "d_values_kept": "Test",
+   "d_computed": {
+    "grid": "487px 487px",
+    "benefits": "320.656px 320.672px 320.656px",
+    "cardW": 1040
+   },
+   "s_tesseract": "undefined",
+   "s_ocr_status_after_image": "OCR indisponibil momentan. Completează manual câmpurile.",
+   "s_doc_label": "dummy1.png",
+   "s_photos_label": "3 fișiere selectate",
+   "s_validity": {
+    "novalidate": true,
+    "formValid": true,
+    "servicesRequiredAttr": false
+   },
+   "s_computed": {
+    "grid": "461px 461px",
+    "upload": "row",
+    "cardW": 980
+   },
+   "slider": {
+    "slick": "wpr-advanced-slider slick-initialized slick-slider slick-dotted",
+    "h": 900
+   }
+  },
+  "mobile": {
+   "d_initial": {
+    "active": "1",
+    "fill": "33%",
+    "dots": [
+     "pda2-step is-active",
+     "pda2-step",
+     "pda2-step"
+    ],
+    "claimDisplay": "none"
+   },
+   "d_step1_empty_next": {
+    "active": "1",
+    "fill": "33%",
+    "dots": [
+     "pda2-step is-active",
+     "pda2-step",
+     "pda2-step"
+    ],
+    "claimDisplay": "none"
+   },
+   "d_step1_first_invalid": {
+    "name": "last_name",
+    "msg": "Please fill out this field."
+   },
+   "d_step1_bad_email": {
+    "state": "1",
+    "invalid": {
+     "name": "email",
+     "msg": "Please include an '@' in the email address. 'not-an-email' is missing an '@'."
+    }
+   },
+   "d_step1_bad_year": {
+    "state": "1",
+    "invalid": {
+     "name": "car_year",
+     "msg": "Value must be greater than or equal to 1950."
+    }
+   },
+   "d_after_step1": {
+    "active": "2",
+    "fill": "66%",
+    "dots": [
+     "pda2-step is-done",
+     "pda2-step is-active",
+     "pda2-step"
+    ],
+    "claimDisplay": "none"
+   },
+   "d_phone_abc_accepted": true,
+   "d_step2_empty_next": {
+    "state": "2",
+    "invalid": {
+     "name": "drivable",
+     "msg": "Please select an item in the list."
+    }
+   },
+   "d_claim_nu": "none",
+   "d_step2_no_area": {
+    "state": "2",
+    "dialog": [
+     {
+      "vp": "mobile",
+      "type": "alert",
+      "msg": "Te rugăm să selectezi zona afectată."
+     }
+    ]
+   },
+   "d_claim_da": "",
+   "d_after_step2": {
+    "active": "3",
+    "fill": "100%",
+    "dots": [
+     "pda2-step is-done",
+     "pda2-step is-done",
+     "pda2-step is-active"
+    ],
+    "claimDisplay": ""
+   },
+   "d_step3_empty_submit": {
+    "submitReached": 1,
+    "sitePrevented": true,
+    "invalid": {
+     "name": "request_type",
+     "type": "radio",
+     "msg": "Please select one of these options."
+    },
+    "loading": false
+   },
+   "d_file_label_1": "dummy1.png",
+   "d_file_label_2": "2 fișiere selectate",
+   "d_two_files_valid": true,
+   "d_back_from_3": {
+    "active": "2",
+    "fill": "66%",
+    "dots": [
+     "pda2-step is-done",
+     "pda2-step is-active",
+     "pda2-step"
+    ],
+    "claimDisplay": ""
+   },
+   "d_back_from_2": {
+    "active": "1",
+    "fill": "33%",
+    "dots": [
+     "pda2-step is-active",
+     "pda2-step",
+     "pda2-step"
+    ],
+    "claimDisplay": ""
+   },
+   "d_values_kept": "Test",
+   "d_computed": {
+    "grid": "296px",
+    "benefits": "296px",
+    "cardW": 350
+   },
+   "s_tesseract": "undefined",
+   "s_ocr_status_after_image": "OCR indisponibil momentan. Completează manual câmpurile.",
+   "s_doc_label": "dummy1.png",
+   "s_photos_label": "3 fișiere selectate",
+   "s_validity": {
+    "novalidate": true,
+    "formValid": true,
+    "servicesRequiredAttr": false
+   },
+   "s_computed": {
+    "grid": "304px",
+    "upload": "column",
+    "cardW": 350
+   },
+   "slider": {
+    "slick": "wpr-advanced-slider slick-initialized slick-slider slick-dotted",
+    "h": 844
+   }
+  }
+ }
+}

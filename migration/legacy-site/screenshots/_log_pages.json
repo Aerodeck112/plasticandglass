@@ -1,0 +1,182 @@
+[
+ {
+  "shot": "desktop__home",
+  "status": 200,
+  "h": 8586
+ },
+ {
+  "shot": "desktop__despre-noi",
+  "status": 200,
+  "h": 2098
+ },
+ {
+  "shot": "desktop__servicii",
+  "status": 200,
+  "h": 1589
+ },
+ {
+  "shot": "desktop__constatare",
+  "status": 200,
+  "h": 2679
+ },
+ {
+  "shot": "desktop__vopsitorie-auto",
+  "status": 200,
+  "h": 3408
+ },
+ {
+  "shot": "desktop__tinichigerie",
+  "status": 200,
+  "h": 2486
+ },
+ {
+  "shot": "desktop__parbrize",
+  "status": 200,
+  "h": 2630
+ },
+ {
+  "shot": "desktop__bare-de-protectie",
+  "status": 200,
+  "h": 2599
+ },
+ {
+  "shot": "desktop__dosare-de-dauna",
+  "status": 200,
+  "h": 2370
+ },
+ {
+  "shot": "desktop__galerie",
+  "status": 200,
+  "h": 2209
+ },
+ {
+  "shot": "desktop__galerie-p2",
+  "status": 200,
+  "h": 2209
+ },
+ {
+  "shot": "desktop__galerie-p3",
+  "status": 200,
+  "h": 1742
+ },
+ {
+  "shot": "desktop__galerie-p4",
+  "status": 200,
+  "h": 950
+ },
+ {
+  "shot": "desktop__contact",
+  "status": 200,
+  "h": 1753
+ },
+ {
+  "shot": "desktop__solicitare-serviciu-pag",
+  "status": 200,
+  "h": 2200
+ },
+ {
+  "shot": "desktop__solicitare-deviz-dauna",
+  "status": 200,
+  "h": 1751
+ },
+ {
+  "shot": "desktop__crm",
+  "status": 200,
+  "h": 900
+ },
+ {
+  "shot": "desktop__404",
+  "status": 404,
+  "h": 900
+ },
+ {
+  "shot": "mobile__home",
+  "status": 200,
+  "h": 12979
+ },
+ {
+  "shot": "mobile__despre-noi",
+  "status": 200,
+  "h": 2507
+ },
+ {
+  "shot": "mobile__servicii",
+  "status": 200,
+  "h": 2360
+ },
+ {
+  "shot": "mobile__constatare",
+  "status": 200,
+  "h": 2553
+ },
+ {
+  "shot": "mobile__vopsitorie-auto",
+  "status": 200,
+  "h": 2993
+ },
+ {
+  "shot": "mobile__tinichigerie",
+  "status": 200,
+  "h": 2989
+ },
+ {
+  "shot": "mobile__parbrize",
+  "status": 200,
+  "h": 2806
+ },
+ {
+  "shot": "mobile__bare-de-protectie",
+  "status": 200,
+  "h": 3149
+ },
+ {
+  "shot": "mobile__dosare-de-dauna",
+  "status": 200,
+  "h": 2784
+ },
+ {
+  "shot": "mobile__galerie",
+  "status": 200,
+  "h": 3063
+ },
+ {
+  "shot": "mobile__galerie-p2",
+  "status": 200,
+  "h": 2966
+ },
+ {
+  "shot": "mobile__galerie-p3",
+  "status": 200,
+  "h": 2162
+ },
+ {
+  "shot": "mobile__galerie-p4",
+  "status": 200,
+  "h": 844
+ },
+ {
+  "shot": "mobile__contact",
+  "status": 200,
+  "h": 2024
+ },
+ {
+  "shot": "mobile__solicitare-serviciu-pag",
+  "status": 200,
+  "h": 2767
+ },
+ {
+  "shot": "mobile__solicitare-deviz-dauna",
+  "status": 200,
+  "h": 2253
+ },
+ {
+  "shot": "mobile__crm",
+  "status": 200,
+  "h": 844
+ },
+ {
+  "shot": "mobile__404",
+  "status": 404,
+  "h": 844
+ }
+]

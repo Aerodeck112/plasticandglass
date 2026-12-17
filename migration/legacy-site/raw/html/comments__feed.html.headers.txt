@@ -1,0 +1,13 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/2 200 
+last-modified: Sun, 29 Mar 2026 14:19:09 GMT
+etag: "e9e0ef316cc4345e6331c2cb0e36ffc3"
+link: <https://plasticandglass.ro/wp-json/>; rel="https://api.w.org/"
+x-robots-tag: noindex, follow
+content-type: application/rss+xml; charset=UTF-8
+x-litespeed-cache: hit
+date: Thu, 17 Dec 2026 07:55:15 GMT
+
+
+__CODE__200

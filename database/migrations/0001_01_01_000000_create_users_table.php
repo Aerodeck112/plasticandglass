@@ -17,6 +17,12 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('phone', 32)->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->dateTime('last_login_at')->nullable();
+            // Filament multi-factor authentication (authenticator app / TOTP), stored encrypted.
+            $table->text('app_authentication_secret')->nullable();
+            $table->text('app_authentication_recovery_codes')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

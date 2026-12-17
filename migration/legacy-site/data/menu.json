@@ -1,0 +1,111 @@
+{
+ "source": "HTML header (widget wpr-nav-menu, Elementor template 163); endpoint-ul REST /wp/v2/menus cere autentificare (401)",
+ "location": "header",
+ "items": [
+  {
+   "wp_menu_item_id": 529,
+   "label": "Acasă",
+   "old_url": "https://plasticandglass.ro/",
+   "proposed_new_path": "/",
+   "children": []
+  },
+  {
+   "wp_menu_item_id": 528,
+   "label": "Servicii",
+   "old_url": "https://plasticandglass.ro/parbrize-vopsitorie-tinichigerie/",
+   "proposed_new_path": "/servicii",
+   "children": [
+    {
+     "wp_menu_item_id": 789,
+     "label": "Constatare Auto",
+     "old_url": "https://plasticandglass.ro/constatare/",
+     "proposed_new_path": "/servicii/constatare-auto"
+    },
+    {
+     "wp_menu_item_id": 788,
+     "label": "Vopsitorie Auto",
+     "old_url": "https://plasticandglass.ro/vopsitorie-auto/",
+     "proposed_new_path": "/servicii/vopsitorie-auto"
+    },
+    {
+     "wp_menu_item_id": 790,
+     "label": "Tinichigerie",
+     "old_url": "https://plasticandglass.ro/tinichigerie/",
+     "proposed_new_path": "/servicii/tinichigerie-auto"
+    },
+    {
+     "wp_menu_item_id": 791,
+     "label": "Parbrize",
+     "old_url": "https://plasticandglass.ro/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/",
+     "proposed_new_path": "/servicii/inlocuire-parbrize"
+    },
+    {
+     "wp_menu_item_id": 792,
+     "label": "Bare de protecție",
+     "old_url": "https://plasticandglass.ro/bare-de-protectie/",
+     "proposed_new_path": "/servicii/reparatii-bare-protectie"
+    },
+    {
+     "wp_menu_item_id": 793,
+     "label": "Dosare de daună",
+     "old_url": "https://plasticandglass.ro/dosare-de-dauna/",
+     "proposed_new_path": "/dosare-de-dauna"
+    }
+   ]
+  },
+  {
+   "wp_menu_item_id": 527,
+   "label": "Despre Noi",
+   "old_url": "https://plasticandglass.ro/despre-noi/",
+   "proposed_new_path": "/despre-noi",
+   "children": [
+    {
+     "wp_menu_item_id": 641,
+     "label": "Galerie",
+     "old_url": "https://plasticandglass.ro/galerie/",
+     "proposed_new_path": "/galerie-foto"
+    }
+   ]
+  },
+  {
+   "wp_menu_item_id": 526,
+   "label": "Contact",
+   "old_url": "https://plasticandglass.ro/contact/",
+   "proposed_new_path": "/contact",
+   "children": [
+    {
+     "wp_menu_item_id": 1182,
+     "label": "Solicitare serviciu PAG",
+     "old_url": "https://plasticandglass.ro/solicitare-serviciu-pag/",
+     "proposed_new_path": "/cerere-oferta"
+    },
+    {
+     "wp_menu_item_id": 1183,
+     "label": "Solicitare dauna auto",
+     "old_url": "https://plasticandglass.ro/solicitare-deviz-dauna-auto-asigurare/",
+     "proposed_new_path": "/reparatii-prin-asigurare"
+    }
+   ]
+  }
+ ],
+ "footer": {
+  "text_verbatim": "© 2024 Plastic and Glass România S.R.L   |  Powered by VITIM",
+  "links": [
+   {
+    "label": "VITIM",
+    "url": "https://vitim.ro/"
+   }
+  ],
+  "menu": null,
+  "note": "Footerul nu are meniu, date de contact sau linkuri legale."
+ },
+ "floating": [
+  {
+   "type": "facebook",
+   "url": "https://www.facebook.com/plasticandglass.ro",
+   "plugin": "simple-floating-menu",
+   "position": "middle-right"
+  }
+ ],
+ "mobile": "Același meniu, comutat cu buton hamburger (wpr-mobile-toggle) sub 768px; submeniurile se deschid la atingere."
+}

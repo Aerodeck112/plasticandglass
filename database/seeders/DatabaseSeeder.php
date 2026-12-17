@@ -2,24 +2,20 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Seed the application's database with the base (production-safe) data only.
+     *
+     * Module teams may append their own idempotent, fact-free seeders below BaseDataSeeder.
+     * Demo data for local development is opt-in: `php artisan db:seed --class=DemoDataSeeder`.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            BaseDataSeeder::class,
         ]);
     }
 }

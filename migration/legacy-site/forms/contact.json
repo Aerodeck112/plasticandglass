@@ -1,0 +1,108 @@
+{
+ "form_key": "contact",
+ "title": "Formular contact (pagina Contact)",
+ "source_pages": [
+  "https://plasticandglass.ro/contact/"
+ ],
+ "technology": {
+  "plugin": "Royal Elementor Addons 1.7.1065 – widget „Form Builder” (wpr-form-builder)",
+  "transport": "AJAX către https://plasticandglass.ro/glass/admin-ajax.php (WprConfig.ajaxurl) cu nonce WprConfig.nonce; acțiune configurată: [\"email\"]",
+  "recaptcha": "neconfigurat (site_key gol)"
+ },
+ "html": {
+  "form_class": "wpr-form",
+  "name": "New Form",
+  "method": "post",
+  "novalidate": true,
+  "widget_id": "9784342"
+ },
+ "hidden_fields": [
+  {
+   "name": "post_id",
+   "value": "27"
+  },
+  {
+   "name": "form_id",
+   "value": "9784342"
+  },
+  {
+   "name": "referer_title",
+   "value": "Contact - Plastic and Glass"
+  },
+  {
+   "name": "queried_id",
+   "value": "27"
+  }
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "groups": [
+    {
+     "group": "main",
+     "fields": [
+      {
+       "name": "form_fields[054ebfe]",
+       "label": "Nume Prenume",
+       "type": "text",
+       "required": false,
+       "id": "form-field-054ebfe",
+       "placeholder": "Nume",
+       "default": null
+      },
+      {
+       "name": "form_fields[71f013b]",
+       "label": "Adresa de E-mail",
+       "type": "email",
+       "required": false,
+       "id": "form-field-71f013b",
+       "placeholder": "E-mail",
+       "default": null
+      },
+      {
+       "name": "form_fields[message]",
+       "label": "Mesaj",
+       "type": "textarea",
+       "required": false,
+       "id": "form-field-message",
+       "placeholder": null,
+       "default": null,
+       "rows": 7
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "submit": {
+  "label": "Trimite",
+  "width": "100%"
+ },
+ "conditional_logic": [],
+ "validation": {
+  "client": "Niciun câmp obligatoriu; novalidate.",
+  "server": "DE VERIFICAT MANUAL"
+ },
+ "messages": {
+  "success": "Submission successful",
+  "error": "Submission failed",
+  "note": "Mesaje rămase în engleză (implicite)."
+ },
+ "consent": null,
+ "antispam": {
+  "captcha": null
+ },
+ "redirect_url": "",
+ "actions": [
+  "email"
+ ],
+ "email_recipient": "DE VERIFICAT MANUAL",
+ "unknown_from_public_side": [
+  "Destinatarul e-mailului",
+  "Dacă e-mailurile chiar se livrează"
+ ],
+ "screenshots": [
+  "screenshots/forms/desktop__contact-form.png",
+  "screenshots/forms/mobile__contact-form.png"
+ ]
+}

@@ -1,0 +1,626 @@
+{
+ "form_key": "solicitare-dauna",
+ "title": "Daune auto – solicită programare",
+ "source_pages": [
+  "https://plasticandglass.ro/solicitare-deviz-dauna-auto-asigurare/",
+  "https://plasticandglass.ro/ (încorporat pe home, secțiunea „Daună auto prin asigurator?”)"
+ ],
+ "technology": {
+  "plugin": "Cod personalizat (shortcode WordPress propriu, livrat de agenția VITIM – prefixe „pag_”, „pdv-”, „pda2-”, „pgcrm-”). NU este un plugin de formulare standard (nu CF7/WPForms/Gravity/Elementor Forms). Shortcode-ul este inserat într-un widget Elementor „shortcode”. Probabil rulează prin pluginul „Code Snippets” (namespace REST code-snippets/v1 prezent) sau un mu-plugin – DE VERIFICAT MANUAL",
+  "rendering": "HTML generat pe server; CSS și JS inline (handle-uri wp: „pdv-style”, „pdv-js”, „pag-daune-style”, „pag-daune-script”)",
+  "transport": "POST clasic multipart/form-data (fără AJAX) către admin-post.php; răspunsul este cel mai probabil un redirect înapoi pe pagină cu un mesaj .pdv-alert / .pda2-alert",
+  "backend": "Lead-urile ajung în CRM-ul intern /crm/ (kanban „pgcrm”, acțiuni AJAX pag_crm_list/update/note/delete); fișierele încărcate sunt salvate în biblioteca media WordPress (vezi observația de confidențialitate)."
+ },
+ "html": {
+  "form_class": "pda2-form",
+  "wrapper_id": "pag-daune",
+  "method": "post",
+  "enctype": "multipart/form-data",
+  "novalidate": true,
+  "action": "https://plasticandglass.ro/glass/admin-post.php",
+  "aria_label": "Formular daune auto – solicită programare",
+  "css_version_comment": "Plastic & Glass — Daune Auto (Modern v1.1)"
+ },
+ "hidden_fields": [
+  {
+   "name": "action",
+   "value": "pag_daune_submit"
+  },
+  {
+   "name": "max_photos",
+   "value": "8"
+  },
+  {
+   "name": "pag_daune_nonce",
+   "value": "<nonce WordPress, generat per sesiune>",
+   "id": "pag_daune_nonce"
+  },
+  {
+   "name": "_wp_http_referer",
+   "value": "/solicitare-deviz-dauna-auto-asigurare/ (calea paginii gazdă)"
+  }
+ ],
+ "header": {
+  "brand": "Plastic & Glass",
+  "pill": "Programare rapidă",
+  "title": "Daune auto – solicită programare",
+  "subtitle": "Completează formularul în 3 pași și atașează poze clare. Un angajat Plastic & Glass te contactează rapid pentru confirmare și stabilirea programării.",
+  "benefits": [
+   {
+    "icon": "fulger",
+    "title": "Răspuns rapid",
+    "sub": "Te contactăm în cel mai scurt timp"
+   },
+   {
+    "icon": "aparat foto",
+    "title": "Poze direct în formular",
+    "sub": "Evaluare mai rapidă"
+   },
+   {
+    "icon": "calendar",
+    "title": "Programare inteligentă",
+    "sub": "În funcție de urgență"
+   }
+  ],
+  "progress": {
+   "bar_width_by_step": {
+    "1": "33%",
+    "2": "66%",
+    "3": "100%"
+   },
+   "dots": [
+    "1",
+    "2",
+    "3"
+   ],
+   "dot_states": "is-active (pas curent), is-done (pași anteriori, verde)"
+  }
+ },
+ "page_headings_above_form": [
+  "Daună auto prin asigurator?",
+  "Solicită un serviciu  – PAG",
+  "Complectează formularul si un coleg te va contacta în cel mai scurt timp"
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "kicker": "Pasul 1/3",
+   "title": "Date de contact & mașină",
+   "hint": "⏱ ~30 sec",
+   "groups": [
+    {
+     "group": "contact",
+     "layout": "grilă 2 coloane (1 coloană sub 900px)",
+     "fields": [
+      {
+       "name": "last_name",
+       "label": "Nume *",
+       "type": "text",
+       "required": true,
+       "id": null,
+       "placeholder": "Popescu",
+       "default": null,
+       "maxlength": 60
+      },
+      {
+       "name": "first_name",
+       "label": "Prenume *",
+       "type": "text",
+       "required": true,
+       "id": null,
+       "placeholder": "Andrei",
+       "default": null,
+       "maxlength": 60
+      },
+      {
+       "name": "email",
+       "label": "Email *",
+       "type": "email",
+       "required": true,
+       "id": null,
+       "placeholder": "andrei@email.com",
+       "default": null,
+       "maxlength": 120
+      },
+      {
+       "name": "phone",
+       "label": "Telefon *",
+       "type": "tel",
+       "required": true,
+       "id": null,
+       "placeholder": "07xx xxx xxx",
+       "default": null,
+       "maxlength": 30,
+       "note": "Fără pattern: orice text nevid trece (confirmat în Playwright cu „abc”)."
+      }
+     ]
+    },
+    {
+     "group": "vehicul",
+     "layout": "grilă 2 coloane",
+     "fields": [
+      {
+       "name": "car_make",
+       "label": "Marcă auto *",
+       "type": "text",
+       "required": true,
+       "id": null,
+       "placeholder": "VW",
+       "default": null,
+       "maxlength": 60
+      },
+      {
+       "name": "car_model",
+       "label": "Model *",
+       "type": "text",
+       "required": true,
+       "id": null,
+       "placeholder": "Golf 7",
+       "default": null,
+       "maxlength": 60
+      },
+      {
+       "name": "car_year",
+       "label": "An fabricație (opțional)",
+       "type": "number",
+       "required": false,
+       "id": null,
+       "placeholder": "2018",
+       "default": null,
+       "min": 1950,
+       "max": 2100
+      },
+      {
+       "name": "car_plate",
+       "label": "Nr. înmatriculare *",
+       "type": "text",
+       "required": true,
+       "id": null,
+       "placeholder": "B 123 ABC",
+       "default": null,
+       "maxlength": 20
+      },
+      {
+       "name": "vin",
+       "label": "VIN / Serie șasiu (opțional)",
+       "type": "text",
+       "required": false,
+       "id": null,
+       "placeholder": "Ex: WVWZZZ...",
+       "default": null,
+       "maxlength": 40
+      }
+     ]
+    }
+   ],
+   "nav": {
+    "prev": null,
+    "next": {
+     "label": "Continuă",
+     "type": "button",
+     "class": "pda2-next"
+    }
+   }
+  },
+  {
+   "step": 2,
+   "kicker": "Pasul 2/3",
+   "title": "Detalii daună",
+   "hint": "📸 recomandat: ansamblu + detaliu",
+   "groups": [
+    {
+     "group": "zona",
+     "fields": [
+      {
+       "name": "damage_area[]",
+       "label": "Zona afectată *",
+       "type": "checkbox_group",
+       "required": true,
+       "id": null,
+       "placeholder": null,
+       "default": null,
+       "min_selected": 1,
+       "ui": "chips",
+       "help_text": "Poți selecta mai multe opțiuni.",
+       "options": [
+        {
+         "value": "Față",
+         "label": "Față"
+        },
+        {
+         "value": "Spate",
+         "label": "Spate"
+        },
+        {
+         "value": "Stânga",
+         "label": "Stânga"
+        },
+        {
+         "value": "Dreapta",
+         "label": "Dreapta"
+        },
+        {
+         "value": "Parbriz / geamuri",
+         "label": "Parbriz / geamuri"
+        },
+        {
+         "value": "Elemente plastic",
+         "label": "Elemente plastic"
+        }
+       ],
+       "error_message": "Te rugăm să selectezi zona afectată.",
+       "error_display": "window.alert() + animație „shake” 0,5s pe titlul secțiunii"
+      }
+     ]
+    },
+    {
+     "group": "stare",
+     "layout": "grilă 2 coloane",
+     "fields": [
+      {
+       "name": "drivable",
+       "label": "Mașina se poate deplasa? *",
+       "type": "select",
+       "required": true,
+       "id": null,
+       "placeholder": null,
+       "default": "",
+       "options": [
+        {
+         "value": "",
+         "label": "Alege",
+         "placeholder_option": true
+        },
+        {
+         "value": "Da",
+         "label": "Da"
+        },
+        {
+         "value": "Nu",
+         "label": "Nu"
+        }
+       ]
+      },
+      {
+       "name": "claim_open",
+       "label": "Ai dosar de daună deschis? *",
+       "type": "select",
+       "required": true,
+       "id": null,
+       "placeholder": null,
+       "default": "",
+       "options": [
+        {
+         "value": "",
+         "label": "Alege",
+         "placeholder_option": true
+        },
+        {
+         "value": "Da",
+         "label": "Da"
+        },
+        {
+         "value": "Nu",
+         "label": "Nu"
+        }
+       ],
+       "data_attr": "data-pda2-claim-open"
+      }
+     ]
+    },
+    {
+     "group": "dosar",
+     "layout": "grilă 2 coloane",
+     "visible_if": {
+      "field": "claim_open",
+      "operator": "equals",
+      "value": "Da"
+     },
+     "initially_hidden": true,
+     "container_attr": "data-pda2-claim-fields",
+     "fields": [
+      {
+       "name": "insurer",
+       "label": "Asigurator (opțional)",
+       "type": "text",
+       "required": false,
+       "id": null,
+       "placeholder": "Ex: Allianz, Groupama...",
+       "default": null,
+       "maxlength": 80
+      },
+      {
+       "name": "claim_number",
+       "label": "Număr dosar (opțional)",
+       "type": "text",
+       "required": false,
+       "id": null,
+       "placeholder": "Ex: 1234567",
+       "default": null,
+       "maxlength": 80
+      }
+     ]
+    },
+    {
+     "group": "descriere",
+     "fields": [
+      {
+       "name": "damage_desc",
+       "label": "Descriere daună *",
+       "type": "textarea",
+       "required": true,
+       "id": null,
+       "placeholder": "Ex: lovitură bară față + far dreapta. Mașina se deplasează. Doresc constatare și programare reparație.",
+       "default": null,
+       "maxlength": 2000
+      }
+     ]
+    }
+   ],
+   "nav": {
+    "prev": {
+     "label": "Înapoi",
+     "type": "button",
+     "class": "pda2-prev"
+    },
+    "next": {
+     "label": "Continuă",
+     "type": "button",
+     "class": "pda2-next"
+    }
+   }
+  },
+  {
+   "step": 3,
+   "kicker": "Pasul 3/3",
+   "title": "Programare & poze",
+   "hint": "✅ aproape gata",
+   "groups": [
+    {
+     "group": "tip",
+     "fields": [
+      {
+       "name": "request_type",
+       "label": "Tip solicitare *",
+       "type": "radio",
+       "required": true,
+       "id": null,
+       "placeholder": null,
+       "default": null,
+       "ui": "pastile radio",
+       "options": [
+        {
+         "value": "Constatare / inspecție inițială",
+         "label": "Constatare / inspecție inițială"
+        },
+        {
+         "value": "Programare reparație",
+         "label": "Programare reparație"
+        },
+        {
+         "value": "Parbriz / geam – urgent",
+         "label": "Parbriz / geam – urgent"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "group": "programare",
+     "layout": "grilă 2 coloane",
+     "fields": [
+      {
+       "name": "time_window",
+       "label": "Interval preferat *",
+       "type": "select",
+       "required": true,
+       "id": null,
+       "placeholder": null,
+       "default": "",
+       "options": [
+        {
+         "value": "",
+         "label": "Alege",
+         "placeholder_option": true
+        },
+        {
+         "value": "Dimineața (8–12)",
+         "label": "Dimineața (8–12)"
+        },
+        {
+         "value": "Prânz (12–16)",
+         "label": "Prânz (12–16)"
+        },
+        {
+         "value": "Seara (16–19)",
+         "label": "Seara (16–19)"
+        }
+       ],
+       "note": "Doar interval orar; NU există selector de dată."
+      },
+      {
+       "name": "urgent",
+       "label": "Urgent? *",
+       "type": "select",
+       "required": true,
+       "id": null,
+       "placeholder": null,
+       "default": "",
+       "options": [
+        {
+         "value": "",
+         "label": "Alege",
+         "placeholder_option": true
+        },
+        {
+         "value": "Nu",
+         "label": "Nu"
+        },
+        {
+         "value": "Da",
+         "label": "Da"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "group": "poze",
+     "fields": [
+      {
+       "name": "photos[]",
+       "label": "Atașează poze cu mașina *",
+       "type": "file",
+       "required": true,
+       "id": null,
+       "placeholder": null,
+       "default": null,
+       "accept": ".jpg,.jpeg,.png,.pdf",
+       "multiple": true,
+       "min_files": 3,
+       "max_files": 8,
+       "max_size_mb": 10,
+       "button_label": "Încarcă poze",
+       "empty_label": "Niciun fișier ales",
+       "help_text": "Încarcă 3–8 poze clare (JPG/PNG/PDF), max 10MB/fișier.",
+       "help_text_mini": "Tip: 1 ansamblu + 1 detaliu + 1 unghi lateral.",
+       "note": "În browser este verificat doar „cel puțin 1 fișier” (required). Minimul de 3, maximul de 8 (max_photos=8) și 10MB NU sunt verificate în browser (confirmat: 2 fișiere = valid)."
+      }
+     ]
+    },
+    {
+     "group": "consimtamant",
+     "fields": [
+      {
+       "name": "gdpr",
+       "label": "Sunt de acord cu prelucrarea datelor mele personale pentru a fi contactat(ă) în legătură cu programarea pentru daune auto.",
+       "type": "checkbox",
+       "required": true,
+       "id": null,
+       "placeholder": null,
+       "default": null,
+       "value": "1",
+       "note": "Fără link către politica de confidențialitate."
+      }
+     ]
+    }
+   ],
+   "nav": {
+    "prev": {
+     "label": "Înapoi",
+     "type": "button",
+     "class": "pda2-prev pda2-prev--ghost"
+    },
+    "submit": {
+     "label": "Solicită programare",
+     "type": "submit",
+     "class": "pda2-submit"
+    }
+   },
+   "note_below": "După trimitere, un angajat Plastic & Glass te va contacta curând pentru confirmare și stabilirea programării."
+  }
+ ],
+ "submit": {
+  "label": "Solicită programare",
+  "loading_state": "la submit valid: butonul primește clasa is-loading (spinner) și devine disabled"
+ },
+ "conditional_logic": [
+  {
+   "id": "claim-fields",
+   "when": {
+    "field": "claim_open",
+    "operator": "equals",
+    "value": "Da"
+   },
+   "then": {
+    "show_group": "dosar",
+    "fields": [
+     "insurer",
+     "claim_number"
+    ]
+   },
+   "else": {
+    "hide_group": "dosar"
+   },
+   "notes": "Ascundere prin style display:none; valorile NU sunt golite la ascundere și câmpurile ascunse se trimit oricum. Confirmat în Playwright (Da → vizibil, Nu → ascuns)."
+  }
+ ],
+ "step_logic": {
+  "initial_step": 1,
+  "next": "Validează doar panoul activ, în ordinea DOM, cu checkValidity(); la primul câmp invalid apelează reportValidity() (balonul nativ al browserului, în limba browserului) + scroll la câmp și rămâne pe pas. La pasul 2, după câmpurile native, verifică minimum o bifă la damage_area[].",
+  "prev": "Fără validare; valorile se păstrează.",
+  "on_change_step": "scrollIntoView lin la începutul cardului; bara de progres 33/66/100%.",
+  "submit": "Handler de submit (capture) validează doar pasul 3; dacă e invalid → preventDefault. Pașii 1–2 nu sunt revalidați la submit.",
+  "keyboard": "Enter într-un input declanșează submit-ul nativ al formularului; fiind novalidate, de pe pasul 1/2 handlerul validează doar panoul activ – DE VERIFICAT MANUAL comportamentul pe server pentru date incomplete."
+ },
+ "validation": {
+  "client": {
+   "required": [
+    "last_name",
+    "first_name",
+    "email",
+    "phone",
+    "car_make",
+    "car_model",
+    "car_plate",
+    "drivable",
+    "claim_open",
+    "damage_desc",
+    "request_type",
+    "time_window",
+    "urgent",
+    "photos[]",
+    "gdpr",
+    "damage_area[] (min 1, custom)"
+   ],
+   "format": {
+    "email": "type=email (validare nativă)",
+    "car_year": "număr între 1950 și 2100, opțional",
+    "maxlength": "conform câmpurilor"
+   },
+   "messages": "Mesajele pentru câmpurile native sunt cele ale browserului (nu sunt personalizate). Singurul mesaj propriu: „Te rugăm să selectezi zona afectată.”"
+  },
+  "server": "DE VERIFICAT MANUAL – reguli și mesaje necunoscute fără trimitere. Indicii: nonce obligatoriu, max_photos=8, 10MB/fișier, JPG/PNG/PDF.",
+  "error_display": ".pda2-alert.pda2-alert--error / --success între antet și formular (texte: DE VERIFICAT MANUAL)"
+ },
+ "calculations": null,
+ "antispam": {
+  "captcha": null,
+  "honeypot": null,
+  "other": "Doar nonce WordPress (pag_daune_nonce)."
+ },
+ "success_behaviour": "DE VERIFICAT MANUAL – probabil redirect pe aceeași pagină (ancora #pag-daune) cu .pda2-alert--success; text necunoscut.",
+ "notifications": "DE VERIFICAT MANUAL",
+ "mobile": "Sub 980px beneficiile din antet devin 1 coloană; sub 900px grilele de câmpuri devin 1 coloană și blocul de upload trece pe verticală. La viewport 390px cardul are 350px. Butoanele Înapoi/Continuă rămân pe un rând (stânga/dreapta). Pe home formularul stă într-o coloană de 50% pe desktop (câmpuri pe 2 coloane înguste).",
+ "visual": {
+  "card": "alb, max-width 1040px, colț 22px, umbră mare",
+  "header": "gradient 135° #0b1220→#0f172a cu două pete radiale (portocaliu rgba(245,158,11,.25), albastru rgba(59,130,246,.22))",
+  "accent": "portocaliu #f59e0b + albastru #3b82f6 (gradient pe butoane și bara de progres), verde #22c55e pentru pași finalizați/bifă",
+  "inputs": "colț 14px",
+  "buttons": "Continuă/submit: gradient portocaliu→albastru, text #0b1220; Înapoi: gri #f1f5f9"
+ },
+ "unknown_from_public_side": [
+  "Textele mesajelor de succes/eroare de pe server",
+  "Dacă serverul impune minimum 3 poze",
+  "Dacă se verifică duplicat pe nr. de înmatriculare (la acest formular nu există text de avertizare)",
+  "Destinatarii și conținutul e-mailurilor de notificare",
+  "Cum se mapează „Urgent?” și „Tip solicitare” în CRM (câmpul crm_type / subtitle)",
+  "Unde/cum sunt stocate fișierele și cât timp"
+ ],
+ "screenshots": [
+  "screenshots/forms/desktop__dauna__step1-empty.png",
+  "screenshots/forms/desktop__dauna__step1-validation.png",
+  "screenshots/forms/desktop__dauna__step1-filled.png",
+  "screenshots/forms/desktop__dauna__step2-empty.png",
+  "screenshots/forms/desktop__dauna__step2-claim-open-da.png",
+  "screenshots/forms/desktop__dauna__step2-claim-open-nu.png",
+  "screenshots/forms/desktop__dauna__step3-empty.png",
+  "screenshots/forms/desktop__dauna__step3-filled-gdpr-unchecked.png",
+  "(aceleași cu prefix mobile__)"
+ ],
+ "source_files": [
+  "forms/solicitare-dauna.source.html",
+  "forms/src__pag-daune-script-js-after.js",
+  "forms/src__pag-daune-style-inline-css.css"
+ ]
+}

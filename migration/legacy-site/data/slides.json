@@ -1,0 +1,79 @@
+{
+ "_note": "Slider home (widget wpr-advanced-slider, slick): 1 slide vizibil, buclă infinită, fără autoplay, săgeți + buline, tranziție slide 500ms, înălțime = viewport. Vizual: H2 este eticheta mică roșie cu majuscule, H3 este titlul mare alb.",
+ "settings": {
+  "rtl": false,
+  "infinite": true,
+  "speed": 500,
+  "arrows": true,
+  "dots": true,
+  "autoplay": false,
+  "autoplaySpeed": 1000,
+  "pauseOnHover": "",
+  "prevArrow": "#wpr-slider-prev-c4fafe6",
+  "nextArrow": "#wpr-slider-next-c4fafe6",
+  "vertical": false,
+  "adaptiveHeight": true
+ },
+ "slides": [
+  {
+   "order": 1,
+   "image_source_url": "https://plasticandglass.ro/wp-content/uploads/2024/04/Untitled-design-63.png",
+   "image_local_path": "assets/uploads/2024/04/Untitled-design-63.png",
+   "eyebrow_h2": "Parbrize Auto",
+   "headline_h3": "Reparăm, refacem, reluăm drumul în siguranță!",
+   "cta_primary": {
+    "label": "Parbrize Auto",
+    "href": "https://plasticandglass.ro/parbrize/"
+   },
+   "cta_secondary": {
+    "label": "Contactează-ne Acum!",
+    "href": "https://plasticandglass.ro/contact/"
+   }
+  },
+  {
+   "order": 2,
+   "image_source_url": "https://plasticandglass.ro/wp-content/uploads/2024/04/Untitled-design-62.png",
+   "image_local_path": "assets/uploads/2024/04/Untitled-design-62.png",
+   "eyebrow_h2": "Tinichigerie auto",
+   "headline_h3": "Formă perfectă, funcționalitate garantată!",
+   "cta_primary": {
+    "label": "Tinichigerie Auto",
+    "href": "https://plasticandglass.ro/tinichigerie/"
+   },
+   "cta_secondary": {
+    "label": "Contactează-ne Acum!",
+    "href": "https://plasticandglass.ro/contact/"
+   }
+  },
+  {
+   "order": 3,
+   "image_source_url": "https://plasticandglass.ro/wp-content/uploads/2024/04/Untitled-design-61.png",
+   "image_local_path": "assets/uploads/2024/04/Untitled-design-61.png",
+   "eyebrow_h2": "Vopsitorie",
+   "headline_h3": "Transformăm mașinile în opere de artă pe roți",
+   "cta_primary": {
+    "label": "Vopsitorie Auto",
+    "href": "https://plasticandglass.ro/vopsitorie-auto/"
+   },
+   "cta_secondary": {
+    "label": "Contactează-ne Acum!",
+    "href": "https://plasticandglass.ro/contact/"
+   }
+  },
+  {
+   "order": 4,
+   "image_source_url": "https://plasticandglass.ro/wp-content/uploads/2024/04/Untitled-design-64.png",
+   "image_local_path": "assets/uploads/2024/04/Untitled-design-64.png",
+   "eyebrow_h2": "Bare de protecție",
+   "headline_h3": "Soliditate restaurată, siguranță întărită",
+   "cta_primary": {
+    "label": "Bare de protecție",
+    "href": "https://plasticandglass.ro/bare-de-protectie/"
+   },
+   "cta_secondary": {
+    "label": "Contactează-ne Acum!",
+    "href": "https://plasticandglass.ro/contact/"
+   }
+  }
+ ]
+}

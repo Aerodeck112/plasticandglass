@@ -1,0 +1,47 @@
+{
+ "form_key": "newsletter",
+ "title": "Newsletter (pagina Contact)",
+ "source_pages": [
+  "https://plasticandglass.ro/contact/"
+ ],
+ "technology": {
+  "plugin": "Royal Elementor Addons – widget „Mailchimp” (wpr-mailchimp)",
+  "status": "NECONFIGURAT: data-list-id=\"def\" (valoare implicită) → înscrierea nu poate funcționa"
+ },
+ "heading_above": "Pentru informații și oferte / Înscriete la Newsletter",
+ "steps": [
+  {
+   "step": 1,
+   "groups": [
+    {
+     "group": "main",
+     "fields": [
+      {
+       "name": "wpr_mailchimp_email",
+       "label": null,
+       "type": "email",
+       "required": true,
+       "id": null,
+       "placeholder": "sample@mail.com",
+       "default": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "submit": {
+  "label": "Înscrie-te",
+  "loading_label": "Subscribing..."
+ },
+ "messages": {
+  "success": "You have been successfully Subscribed!",
+  "error": "Ops! Something went wrong, please try again."
+ },
+ "consent": null,
+ "recommendation": "Nu se migrează ca atare; newsletterul nou necesită consimțământ explicit (dublu opt-in).",
+ "screenshots": [
+  "screenshots/forms/desktop__newsletter-form.png",
+  "screenshots/forms/mobile__newsletter-form.png"
+ ]
+}

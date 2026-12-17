@@ -1,0 +1,181 @@
+{
+ "_note": "Fiecare valoare este citată textual din site-ul vechi, cu URL-ul sursă. Valorile lipsă sunt marcate „DE VERIFICAT MANUAL” și NU trebuie completate din presupuneri.",
+ "legal_name": {
+  "value": "Plastic and Glass România S.R.L",
+  "source": "https://plasticandglass.ro/ (footer, pe toate paginile: „© 2024 Plastic and Glass România S.R.L   |  Powered by VITIM”)"
+ },
+ "brand_name": {
+  "value": "Plastic and Glass",
+  "variants_found": [
+   "Plastic and Glass",
+   "Plastic and Glass România",
+   "Plastic & Glass",
+   "Plastic&Glass",
+   "Plastic Glass (în titluri SEO)",
+   "PAG (abreviere în titluri de formular)"
+  ],
+  "source": "https://plasticandglass.ro/"
+ },
+ "cui": {
+  "value": null,
+  "status": "DE VERIFICAT MANUAL",
+  "note": "Nu apare nicăieri pe site."
+ },
+ "trade_register_number": {
+  "value": null,
+  "status": "DE VERIFICAT MANUAL",
+  "note": "Nr. J nu apare nicăieri pe site."
+ },
+ "address": {
+  "value_variants": [
+   {
+    "value": "Strada Livezeni 2",
+    "context": "Târgu Mureș",
+    "source": "https://plasticandglass.ro/ (secțiunea „Locație – Te așteptăm în locația noastră”)"
+   },
+   {
+    "value": "Livezeni 2",
+    "context": "Târgu Mureș",
+    "source": "https://plasticandglass.ro/contact/"
+   },
+   {
+    "value": "Livezeni nr.2, Targu Mures, Mures",
+    "source": "https://plasticandglass.ro/contact/ (parametrul q al hărții Google)"
+   }
+  ],
+  "city": "Târgu Mureș",
+  "county": "Mureș",
+  "postal_code": null,
+  "postal_code_status": "DE VERIFICAT MANUAL"
+ },
+ "phones": [
+  {
+   "value": "+40 724 222 024",
+   "source": "https://plasticandglass.ro/ (secțiunea finală „Contactează-ne Acum Pentru constatare”, afișat ca titlu, fără link tel:)",
+   "note": "Singurul telefon de pe site; NU apare pe pagina Contact."
+  }
+ ],
+ "emails": [
+  {
+   "value": "plasticandglass@yahoo.com",
+   "source": "https://plasticandglass.ro/contact/"
+  }
+ ],
+ "schedule": {
+  "value": null,
+  "status": "DE VERIFICAT MANUAL",
+  "note": "Programul de lucru nu este publicat. Singurul indiciu: opțiunile „Interval preferat” din formularul de daune: „Dimineața (8–12)”, „Prânz (12–16)”, „Seara (16–19)” – NU reprezintă un program confirmat."
+ },
+ "social": [
+  {
+   "network": "facebook",
+   "url": "https://www.facebook.com/plasticandglass.ro",
+   "source": "https://plasticandglass.ro/ (buton flotant pe toate paginile; Yoast Organization.sameAs; widget social pe /vopsitorie-auto/)"
+  }
+ ],
+ "whatsapp": {
+  "value": null,
+  "status": "DE VERIFICAT MANUAL",
+  "note": "Niciun link wa.me / WhatsApp public. (CRM-ul intern generează linkuri wa.me către clienți, nu către firmă.)"
+ },
+ "map": {
+  "embed_url": "https://maps.google.com/maps?q=Livezeni%20nr.2%2C%20Targu%20Mures%2C%20Mures&t=m&z=18&output=embed&iwloc=near",
+  "query": "Livezeni nr.2, Targu Mures, Mures",
+  "zoom": 18,
+  "coordinates": null,
+  "coordinates_status": "DE VERIFICAT MANUAL (embed-ul folosește căutare după adresă, fără lat/lng; nu există Place ID)",
+  "source": "https://plasticandglass.ro/contact/"
+ },
+ "claims": [
+  {
+   "text": "20+ Ani de Experiență",
+   "source": "https://plasticandglass.ro/ (imagine wp-content/uploads/2024/04/20.png)",
+   "status": "DE VERIFICAT MANUAL"
+  },
+  {
+   "text": "echipa specialisti cu experienta din 2002",
+   "source": "https://plasticandglass.ro/despre-noi/ (meta description)",
+   "status": "DE VERIFICAT MANUAL"
+  },
+  {
+   "text": "Garanție pentru serviciile noastre",
+   "source": "https://plasticandglass.ro/ (secțiunea „Calitatea care face diferență !”, cu insignă „100% Money Back Guarantee”)",
+   "status": "DE VERIFICAT MANUAL – termenii garanției nu sunt precizați; insigna „money back” este imagine stock și nu trebuie preluată"
+  },
+  {
+   "text": "garanție extinsă / garantie extinsa",
+   "source": "https://plasticandglass.ro/ (caption imagine Yoast), https://plasticandglass.ro/parbrize-vopsitorie-tinichigerie/ (meta description)",
+   "status": "DE VERIFICAT MANUAL"
+  },
+  {
+   "text": "Formă perfectă, funcționalitate garantată!",
+   "source": "https://plasticandglass.ro/ (slide 2)",
+   "status": "slogan – de evitat conform regulilor proiectului (fără „garantat”)"
+  },
+  {
+   "text": "Oferim servicii de montaj parbrize la domiciliu în Târgu Mureș pentru confortul clienților noștri.",
+   "source": "https://plasticandglass.ro/ (secțiunea „Asistență clienți”)",
+   "status": "DE VERIFICAT MANUAL"
+  },
+  {
+   "text": "oferind consultanță gratuită și evaluări precise pentru fiecare caz în parte",
+   "source": "https://plasticandglass.ro/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/",
+   "status": "DE VERIFICAT MANUAL"
+  },
+  {
+   "text": "servicii de calitate cu materiale certificate",
+   "source": "https://plasticandglass.ro/parbrize-targu-mures-montaj-si-reparatii-auto-plastic-and-glass/",
+   "status": "DE VERIFICAT MANUAL"
+  },
+  {
+   "text": "Reparații pe dosare de daună. Regie proprie",
+   "source": "https://plasticandglass.ro/constatare/",
+   "status": "DE VERIFICAT MANUAL"
+  },
+  {
+   "text": "cerere de despăgubire. decontare directă. constatare / Reconstatare. Notă de constatare. reparații pe asigurare. RCA",
+   "source": "https://plasticandglass.ro/constatare/ (titluri-cuvinte-cheie)",
+   "status": "DE VERIFICAT MANUAL"
+  },
+  {
+   "text": "100% BEST QUALITY (insignă)",
+   "source": "https://plasticandglass.ro/ (imagine Untitled-design-99.png)",
+   "status": "imagine stock – de eliminat"
+  }
+ ],
+ "insurers": {
+  "partners_stated": [],
+  "note": "Site-ul NU declară niciun parteneriat cu asiguratori. Singurele mențiuni: placeholder-ul câmpului „Asigurator (opțional)”: „Ex: Allianz, Groupama...” (https://plasticandglass.ro/solicitare-deviz-dauna-auto-asigurare/) și text generic pe /dosare-de-dauna/. Acestea NU sunt parteneriate.",
+  "status": "DE VERIFICAT MANUAL"
+ },
+ "testimonials": {
+  "items": [],
+  "note": "Nu există testimoniale, recenzii sau rating-uri pe site."
+ },
+ "prices": {
+  "items": [],
+  "note": "Nu există prețuri publicate. Doar formularea „Prețuri Competitive” pe pagina Parbrize."
+ },
+ "services_area": {
+  "value": "Târgu Mureș",
+  "source": "titluri și meta descrieri pe toate paginile de servicii"
+ },
+ "tracking": {
+  "google_site_kit_gtag": "GT-KDDGBWPG",
+  "facebook_pixel_id": "2019223385640226",
+  "cookie_banner": "CookieYes (plugin cookie-law-info 3.5.5)",
+  "source": "cod sursă, toate paginile"
+ },
+ "web_agency_credit": {
+  "value": "Powered by VITIM",
+  "url": "https://vitim.ro/",
+  "source": "footer"
+ },
+ "legal_pages": {
+  "privacy_policy": null,
+  "cookie_policy": null,
+  "terms": null,
+  "note": "Nu există pagini legale pe site (404 la /politica-de-confidentialitate/, /politica-cookies/, /termeni-si-conditii/). Textele de consimțământ din formulare nu au link către o politică.",
+  "status": "DE VERIFICAT MANUAL"
+ }
+}

@@ -1,0 +1,137 @@
+[
+ {
+  "url": "https://fonts.googleapis.com/css?family=Open+Sans%3A300%2C400%2C500%2C600%2C700%2C800%2C300i%2C400i%2C500i%2C600i%2C700i%2C800i&subset=latin%2Clatin-ext&ver=1.3.3",
+  "file": "raw/css/fonts.googleapis.com_css.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/plugins/royal-elementor-addons/assets/css/frontend.min.css?ver=1.7.1065",
+  "file": "raw/css/plugins_royal-elementor-addons_assets_css_frontend.min.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/plugins/simple-floating-menu/assets/css/style.css?ver=1.3.3",
+  "file": "raw/css/plugins_simple-floating-menu_assets_css_style.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/themes/royal-elementor-kit/style.css?ver=1.0",
+  "file": "raw/css/themes_royal-elementor-kit_style.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-1172.css?ver=1796821471",
+  "file": "raw/css/uploads_elementor_css_post-1172.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-1177.css?ver=1796815862",
+  "file": "raw/css/uploads_elementor_css_post-1177.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-1199.css?ver=1796796036",
+  "file": "raw/css/uploads_elementor_css_post-1199.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-12.css?ver=1796803203",
+  "file": "raw/css/uploads_elementor_css_post-12.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-13.css?ver=1796809137",
+  "file": "raw/css/uploads_elementor_css_post-13.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-163.css?ver=1796796036",
+  "file": "raw/css/uploads_elementor_css_post-163.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-27.css?ver=1796805088",
+  "file": "raw/css/uploads_elementor_css_post-27.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-352.css?ver=1796796036",
+  "file": "raw/css/uploads_elementor_css_post-352.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-525.css?ver=1796803218",
+  "file": "raw/css/uploads_elementor_css_post-525.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-6.css?ver=1796796036",
+  "file": "raw/css/uploads_elementor_css_post-6.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-640.css?ver=1796835648",
+  "file": "raw/css/uploads_elementor_css_post-640.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-775.css?ver=1796805145",
+  "file": "raw/css/uploads_elementor_css_post-775.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-776.css?ver=1796817182",
+  "file": "raw/css/uploads_elementor_css_post-776.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-777.css?ver=1796833492",
+  "file": "raw/css/uploads_elementor_css_post-777.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-778.css?ver=1796821470",
+  "file": "raw/css/uploads_elementor_css_post-778.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-779.css?ver=1796835643",
+  "file": "raw/css/uploads_elementor_css_post-779.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/css/post-780.css?ver=1796835629",
+  "file": "raw/css/uploads_elementor_css_post-780.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/google-fonts/css/lato.css?ver=1741173227",
+  "file": "raw/css/uploads_elementor_google-fonts_css_lato.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/google-fonts/css/opensans.css?ver=1741173242",
+  "file": "raw/css/uploads_elementor_google-fonts_css_opensans.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/google-fonts/css/poppins.css?ver=1741173225",
+  "file": "raw/css/uploads_elementor_google-fonts_css_poppins.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/google-fonts/css/raleway.css?ver=1741173254",
+  "file": "raw/css/uploads_elementor_google-fonts_css_raleway.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/google-fonts/css/roboto.css?ver=1741173214",
+  "file": "raw/css/uploads_elementor_google-fonts_css_roboto.css",
+  "status": "200"
+ },
+ {
+  "url": "https://plasticandglass.ro/wp-content/uploads/elementor/google-fonts/css/robotoslab.css?ver=1741173221",
+  "file": "raw/css/uploads_elementor_google-fonts_css_robotoslab.css",
+  "status": "200"
+ }
+]
