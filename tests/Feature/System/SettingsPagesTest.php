@@ -59,6 +59,8 @@ class SettingsPagesTest extends SystemTestCase
             ->set('data.name', 'Firma Test')
             ->set('data.cui', 'RO123')
             ->set('data.euid', 'ROONRC.J00000000000')
+            ->set('data.country', 'ro')
+            ->set('data.google_reviews_url', 'https://g.page/r/exemplu/review')
             ->set('data.founded_on', '2001-02-03')
             ->set('data.phone', '0700 000 000')
             ->set('data.schedule.monday.open', '08:00')
@@ -71,6 +73,8 @@ class SettingsPagesTest extends SystemTestCase
         $this->assertSame('Firma Test', $settings->get('company.name'));
         $this->assertSame('ROONRC.J00000000000', $settings->get('company.euid'));
         $this->assertSame('2001-02-03', $settings->get('company.founded_on'));
+        $this->assertSame('RO', $settings->get('company.country'));
+        $this->assertSame('https://g.page/r/exemplu/review', $settings->get('company.google_reviews_url'));
         $this->assertSame('0700 000 000', $settings->get('company.phone'));
 
         $schedule = $settings->get('company.schedule');
@@ -148,8 +152,24 @@ class SettingsPagesTest extends SystemTestCase
             ->set('data.ga4_measurement_id', 'G-ABC123DEF4')
             ->set('data.gtm_id', 'GTM-ABC1234')
             ->set('data.meta_pixel_id', '123456789012345')
+            ->set('data.google_ads_id', 'AW-123456789')
+            ->set('data.google_ads_conversion_labels', ['generate_lead' => 'AbCdEfGh'])
+            ->set('data.advanced_consent_mode', true)
+            ->set('data.meta_capi_enabled', true)
+            ->set('data.meta_capi_test_code', 'TEST12345')
             ->call('save')
             ->assertHasNoErrors();
+
+        $this->assertSame(['generate_lead' => 'AbCdEfGh'], settings('analytics.google_ads_conversion_labels'));
+        $this->assertSame(['generate_lead' => 'AbCdEfGh'], app(\App\Services\Seo\Tracking\TrackingConfig::class)->adsConversionLabels());
+        $this->assertTrue(settings('analytics.advanced_consent_mode'));
+        $this->assertTrue(settings('analytics.meta_capi_enabled'));
+        $this->assertSame('TEST12345', settings('analytics.meta_capi_test_code'));
+
+        Livewire::test(TrackingSettings::class)
+            ->set('data.google_ads_conversion_labels', ['eveniment_inventat' => 'AbCdEfGh'])
+            ->call('save')
+            ->assertHasErrors(['data.google_ads_conversion_labels']);
 
         $this->assertSame('G-ABC123DEF4', settings('analytics.ga4_measurement_id'));
         $this->assertSame('GTM-ABC1234', settings('analytics.gtm_id'));
@@ -261,12 +281,14 @@ class SettingsPagesTest extends SystemTestCase
         Livewire::test(GdprSettings::class)
             ->set('data.policy_version', '2026-12')
             ->set('data.dpo_email', 'dpo@example.test')
+            ->set('data.processing_notice', 'Datele sunt prelucrate pentru a răspunde solicitării.')
             ->set('data.retention_enabled', true)
             ->set('data.retention_audit_logs_months', 36)
             ->call('save')
             ->assertHasNoErrors();
 
         $this->assertSame('2026-12', settings('gdpr.policy_version'));
+        $this->assertSame('Datele sunt prelucrate pentru a răspunde solicitării.', settings('gdpr.processing_notice'));
         $this->assertSame('dpo@example.test', settings('gdpr.dpo_email'));
         $this->assertTrue((bool) settings('gdpr.retention_enabled'));
         $this->assertSame(36, settings('gdpr.retention_audit_logs_months'));

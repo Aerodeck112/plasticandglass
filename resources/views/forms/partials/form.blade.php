@@ -34,7 +34,7 @@
         @endif
 
         <form class="pg-form" method="post" action="{{ $f['action'] }}" enctype="multipart/form-data" accept-charset="UTF-8"
-            data-pg-form="{{ $f['key'] }}" data-steps="{{ count($steps) }}"
+            data-pg-form="{{ $f['key'] }}" data-pg-attribution data-steps="{{ count($steps) }}"
             @if ($f['firstInvalidStep'] !== null) data-start-step="{{ $f['firstInvalidStep'] }}" @endif
             @if ($errors_->any()) data-has-errors @endif>
             @csrf

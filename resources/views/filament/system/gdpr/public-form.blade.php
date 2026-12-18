@@ -11,7 +11,8 @@
     $gdprContact = settings('gdpr.dpo_email') ?: settings('company.email');
 @endphp
 <section id="gdpr-cerere" class="gdpr-form" aria-labelledby="gdpr-cerere-titlu">
-    <h2 id="gdpr-cerere-titlu" class="gdpr-form__title">{{ __('system.gdpr.public.title') }}</h2>
+    @php $gdprHeading = in_array($headingTag ?? 'h2', ['h1', 'h2', 'h3'], true) ? $headingTag : 'h2'; @endphp
+    <{{ $gdprHeading }} id="gdpr-cerere-titlu" class="gdpr-form__title">{{ __('system.gdpr.public.title') }}</{{ $gdprHeading }}>
 
     @if ($gdprStatus === 'sent')
         <p class="gdpr-form__success" role="status">{{ __('system.gdpr.public.sent') }}</p>

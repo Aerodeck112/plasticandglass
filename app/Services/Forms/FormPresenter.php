@@ -91,7 +91,7 @@ class FormPresenter
             'firstInvalidStep' => $firstInvalidStep,
             'notice' => $isRepopulated ? $session->get('forms.notice') : null,
             'privacyUrl' => $this->privacyUrl(),
-            'consentNote' => (string) ($schema->setting('consent_note') ?: settings('forms.consent_note') ?: __('forms.consent.note')),
+            'consentNote' => (string) ($schema->setting('consent_note') ?: settings('gdpr.processing_notice') ?: settings('forms.consent_note') ?: __('forms.consent.note')),
             'ocr' => $ocr,
             'config' => [
                 'key' => $key,

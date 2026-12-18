@@ -35,7 +35,7 @@
     @endif
 
     @unless ($hideForm ?? false)
-        @include('filament.system.gdpr.public-form', ['status' => $status ?? null])
+        @include('filament.system.gdpr.public-form', ['status' => $status ?? null, 'headingTag' => 'h1'])
     @endunless
 </main>
 </body>

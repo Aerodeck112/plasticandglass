@@ -117,7 +117,7 @@ return [
             'ai' => 12,
             'portal' => 30,
             'tracking' => 120,
-            'install' => 30,
+            'install' => 240,
             'cron' => 4,
         ],
         'uploads' => [

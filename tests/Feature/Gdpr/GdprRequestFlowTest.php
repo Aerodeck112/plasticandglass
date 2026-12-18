@@ -70,6 +70,7 @@ class GdprRequestFlowTest extends GdprTestCase
         $this->get(route('gdpr.request'))
             ->assertOk()
             ->assertSee('Solicitare privind datele personale')
+            ->assertSee('<h1 id="gdpr-cerere-titlu"', false)
             ->assertSee('Trimite solicitarea')
             ->assertSee('dpo@example.test')
             ->assertSee('name="'.GdprRequestController::HONEYPOT.'"', false)

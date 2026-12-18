@@ -89,8 +89,10 @@ class FormSubmitController extends Controller
             RateLimiter::hit($contactKey, 3600);
 
             $result = $this->intake->handle($schema, $data, $request->uploads(), $context);
+            $eventId = (string) \Illuminate\Support\Str::uuid();
+            $this->serverSideConversion($request, $schema, $mapped, $data, $eventId);
 
-            return $this->finish($request, $schema, $result->submission, $tokenId);
+            return $this->finish($request, $schema, $result->submission, $tokenId, $eventId);
         } catch (Throwable $e) {
             if ($tokenId) {
                 $this->tokens->release($tokenId);
@@ -142,18 +144,41 @@ class FormSubmitController extends Controller
         ];
     }
 
-    protected function finish(Request $request, FormSchema $schema, FormSubmission $submission, ?string $tokenId): RedirectResponse
+    /**
+     * Optional Meta Conversions API call (docs/internal/TRACKING_PLAN.md §5): only with the visitor's explicit
+     * marketing consent and only when the SEO module has it configured; shares the event id with the browser event.
+     *
+     * @param  array<string, mixed>  $mapped
+     * @param  array<string, mixed>  $data
+     */
+    protected function serverSideConversion(Request $request, FormSchema $schema, array $mapped, array $data, string $eventId): void
+    {
+        $api = 'App\\Services\\Seo\\Tracking\\MetaConversionsApi';
+        $marketing = collect($schema->fields())->where('type', 'marketing')->contains(fn (array $field) => ! empty($data[$field['name']]));
+
+        if (! $marketing || ! class_exists($api)) {
+            return;
+        }
+
+        try {
+            app($api)->send('Lead', $eventId, true, ['email' => $mapped['email'] ?? null, 'phone' => $mapped['phone'] ?? null, 'user_agent' => $request->userAgent()], url()->previous(), ['form_key' => $schema->key]);
+        } catch (Throwable $e) {
+            report($e);
+        }
+    }
+
+    protected function finish(Request $request, FormSchema $schema, FormSubmission $submission, ?string $tokenId, ?string $eventId = null): RedirectResponse
     {
         if ($tokenId) {
             $this->tokens->complete($tokenId, $submission->reference);
         }
 
-        $this->remember($request, $schema, $submission->reference);
+        $this->remember($request, $schema, $submission->reference, $eventId);
 
         return redirect()->route('forms.thanks');
     }
 
-    protected function remember(Request $request, FormSchema $schema, string $reference): void
+    protected function remember(Request $request, FormSchema $schema, string $reference, ?string $eventId = null): void
     {
         $request->session()->put('forms.thanks', [
             'reference' => $reference,
@@ -161,7 +186,7 @@ class FormSubmitController extends Controller
             'form_name' => $schema->name,
             'message' => $schema->successMessage ?: __('forms.thanks.default_message'),
             // Analytics payload: event name + form key only – never personal data.
-            'track' => ['name' => (string) $schema->setting('track_event', 'generate_lead'), 'params' => ['form_key' => $schema->key, 'lead_type' => (string) $schema->setting('lead_type', 'other')]],
+            'track' => ['name' => (string) $schema->setting('track_event', 'generate_lead'), 'params' => ['form_key' => $schema->key, 'lead_type' => (string) $schema->setting('lead_type', 'other')] + ($eventId ? ['event_id' => $eventId] : [])],
             'tracked' => false,
         ]);
     }

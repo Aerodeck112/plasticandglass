@@ -4,6 +4,7 @@ namespace App\Filament\Pages\System\Settings;
 
 use App\Services\Gdpr\RetentionPolicy;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
@@ -37,6 +38,7 @@ class GdprSettings extends SettingsPage
             'dpo_email' => null,
             'dpo_name' => null,
             'cookie_banner_enabled' => true,
+            'processing_notice' => null,
             'retention_enabled' => false,
         ];
 
@@ -106,12 +108,14 @@ class GdprSettings extends SettingsPage
                 TextInput::make('dpo_name')->label('Persoană / departament responsabil')->maxLength(255),
                 TextInput::make('dpo_email')->label('E-mail pentru solicitări privind datele personale')->email()->maxLength(255),
                 Toggle::make('cookie_banner_enabled')->label('Afișează bannerul de consimțământ pentru cookie-uri')->columnSpanFull(),
+                Textarea::make('processing_notice')->label('Nota de informare afișată lângă formulare')->rows(4)->maxLength(2000)->columnSpanFull()
+                    ->helperText('Textul scurt de informare privind prelucrarea datelor, afișat sub formularele publice. Gol = nu se afișează.'),
             ]),
             Section::make('Perioade de retenție')
                 ->description('Datele mai vechi decât perioada aleasă sunt șterse definitiv de sarcina programată zilnică. Perioadele trebuie să corespundă politicii de confidențialitate publicate.')
                 ->columns(2)->schema([
                     Toggle::make('retention_enabled')->label('Aplică automat perioadele de retenție (zilnic)')
-                        ->helperText('Cât timp este dezactivat, nimic nu este șters automat. Puteți simula oricând cu butonul „Simulează retenția”.')
+                        ->helperText('ATENȚIE: cât timp este dezactivat, NIMIC nu este șters automat, deci perioadele de mai jos – cele declarate în Politica de confidențialitate publicată – nu sunt respectate în practică. Activați după ce ați verificat cifrele cu „Simulează retenția”. Odată activat, datele mai vechi sunt șterse definitiv în fiecare noapte.')
                         ->columnSpanFull(),
                     ...$months,
                 ]),

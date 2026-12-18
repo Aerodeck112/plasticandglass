@@ -52,10 +52,10 @@ class CompanySettings extends SettingsPage
     {
         return array_fill_keys([
             'name', 'legal_name', 'cui', 'reg_com', 'euid', 'founded_on', 'vat_rate',
-            'address', 'city', 'county', 'postal_code',
+            'address', 'city', 'county', 'postal_code', 'country',
             'phone', 'phone_alt', 'whatsapp', 'email', 'email_alt', 'website',
             'schedule', 'schedule_note',
-            'geo_lat', 'geo_lng', 'maps_url', 'maps_embed_url',
+            'geo_lat', 'geo_lng', 'maps_url', 'maps_embed_url', 'google_reviews_url',
             'facebook_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'linkedin_url',
             'bank_name', 'iban',
         ], null);
@@ -112,6 +112,9 @@ class CompanySettings extends SettingsPage
                 TextInput::make('address')->label('Stradă, număr')->maxLength(500)->columnSpanFull(),
                 TextInput::make('city')->label('Localitate')->maxLength(128),
                 TextInput::make('county')->label('Județ')->maxLength(128),
+                TextInput::make('country')->label('Țară (cod ISO)')->placeholder('RO')->length(2)->regex('/^[A-Za-z]{2}$/')
+                    ->validationMessages(['regex' => 'Introduceți codul de țară din două litere, ex. RO.'])
+                    ->dehydrateStateUsing(fn (?string $state): ?string => filled($state) ? strtoupper($state) : null),
                 TextInput::make('postal_code')->label('Cod poștal')->maxLength(16),
             ]),
             Section::make('Contact')->columns(2)->schema([
@@ -136,6 +139,8 @@ class CompanySettings extends SettingsPage
                     ->regex('#^https://www\.google\.com/maps/embed\?#')
                     ->validationMessages(['regex' => 'Linkul trebuie să înceapă cu https://www.google.com/maps/embed?'])
                     ->helperText('Din Google Maps: Distribuie → Încorporează o hartă → valoarea atributului src.'),
+                $url('google_reviews_url', 'Link către recenziile Google')
+                    ->helperText('Afișat pe site ca link „Vezi recenziile”. Recenziile nu sunt copiate pe site.'),
             ]),
             Section::make('Rețele sociale')->columns(2)->schema([
                 $url('facebook_url', 'Facebook'),
