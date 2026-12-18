@@ -170,12 +170,12 @@ class Updates extends Page
         ];
     }
 
-    public function stageIncoming(string $name): void
+    public function stageIncoming(int $index): void
     {
         abort_unless(static::can('updates.install'), 403);
 
-        // Only a plain file name that is really inside the incoming directory.
-        $match = collect($this->getIncoming())->firstWhere('name', $name);
+        // Addressed by position in the server-side listing: no client-supplied path or file name is used.
+        $match = $this->getIncoming()[$index] ?? null;
 
         if ($match === null) {
             Notification::make()->danger()->title('Pachetul nu a fost găsit pe server.')->send();

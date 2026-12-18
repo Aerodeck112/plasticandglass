@@ -104,7 +104,7 @@
             @foreach ($incoming as $package)
                 <div style="display:flex;gap:1rem;align-items:center;padding:.35rem 0;" wire:key="incoming-{{ md5($package['name']) }}">
                     <span style="word-break:break-all;">{{ $package['name'] }} ({{ number_format($package['size'] / 1048576, 1, ',', '.') }} MB)</span>
-                    <x-filament::button size="xs" wire:click="stageIncoming(@js($package['name']))">Verifică pachetul</x-filament::button>
+                    <x-filament::button size="xs" wire:click="stageIncoming({{ $loop->index }})">Verifică pachetul</x-filament::button>
                 </div>
             @endforeach
         </x-filament::section>

@@ -200,7 +200,7 @@ class PackageBuilder
             $removed = [];
 
             foreach ($current as $path => $hash) {
-                if (PackageManifest::pathProblem($path) !== null) {
+                if (PackageManifest::pathProblem($path) !== null || $path === 'README-INSTALARE.txt') {
                     continue; // storage skeleton, .env.example, root .htaccess … are never part of an update
                 }
 
@@ -209,7 +209,15 @@ class PackageBuilder
                 }
             }
 
+            // Without a staged production vendor (--skip-composer) nothing can be said about vendor/:
+            // never list its files as removed, or the update would delete the installed dependencies.
+            $vendorStaged = is_file($staging.'/vendor/autoload.php');
+
             foreach ($previous as $path => $hash) {
+                if (! $vendorStaged && str_starts_with($path, 'vendor/')) {
+                    continue;
+                }
+
                 if (! isset($current[$path]) && PackageManifest::pathProblem($path) === null) {
                     $removed[] = $path;
                 }
