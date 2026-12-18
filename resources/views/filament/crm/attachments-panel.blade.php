@@ -88,6 +88,20 @@
                         <span class="crm-name" title="{{ $attachment->original_name }}">{{ $attachment->original_name }}</span>
                         <span class="crm-muted">{{ $labels[$attachment->category] ?? $attachment->category }}</span><br>
                         <span class="crm-muted">{{ $attachment->created_at?->format('d.m.Y H:i') }}@if ($attachment->uploader) · {{ $attachment->uploader->name }}@endif</span>
+                        @if ($attachment->category !== \App\Enums\AttachmentCategory::QuotePdf->value && ($canShare || $attachment->is_customer_visible))
+                            <div class="crm-between" style="margin-top:.375rem;">
+                                <span class="{{ $attachment->is_customer_visible ? 'crm-ok' : 'crm-muted' }}">
+                                    {{ $attachment->is_customer_visible ? __('crm.attachments.visible_to_customer') : __('crm.attachments.hidden_from_customer') }}
+                                </span>
+                                @if ($canShare)
+                                    <button type="button" class="crm-link" style="background:none;border:0;cursor:pointer;padding:0;"
+                                            wire:click="toggleCustomerVisible({{ $attachment->id }})" wire:loading.attr="disabled"
+                                            aria-pressed="{{ $attachment->is_customer_visible ? 'true' : 'false' }}">
+                                        {{ $attachment->is_customer_visible ? __('crm.attachments.hide_from_customer') : __('crm.attachments.show_to_customer') }}
+                                    </button>
+                                @endif
+                            </div>
+                        @endif
                         <div class="crm-between" style="margin-top:.375rem;">
                             <a class="crm-link" href="{{ route('crm.attachments.download', ['attachment' => $attachment, 'download' => 1]) }}">{{ __('crm.attachments.download') }}</a>
                             @if ($canManage)

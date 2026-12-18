@@ -370,6 +370,11 @@
     .pg-hero__stat {
         display: flex;
     }
+
+    /* The chat launcher (AI widget) is fixed in the bottom-right corner: keep the stat clear of it. */
+    body:has(.pg-ai__launcher) .pg-hero__stat {
+        margin-right: 4.5rem;
+    }
 }
 
 /* ---- Inner page hero ---- */

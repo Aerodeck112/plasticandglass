@@ -62,6 +62,8 @@
         </div>
     @endif
 
+    <x-site.banner placement="top-bar" />
+
     <header class="pg-header pg-theme-dark" data-pg-header>
         <div class="pg-header__bar pg-container pg-container--wide">
             <a class="pg-header__logo" href="{{ route('site.home') }}" @if ($current === route('site.home')) aria-current="page" @endif>
@@ -144,6 +146,8 @@
         @endif
         {{ $slot }}
     </main>
+
+    <x-site.banner placement="footer" />
 
     <x-site.footer />
 

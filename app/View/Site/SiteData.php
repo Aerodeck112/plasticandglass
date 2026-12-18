@@ -290,6 +290,24 @@ class SiteData
     }
 
     /**
+     * Currently active banners (CMS → Bannere) for a placement, in display order. One query per request.
+     *
+     * @return Collection<int, \App\Models\Banner>
+     */
+    public function banners(string $placement): Collection
+    {
+        if (! isset($this->memo['banners'])) {
+            try {
+                $this->memo['banners'] = \App\Models\Banner::query()->current()->ordered()->with('media')->get()->groupBy('placement');
+            } catch (Throwable) {
+                $this->memo['banners'] = collect();
+            }
+        }
+
+        return $this->memo['banners']->get($placement, collect())->values();
+    }
+
+    /**
      * Main navigation: Menu "main" when it has visible items, otherwise a default built from published content.
      *
      * @return list<array{label: string, url: string, target: string, children: list<array{label: string, url: string, target: string}>}>

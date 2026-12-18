@@ -100,6 +100,84 @@ class ConsentAndTrackingTest extends SeoTestCase
         $this->assertSame(0, preg_match('#<script(?![^>]*(type="application/(ld\+)?json"|src=))[^>]*>#', $html), 'no inline executable script');
     }
 
+    public function test_banner_is_server_rendered_visible_only_until_a_valid_decision_cookie_exists(): void
+    {
+        $this->seedContent();
+        app(Settings::class)->set('gdpr.cookie_policy_version', '3.0');
+        $config = app(\App\Services\Seo\Tracking\TrackingConfig::class);
+
+        // No cookie: banner and its container are visible in the HTML (no JS needed), with a POST fallback form.
+        $html = (string) $this->get('/')->assertOk()->getContent();
+        $this->assertSame(1, preg_match('#<section class="pg-consent__banner"[^>]*>#', $html, $m));
+        $this->assertStringNotContainsString('hidden', $m[0]);
+        $this->assertSame(1, preg_match('#<form class="pg-consent__actions" method="post" action="[^"]*/pg/consent"#', $html));
+        $this->assertStringContainsString('name="action" value="reject_all"', $html);
+        $this->assertStringContainsString('name="action" value="accept_all"', $html);
+        // The stylesheet is printed before the banner markup, so the banner never paints unstyled.
+        if (preg_match('#<link[^>]+consent[^>]*\.css#', $html, $link, PREG_OFFSET_CAPTURE)) {
+            $this->assertLessThan(strpos($html, 'id="pg-consent"'), $link[0][1]);
+        }
+
+        // Valid decision for the current policy version: banner stays hidden (the dialog markup is kept for "Setări cookie").
+        $valid = rawurlencode($config->consentCookieValue(['analytics' => true]));
+        $html = (string) $this->withUnencryptedCookie('pg_consent', $valid)->get('/')->assertOk()->getContent();
+        $this->assertSame(1, preg_match('#<section class="pg-consent__banner"[^>]*>#', $html, $m));
+        $this->assertStringContainsString('hidden', $m[0]);
+        $this->assertStringContainsString('role="dialog"', $html);
+
+        // Decision for an older policy version, an expired one or garbage: ask again.
+        $old = rawurlencode((string) json_encode(['v' => '2.0', 't' => time(), 'c' => ['p' => 0, 'a' => 1, 'm' => 0]]));
+        $expired = rawurlencode((string) json_encode(['v' => '3.0', 't' => time() - 200 * 86400, 'c' => ['p' => 0, 'a' => 1, 'm' => 0]]));
+        foreach ([$old, $expired, 'garbage', '%7B%22v%22%3A1%7D'] as $cookie) {
+            $html = (string) $this->withUnencryptedCookie('pg_consent', $cookie)->get('/')->assertOk()->getContent();
+            preg_match('#<section class="pg-consent__banner"[^>]*>#', $html, $m);
+            $this->assertStringNotContainsString('hidden', $m[0], $cookie);
+        }
+    }
+
+    public function test_banner_buttons_work_without_javascript_via_form_post(): void
+    {
+        app(Settings::class)->set('gdpr.cookie_policy_version', '3.0');
+        $config = app(\App\Services\Seo\Tracking\TrackingConfig::class);
+
+        $response = $this->from(url('/servicii?x=1'))->post('/pg/consent', ['version' => '3.0', 'action' => 'reject_all']);
+        $response->assertRedirect('/servicii?x=1')->assertPlainCookie('pg_consent');
+
+        $cookie = collect($response->headers->getCookies())->first(fn ($c) => $c->getName() === 'pg_consent');
+        $this->assertFalse($cookie->isHttpOnly(), 'consent.js must be able to read it');
+        $this->assertSame('lax', strtolower((string) $cookie->getSameSite()));
+        $this->assertTrue($config->hasValidConsent(rawurlencode($cookie->getValue())));
+        $this->assertSame(['p' => 0, 'a' => 0, 'm' => 0], json_decode($cookie->getValue(), true)['c']);
+
+        $logs = ConsentLog::query()->get();
+        $this->assertCount(3, $logs);
+        $this->assertTrue($logs->every(fn (ConsentLog $log): bool => ! $log->granted && $log->source === 'cookie-banner:reject_all'));
+
+        $response = $this->from(url('/'))->post('/pg/consent', ['version' => '3.0', 'action' => 'accept_all']);
+        $cookie = collect($response->headers->getCookies())->first(fn ($c) => $c->getName() === 'pg_consent');
+        $this->assertSame(['p' => 1, 'a' => 1, 'm' => 1], json_decode($cookie->getValue(), true)['c']);
+        $this->assertSame(6, ConsentLog::query()->count());
+    }
+
+    public function test_form_fallback_never_redirects_off_site_and_ignores_outdated_or_invalid_posts(): void
+    {
+        app(Settings::class)->set('gdpr.cookie_policy_version', '3.0');
+
+        $this->from('https://evil.example/phish')->post('/pg/consent', ['version' => '3.0', 'action' => 'accept_all'])
+            ->assertRedirect('/');
+        $this->assertSame(3, ConsentLog::query()->count());
+
+        // Outdated version: nothing stored, no cookie.
+        $response = $this->from(url('/contact'))->post('/pg/consent', ['version' => '1.0', 'action' => 'accept_all']);
+        $response->assertRedirect('/contact')->assertCookieMissing('pg_consent');
+        $this->assertSame(3, ConsentLog::query()->count());
+
+        // "custom" needs the dialog (JS); the form accepts only the two all-or-nothing actions.
+        $this->from(url('/contact'))->post('/pg/consent', ['version' => '3.0', 'action' => 'custom'])
+            ->assertSessionHasErrors('action');
+        $this->assertSame(3, ConsentLog::query()->count());
+    }
+
     public function test_invalid_integration_ids_are_ignored(): void
     {
         $this->seedContent();

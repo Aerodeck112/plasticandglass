@@ -2,7 +2,7 @@
     $pageTitle = __('forms.pages.'.$formKey.'.title') !== 'forms.pages.'.$formKey.'.title' ? __('forms.pages.'.$formKey.'.title') : $schema->name;
     $pageDescription = __('forms.pages.'.$formKey.'.description') !== 'forms.pages.'.$formKey.'.description' ? __('forms.pages.'.$formKey.'.description') : $schema->description;
 @endphp
-<x-site.layout :title="$pageTitle" :description="$pageDescription" :breadcrumbs="[['label' => $pageTitle, 'url' => url()->current()]]">
+<x-site.layout :title="$pageTitle" :description="$pageDescription" body-class="pg-page-form" :breadcrumbs="[['label' => $pageTitle, 'url' => url()->current()]]">
     <section class="pg-section pg-form-page">
         <div class="pg-container pg-form-page__inner">
             <header class="pg-form-page__head">

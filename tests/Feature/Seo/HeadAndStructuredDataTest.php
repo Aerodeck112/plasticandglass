@@ -46,6 +46,26 @@ class HeadAndStructuredDataTest extends SeoTestCase
         $this->assertArrayNotHasKey('priceRange', $business);
     }
 
+    public function test_default_open_graph_image_is_the_bundled_brand_card_until_one_is_chosen(): void
+    {
+        $this->seedContent();
+
+        $this->assertFileExists(public_path('img/brand/og-default.jpg'));
+        [$width, $height, $type] = getimagesize(public_path('img/brand/og-default.jpg'));
+        $this->assertSame([1200, 630, IMAGETYPE_JPEG], [$width, $height, $type]);
+
+        $response = $this->get('/contact')->assertOk();
+        $this->assertStringEndsWith('/img/brand/og-default.jpg', (string) $this->meta($response, 'og:image'));
+        $this->assertSame('1200', $this->meta($response, 'og:image:width'));
+        $this->assertSame('630', $this->meta($response, 'og:image:height'));
+
+        // A default chosen in SEO → Setări wins over the bundled card.
+        $media = \App\Models\Media::factory()->create(['mime' => 'image/jpeg', 'path' => 'media/og-ales.jpg', 'width' => 1200, 'height' => 630]);
+        app(\App\Support\Settings::class)->set('seo.default_og_image_media_id', $media->id);
+
+        $this->assertStringContainsString('og-ales.jpg', (string) $this->meta($this->get('/contact')->assertOk(), 'og:image'));
+    }
+
     public function test_business_node_without_company_settings_contains_only_the_name(): void
     {
         $business = app(JsonLdBuilder::class)->autoRepair()->toArray();

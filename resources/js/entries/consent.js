@@ -5,6 +5,8 @@
  * - Stores the decision in the first-party cookie `pg_consent`:
  *     {"v": "<policy version>", "t": <unix seconds>, "c": {"p": 0|1, "a": 0|1, "m": 0|1}}   (≈6 months, SameSite=Lax)
  * - Re-prompts when the policy version changes or the cookie expires.
+ * - The banner markup is server-rendered for undecided visitors (see site/partials/consent.blade.php); without JS its
+ *   accept/reject buttons POST to /pg/consent, which sets the same cookie server-side.
  * - Sends a proof-of-consent record to the server (POST /pg/consent, no personal data).
  * - Announces every decision with a `pg:consent` CustomEvent on `document`
  *     detail: {decided, preferences, analytics, marketing}
@@ -178,6 +180,8 @@ function init() {
                 return;
             }
             const action = button.dataset.consentAction;
+            // The first-layer buttons are submit buttons of the no-JS fallback form: with JS the choice is stored here.
+            event.preventDefault();
             if (action === 'accept_all') {
                 persist({ preferences: true, analytics: true, marketing: true }, 'accept_all');
             } else if (action === 'reject_all') {

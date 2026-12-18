@@ -175,11 +175,50 @@ class RoutesTest extends SiteTestCase
         $this->actingAs($this->adminUser())->get('/politica-cookies?preview=1')->assertOk()->assertSee(__('site.legal.review_title'));
     }
 
+    public function test_service_and_article_pages_link_to_related_content(): void
+    {
+        $parbriz = Service::factory()->create(['slug' => 'inlocuire-parbriz', 'title' => 'Înlocuire parbriz', 'is_published' => true, 'sort_order' => 9]);
+        Service::factory()->create(['slug' => 'reparatie-parbriz', 'title' => 'Reparație parbriz', 'short_title' => 'Reparație parbriz', 'is_published' => true, 'sort_order' => 8]);
+        Service::factory()->create(['slug' => 'diagnosticare-auto', 'title' => 'Diagnosticare auto', 'short_title' => 'Diagnosticare auto', 'is_published' => true, 'sort_order' => 1]);
+        $post = Post::factory()->create(['slug' => 'cand-se-inlocuieste-un-parbriz', 'title' => 'Când se înlocuiește un parbriz', 'status' => 'published', 'published_at' => now()->subDay(), 'body' => '<p>Text.</p>']);
+        Post::factory()->create(['slug' => 'intretinerea-flotei', 'title' => 'Întreținerea flotei', 'status' => 'published', 'published_at' => now()->subHour(), 'body' => '<p>Text.</p>']);
+
+        // Service page: the related service comes first although it sorts last; the article on the same topic is linked, the unrelated one is not.
+        $this->get(route('site.services.show', $parbriz->slug))->assertOk()
+            ->assertSeeInOrder([__('site.services.others_title'), 'Reparație parbriz', 'Diagnosticare auto'])
+            ->assertSee(__('site.services.articles_title'))
+            ->assertSee('Când se înlocuiește un parbriz')
+            ->assertDontSee('Întreținerea flotei');
+
+        // Article page: services on the same topic are suggested.
+        $this->get(route('site.blog.show', $post->slug))->assertOk()
+            ->assertSee(__('site.blog.related_services'))
+            ->assertSee(route('site.services.show', 'inlocuire-parbriz'), false);
+    }
+
+    public function test_schedule_note_is_shown_with_the_schedule_and_never_alone(): void
+    {
+        $this->company(['schedule_note' => 'Sâmbăta lucrăm doar cu programare.']);
+        $this->get('/contact')->assertOk()->assertDontSee('Sâmbăta lucrăm doar cu programare.');
+
+        $this->company(['schedule' => "Luni–Vineri 08:00–17:00"]);
+        $this->get('/contact')->assertOk()->assertSee('Sâmbăta lucrăm doar cu programare.');
+    }
+
     public function test_stored_redirect_is_followed_for_unknown_paths(): void
     {
         Redirect::factory()->create(['from_path' => '/servicii-vechi', 'to_url' => '/servicii', 'status_code' => 301, 'is_active' => true]);
 
         $this->get('/servicii-vechi')->assertStatus(301)->assertRedirect('/servicii');
+    }
+
+    public function test_stored_redirect_to_an_external_host_is_never_issued_by_the_page_catch_all(): void
+    {
+        Redirect::factory()->create(['from_path' => '/promo-extern', 'to_url' => 'https://evil.example/phish', 'status_code' => 301, 'is_active' => true]);
+        Redirect::factory()->create(['from_path' => '/promo-extern-2', 'to_url' => '//evil.example/phish', 'status_code' => 302, 'is_active' => true]);
+
+        $this->get('/promo-extern')->assertNotFound();
+        $this->get('/promo-extern-2')->assertNotFound();
     }
 
     public function test_portfolio_blog_faq_gallery_and_before_after_show_published_content_only(): void

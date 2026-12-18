@@ -79,6 +79,25 @@ entry `gdpr.retention_applied`. `gdpr:purge-exports` (daily, always on) removes 
 Not covered by retention rules: customers / leads / quotes / claims / work orders (accounting and warranty
 obligations – erased only on request, through anonymisation), e-mail marketing statistics (Growth module).
 
+### Privacy policy vs. what the application really does (integration review, 2026-12-18)
+
+The public privacy policy (`resources/content/legal.php`, section 6) lists maximum retention periods. Its closing
+paragraph was reworded so it is true whether or not `gdpr.retention_enabled` is on: data is removed *periodically, by
+automated processes or at the staff's periodic review*, and may stay a short time past the term. It no longer reads
+as a promise of automatic deletion. What that means operationally:
+
+| Policy row | Automated? | What is still manual |
+|---|---|---|
+| Unconverted form submissions (12 mo), spam (1 mo), AI conversations (6 mo), portal tokens (+1 mo), own statistics (14 mo), audit log (24 mo) | Only when **`gdpr.retention_enabled` = on** (daily `gdpr:apply-retention`). Default is **off** – owner decision pending. | While the switch is off somebody must run Sistem → Setări → GDPR → „Aplică retenția acum” periodically (e.g. monthly), otherwise the stated periods are not kept. |
+| Customers, quotes, work orders, claims, correspondence ("collaboration + 3 years") | **No rule exists.** | Periodic review by staff; erase through GDPR → anonymise customer. |
+| Invoices / accounting documents | Not stored by this application beyond quote PDFs. | Kept in the accounting system under its own rules. |
+| Newsletter subscribers, B2B contacts | Unsubscribe / opposition put the address on the suppression list automatically. | Removing stale B2B prospects "without current commercial interest" is a manual review in Creștere. |
+| Consent proofs and GDPR requests (3 years) | **No rule exists** (`consent_logs`, `gdpr_requests` are append-only). | Manual clean-up after 3 years, if the controller wants it enforced. |
+| Backups | Aged out by the Platform backup retention. | – |
+
+If the admin changes a `gdpr.retention_*_months` value, the table in the published privacy page (CMS → Pagini) must be
+edited to match – the page text is not generated from settings.
+
 ## Internal analytics
 
 `EventRecorder` stores: event name, path without query string (token-like or personal-looking segments replaced by

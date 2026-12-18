@@ -3,6 +3,7 @@
 namespace App\Providers\Modules;
 
 use App\Events\LeadCreated;
+use App\Services\Crm\NewLeadStaffNotifier;
 use App\Filament\Resources\Crm\Claims\ClaimResource;
 use App\Filament\Resources\Crm\Leads\LeadResource;
 use App\Filament\Resources\Crm\Shared\AttachmentsPanel;
@@ -11,7 +12,6 @@ use App\Models\Lead;
 use App\Models\Task;
 use App\Models\User;
 use App\Notifications\Crm\CrmAlertNotification;
-use App\Notifications\Crm\NewLeadNotification;
 use App\Services\Ai\AiManager;
 use App\Services\Crm\Api\AuthenticateApiToken;
 use App\Services\Crm\Console\ClaimsDeadlineAlertsCommand;
@@ -71,14 +71,9 @@ class CrmServiceProvider extends ServiceProvider
 
     protected function registerNotifications(): void
     {
-        // New lead → everybody who may see leads (the assignee gets the assignment notification as well).
-        Event::listen(LeadCreated::class, function (LeadCreated $event): void {
-            $users = User::query()->active()->permission('leads.view')
-                ->when(auth()->id(), fn ($q, $id) => $q->whereKeyNot($id))
-                ->get();
-
-            Notification::send($users, new NewLeadNotification($event->lead));
-        });
+        // New lead → the recipients configured for `lead.created` (Sistem → Setări → Notificări): one in-app
+        // notification each, plus the staff e-mail for sources that do not send their own (see NewLeadStaffNotifier).
+        Event::listen(LeadCreated::class, [NewLeadStaffNotifier::class, 'handle']);
 
         // Assignment notifications (lead / task / claim), never to the user who made the change.
         $notifyAssignee = function (Model $model, string $title, ?string $body, ?string $url, string $kind): void {

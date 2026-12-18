@@ -17,6 +17,8 @@ use App\Models\Customer;
 use App\Models\Lead;
 use App\Models\PipelineStage;
 use App\Models\Task;
+use App\Models\User;
+use App\Mail\Forms\NewLeadNotificationMail;
 use App\Notifications\Crm\NewLeadNotification;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Support\Facades\Event;
@@ -66,8 +68,71 @@ class LeadsTest extends CrmTestCase
         $this->assertSame('new', $lead->stage->key);
 
         Notification::assertSentTo($colleague, NewLeadNotification::class);
+        Notification::assertSentToTimes($colleague, NewLeadNotification::class, 1);
         Notification::assertNotSentTo($this->manager, NewLeadNotification::class); // the author is not notified
         Notification::assertNotSentTo($this->limited, NewLeadNotification::class); // no leads.view
+        // Typed in by staff: in-app only, no staff e-mail.
+        Mail::assertNothingQueued();
+    }
+
+    public function test_new_lead_notifications_follow_the_notification_routing_settings(): void
+    {
+        Notification::fake();
+        $reception = $this->userWithRole('reception');
+        $technician = $this->userWithRole('claims-consultant');
+        $inactive = User::factory()->create(['is_active' => false]);
+        $inactive->assignRole('reception');
+
+        // Default routing for lead.created: admin, service-manager, reception.
+        $lead = Lead::factory()->create(['source' => 'api']);
+        event(new LeadCreated($lead));
+
+        Notification::assertSentToTimes($reception, NewLeadNotification::class, 1);
+        Notification::assertSentToTimes($this->manager, NewLeadNotification::class, 1);
+        Notification::assertNotSentTo($technician, NewLeadNotification::class);
+        Notification::assertNotSentTo($inactive, NewLeadNotification::class);
+        $this->assertSame(['database'], (new NewLeadNotification($lead))->via($reception));
+
+        // The administrator routes the event to service managers only (+ an extra address for e-mail).
+        app(\App\Support\Settings::class)->set(\App\Services\System\NotificationRouter::settingKey('lead.created', 'roles'), ['service-manager']);
+        app(\App\Support\Settings::class)->set(\App\Services\System\NotificationRouter::settingKey('lead.created', 'emails'), ['birou@example.com']);
+        app(\App\Support\Settings::class)->set('mail.notifications_to', 'office@example.com');
+
+        $second = Lead::factory()->create(['source' => 'ai_chat']);
+        event(new LeadCreated($second));
+
+        Notification::assertSentToTimes($reception, NewLeadNotification::class, 1); // nothing new
+        Notification::assertSentToTimes($this->manager, NewLeadNotification::class, 2);
+
+        // E-mail for sources that do not send their own: exactly one per address, per lead.
+        foreach ([$this->manager->email, 'birou@example.com', 'office@example.com'] as $address) {
+            Mail::assertQueued(NewLeadNotificationMail::class, fn (NewLeadNotificationMail $mail) => $mail->lead->is($second) && $mail->hasTo($address));
+        }
+        Mail::assertQueuedCount(2 + 3); // first lead: service manager + reception; second: the three addresses above
+    }
+
+    public function test_dispatchers_that_send_their_own_staff_email_suppress_the_listener_email(): void
+    {
+        Notification::fake();
+        $reception = $this->userWithRole('reception');
+
+        event(new LeadCreated(Lead::factory()->create(), emailStaff: false));
+
+        Notification::assertSentToTimes($reception, NewLeadNotification::class, 1);
+        Mail::assertNothingQueued();
+
+        $lead = Lead::factory()->create(['source' => 'ai_chat']);
+        event(new LeadCreated($lead));
+        $mail = null;
+        Mail::assertQueued(NewLeadNotificationMail::class, function (NewLeadNotificationMail $m) use (&$mail, $reception) {
+            $mail = $m;
+
+            return $m->hasTo($reception->email);
+        });
+        $html = $mail->render();
+        $this->assertStringContainsString('asistentul AI de pe site', $html);
+        $this->assertStringContainsString($lead->reference, $html);
+        $this->assertStringNotContainsString('formularul', $html);
     }
 
     public function test_the_lead_created_event_exposes_the_lead(): void

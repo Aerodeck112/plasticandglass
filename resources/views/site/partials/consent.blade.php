@@ -9,9 +9,17 @@
     $pgCategories = ['necessary', 'preferences', 'analytics', 'marketing'];
 @endphp
 @if ($pgTracking->bannerEnabled())
+    @php
+        // Server-rendered for visitors who have not answered yet (no valid cookie for the current policy version): the
+        // banner is in the first paint (no late insertion → not a late LCP candidate, no layout shift: it is a fixed
+        // overlay) and its buttons work without JavaScript (plain POST → cookie set server-side → redirect back).
+        $pgUndecided = ! $pgTracking->hasValidConsent(request()->cookies->get(\App\Services\Seo\Tracking\TrackingConfig::CONSENT_COOKIE));
+    @endphp
     @include('site.partials.pg-config')
-    <div class="pg-consent" id="pg-consent" data-pg-consent hidden>
-        <section class="pg-consent__banner" data-consent-banner role="region" aria-label="{{ __('seo.consent.region_label') }}" hidden>
+    {{-- Stylesheet first: the banner below must never paint unstyled. --}}
+    {!! \App\Services\Seo\Tracking\ViteEntry::tags(['resources/css/entries/consent.css']) !!}
+    <div class="pg-consent" id="pg-consent" data-pg-consent @if (! $pgUndecided) hidden @endif>
+        <section class="pg-consent__banner" data-consent-banner role="region" aria-label="{{ __('seo.consent.region_label') }}" @if (! $pgUndecided) hidden @endif>
             <div class="pg-consent__body">
                 <h2 class="pg-consent__title" id="pg-consent-title">{{ __('seo.consent.title') }}</h2>
                 <p class="pg-consent__text">
@@ -24,11 +32,13 @@
                     @endif
                 </p>
             </div>
-            <div class="pg-consent__actions">
-                <button type="button" class="pg-consent__btn" data-consent-action="reject_all">{{ __('seo.consent.reject_all') }}</button>
+            <form class="pg-consent__actions" method="post" action="{{ route('seo.consent.store') }}" data-consent-fallback>
+                @csrf
+                <input type="hidden" name="version" value="{{ $pgTracking->policyVersion() }}">
+                <button type="submit" class="pg-consent__btn" name="action" value="reject_all" data-consent-action="reject_all">{{ __('seo.consent.reject_all') }}</button>
                 <button type="button" class="pg-consent__btn" data-consent-action="customize" aria-haspopup="dialog" aria-controls="pg-consent-dialog">{{ __('seo.consent.customize') }}</button>
-                <button type="button" class="pg-consent__btn" data-consent-action="accept_all">{{ __('seo.consent.accept_all') }}</button>
-            </div>
+                <button type="submit" class="pg-consent__btn" name="action" value="accept_all" data-consent-action="accept_all">{{ __('seo.consent.accept_all') }}</button>
+            </form>
         </section>
 
         <div class="pg-consent__overlay" data-consent-overlay hidden>
@@ -77,5 +87,5 @@
             </div>
         </div>
     </div>
-    {!! \App\Services\Seo\Tracking\ViteEntry::tags(['resources/css/entries/consent.css', 'resources/js/entries/consent.js']) !!}
+    {!! \App\Services\Seo\Tracking\ViteEntry::tags(['resources/js/entries/consent.js']) !!}
 @endif

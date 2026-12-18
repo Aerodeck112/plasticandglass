@@ -66,6 +66,44 @@
     gap: 0.5rem;
 }
 
+/* Without JavaScript the preferences dialog cannot open: only the two POST buttons are offered. */
+.no-js .pg-consent__actions [data-consent-action='customize'],
+.no-js .pg-consent__overlay {
+    display: none !important;
+}
+
+/* Small screens: keep the banner short so it covers as little of the page as possible (accept / reject side by side). */
+@media (max-width: 47.99em) {
+    .pg-consent__banner {
+        gap: 0.75rem;
+        padding-top: 0.875rem;
+        padding-bottom: calc(0.875rem + env(safe-area-inset-bottom));
+    }
+
+    .pg-consent__banner .pg-consent__title {
+        font-size: 1rem;
+    }
+
+    .pg-consent__banner .pg-consent__text {
+        font-size: 0.8125rem;
+        line-height: 1.4;
+    }
+
+    .pg-consent__banner .pg-consent__actions {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pg-consent__banner [data-consent-action='customize'] {
+        grid-column: 1 / -1;
+        order: 3;
+    }
+
+    .pg-consent__banner .pg-consent__btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9375rem;
+    }
+}
+
 .pg-consent__btn {
     min-height: 2.75rem;
     padding: 0.625rem 1rem;

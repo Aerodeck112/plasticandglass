@@ -24,6 +24,18 @@
         </x-site.section>
     </article>
 
+    @if ($services->isNotEmpty())
+        <x-site.section id="servicii" :title="__('site.blog.related_services')">
+            <ul class="pg-linklist">
+                @foreach ($services as $service)
+                    <li><a href="{{ route('site.services.show', $service->slug) }}">
+                        <x-site.icon :name="\App\View\Site\Icons::forService($service)" /><span>{{ $service->short_title ?: $service->title }}</span>
+                    </a></li>
+                @endforeach
+            </ul>
+        </x-site.section>
+    @endif
+
     @if ($related->isNotEmpty())
         <x-site.section alt :title="__('site.blog.related')">
             <div class="pg-posts">

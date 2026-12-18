@@ -9,7 +9,8 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
 /**
- * Internal notification about a new lead created by a public form. Carries only what staff need to open the lead
+ * Internal notification about a new lead created by a public form (or, with a custom `$intro`, by another source such
+ * as the AI chat or the API – see App\Services\Crm\NewLeadStaffNotifier). Carries only what staff need to open the lead
  * in the CRM (reference, type, form, service) – customer contact data and documents stay behind the login.
  */
 class NewLeadNotificationMail extends BaseTransactionalMail implements ShouldQueue
@@ -22,6 +23,7 @@ class NewLeadNotificationMail extends BaseTransactionalMail implements ShouldQue
         public string $requestReference,
         public string $formName,
         public array $duplicateOf = [],
+        public ?string $intro = null,
     ) {
         parent::__construct();
     }

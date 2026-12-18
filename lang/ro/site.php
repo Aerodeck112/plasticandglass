@@ -180,6 +180,7 @@ return [
         'portfolio_title' => 'Lucrări din portofoliu',
         'faq_title' => 'Întrebări despre acest serviciu',
         'others_title' => 'Alte servicii',
+        'articles_title' => 'Articole utile',
     ],
 
     'anim' => [
@@ -318,6 +319,7 @@ return [
         'updated' => 'Actualizat la :date',
         'reading' => '{1} Un minut de citit|[2,19] :n minute de citit|[20,*] :n de minute de citit',
         'related' => 'Citește și',
+        'related_services' => 'Servicii pe această temă',
     ],
 
     'faq' => [
@@ -390,6 +392,10 @@ return [
         'legal' => 'Informații legale',
         'cui' => 'CUI :value',
         'reg_com' => 'Reg. Com. :value',
+    ],
+
+    'banner' => [
+        'label' => 'Anunț',
     ],
 
     'preview' => [

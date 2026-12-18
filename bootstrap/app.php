@@ -44,6 +44,10 @@ $app = Application::configure(basePath: dirname(__DIR__))
         // ai, portal, tracking) are attached per route by the owning module: ->middleware('throttle:forms').
         $middleware->web(append: ['throttle:global']);
 
+        // Maintenance mode must not block the updater's step endpoint (it turns maintenance on itself),
+        // the installer or the health endpoint. Laravel reads this list from the middleware, not from the down file.
+        $middleware->preventRequestsDuringMaintenance(except: \App\Platform\Support\Maintenance::EXCEPT);
+
         $middleware->alias(['csp.wasm' => CspAllowWasm::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

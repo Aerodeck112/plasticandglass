@@ -37,6 +37,46 @@ class TrackingConfig
         return (bool) settings('gdpr.cookie_banner_enabled', true);
     }
 
+    /**
+     * Whether the raw `pg_consent` cookie value (written by consent.js or by the no-JS form fallback) holds a decision
+     * for the current policy version that has not expired. Mirrors parseConsent()/isConsentValid() in consent.js, so
+     * the server renders the banner markup only for visitors who still have to answer.
+     */
+    public function hasValidConsent(mixed $cookie): bool
+    {
+        if (! is_string($cookie) || $cookie === '' || strlen($cookie) > 400) {
+            return false;
+        }
+
+        $data = json_decode(rawurldecode($cookie), true);
+
+        if (! is_array($data) || ! is_string($data['v'] ?? null) || ! is_numeric($data['t'] ?? null) || ! is_array($data['c'] ?? null)) {
+            return false;
+        }
+
+        $age = time() - (int) $data['t'];
+
+        return hash_equals($this->policyVersion(), $data['v']) && $age >= 0 && $age <= self::CONSENT_MAX_AGE_DAYS * 86400;
+    }
+
+    /**
+     * Cookie value for a decision, in the format consent.js reads (the cookie layer URL-encodes it).
+     *
+     * @param  array<string, bool>  $choices
+     */
+    public function consentCookieValue(array $choices): string
+    {
+        return (string) json_encode([
+            'v' => $this->policyVersion(),
+            't' => time(),
+            'c' => [
+                'p' => empty($choices['preferences']) ? 0 : 1,
+                'a' => empty($choices['analytics']) ? 0 : 1,
+                'm' => empty($choices['marketing']) ? 0 : 1,
+            ],
+        ]);
+    }
+
     public function ga4Id(): ?string
     {
         return $this->id(settings('analytics.ga4_measurement_id'), '/^G-[A-Z0-9]{4,20}$/');

@@ -3,15 +3,18 @@
  * Fixed-position only: no layout shift, nothing above the fold depends on it.
  */
 .pg-ai {
-    --pg-accent: #1d4ed8;
-    --pg-accent-contrast: #ffffff;
-    --pg-surface: #ffffff;
-    --pg-surface-alt: #f3f4f6;
-    --pg-text: #111827;
-    --pg-muted: #4b5563;
-    --pg-border: #d1d5db;
-    --pg-danger: #b91c1c;
-    --pg-radius: 14px;
+    /* Brand theme: values come from the site design tokens (resources/css/tokens.css); the literals are fallbacks for
+       pages that do not load them. The names below are local to .pg-ai. */
+    --pg-accent: var(--pg-red-600, #d40708);
+    --pg-accent-contrast: var(--pg-white, #ffffff);
+    --pg-surface: var(--pg-white, #ffffff);
+    --pg-surface-alt: var(--pg-graphite-50, #f3f4f4);
+    --pg-text: var(--pg-graphite-900, #14161a);
+    --pg-muted: #59616a;
+    --pg-border: var(--pg-graphite-200, #d8dcdf);
+    --pg-danger: var(--pg-red-700, #ac0506);
+    --pg-ai-ink: var(--pg-graphite-900, #14161a);
+    --pg-radius: 8px;
     --pg-font: inherit;
     --pg-z: 2147483000;
     --pg-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
@@ -40,21 +43,50 @@
 
 .pg-ai__launcher {
     position: fixed;
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
     z-index: var(--pg-z);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     padding: 0;
-    border: 0;
+    /* Graphite with a signal-red ring: recognisable as brand, but never competing with the red call-to-action buttons. */
+    border: 2px solid var(--pg-red-500, #f00809);
     border-radius: 50%;
-    background: var(--pg-accent);
+    background: var(--pg-ai-ink);
     color: var(--pg-accent-contrast);
     box-shadow: var(--pg-shadow);
     cursor: pointer;
+}
+
+/* Small screens: stay clear of the sticky service call-to-action bar … */
+.has-sticky-cta .pg-ai__launcher {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+}
+
+/* … and never float over a form the visitor is filling in (its buttons span the full width there): hidden on the
+   dedicated form pages, while a form field has focus, and while the cookie banner is still on screen. */
+@media (max-width: 63.99em) {
+    .pg-page-form .pg-ai:not(.pg-ai--open) .pg-ai__launcher,
+    body:has(form.pg-form:focus-within) .pg-ai:not(.pg-ai--open) .pg-ai__launcher,
+    body:has(.pg-consent__banner:not([hidden])) .pg-ai:not(.pg-ai--open) .pg-ai__launcher {
+        display: none;
+    }
+}
+
+@media (min-width: 64em) {
+    .pg-ai__launcher {
+        right: max(20px, env(safe-area-inset-right));
+        bottom: max(20px, env(safe-area-inset-bottom));
+        width: 56px;
+        height: 56px;
+    }
+
+    .has-sticky-cta .pg-ai__launcher {
+        bottom: max(20px, env(safe-area-inset-bottom));
+    }
 }
 
 .pg-ai__launcher:focus-visible,
@@ -96,7 +128,8 @@
     align-items: center;
     gap: 12px;
     padding: 12px 14px;
-    background: var(--pg-accent);
+    border-bottom: 3px solid var(--pg-red-500, #f00809);
+    background: var(--pg-ai-ink);
     color: var(--pg-accent-contrast);
 }
 

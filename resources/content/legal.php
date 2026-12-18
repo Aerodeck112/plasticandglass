@@ -107,7 +107,7 @@ return [
 <tr><td>Dovezi ale consimțământului și solicitări privind datele personale</td><td>3 ani de la retragerea consimțământului, respectiv de la soluționarea solicitării</td></tr>
 </tbody>
 </table>
-<p>La expirarea acestor perioade, datele sunt șterse sau anonimizate, astfel încât să nu mai poți fi identificat.</p>
+<p>Perioadele de mai sus sunt termene maxime de păstrare. După împlinirea lor, ștergem sau anonimizăm datele, astfel încât să nu mai poți fi identificat. Eliminarea se face periodic – prin procese automate ale aplicației sau la revizuirea periodică a evidențelor de către personalul nostru –, astfel că unele date pot rămâne în sistem pentru scurt timp după împlinirea termenului, iar copiile de siguranță se elimină odată cu rotația lor. Poți cere oricând ștergerea datelor tale mai devreme, în condițiile descrise în secțiunea următoare.</p>
 
 <h2>7. Drepturile tale</h2>
 <p>Conform GDPR, ai următoarele drepturi:</p>

@@ -13,6 +13,7 @@ use App\Models\PipelineStage;
 use App\Models\Testimonial;
 use App\Models\User;
 use App\Support\Schema\SeoColumns;
+use Database\Seeders\BaseDataSeeder;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\DemoDataSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -78,9 +79,9 @@ class SchemaAndSeedersTest extends TestCase
         $this->assertTrue(Schema::hasTable('leads'));
     }
 
-    public function test_database_seeder_creates_base_data_and_is_idempotent(): void
+    public function test_base_data_seeder_creates_base_data_and_is_idempotent(): void
     {
-        $this->seed(DatabaseSeeder::class);
+        $this->seed(BaseDataSeeder::class);
 
         $counts = fn (): array => [
             'stages' => PipelineStage::query()->count(),
@@ -105,7 +106,7 @@ class SchemaAndSeedersTest extends TestCase
         PipelineStage::findByKey('new')->update(['name' => 'Redenumit']);
         settings()->set('company.phone', '0700000000');
 
-        $this->seed(DatabaseSeeder::class);
+        $this->seed(BaseDataSeeder::class);
 
         $this->assertSame($first, $counts());
         $this->assertSame('Redenumit', PipelineStage::findByKey('new')->name);
@@ -114,7 +115,7 @@ class SchemaAndSeedersTest extends TestCase
 
     public function test_pipeline_has_expected_stages(): void
     {
-        $this->seed(DatabaseSeeder::class);
+        $this->seed(BaseDataSeeder::class);
 
         $this->assertSame(
             ['Lead nou', 'Contactat', 'Evaluare necesară', 'Ofertă în pregătire', 'Ofertă trimisă', 'Negociere', 'Ofertă acceptată', 'Programat', 'Lucrare în desfășurare', 'Finalizat', 'Pierdut'],
@@ -126,9 +127,9 @@ class SchemaAndSeedersTest extends TestCase
         $this->assertSame(['Tinichigerie', 'Vopsitorie', 'Parbrize', 'Mecanică', 'Diagnoză'], Department::query()->orderBy('sort_order')->pluck('name')->all());
     }
 
-    public function test_no_company_facts_users_insurers_or_testimonials_are_seeded(): void
+    public function test_base_data_seeder_seeds_no_company_facts_users_insurers_or_testimonials(): void
     {
-        $this->seed(DatabaseSeeder::class);
+        $this->seed(BaseDataSeeder::class);
 
         $this->assertSame('Plastic and Glass', settings('company.name'));
         $this->assertSame('https://www.plasticandglass.ro', settings('company.website'));
@@ -149,6 +150,37 @@ class SchemaAndSeedersTest extends TestCase
         $this->assertSame(0, Customer::query()->count());
         $this->assertSame(0, Lead::query()->count());
         $this->assertSame(0, MenuItem::query()->count());
+    }
+
+    public function test_database_seeder_builds_a_complete_dev_site_and_is_idempotent(): void
+    {
+        $counts = fn (): array => collect([
+            'roles', 'permissions', 'settings', 'pipeline_stages', 'menus', 'menu_items', 'services', 'pages', 'home_sections',
+            'slides', 'posts', 'faqs', 'redirects', 'form_definitions', 'ai_knowledge_entries', 'media',
+        ])->filter(fn (string $table): bool => Schema::hasTable($table))
+            ->mapWithKeys(fn (string $table): array => [$table => DB::table($table)->count()])->all();
+
+        $this->seed(DatabaseSeeder::class);
+        $first = $counts();
+
+        // base data + forms + AI knowledge + real site content, but no users and no CRM records
+        foreach (['roles', 'pipeline_stages', 'menus', 'menu_items', 'services', 'pages', 'home_sections', 'form_definitions'] as $table) {
+            $this->assertGreaterThan(0, $first[$table], $table);
+        }
+        $this->assertGreaterThan(0, \App\Models\AiKnowledgeEntry::query()->count());
+        $this->assertSame(0, $first['media'], 'the photo import is skipped under PHPUnit');
+        $this->assertSame(0, User::query()->count());
+        $this->assertSame(0, Lead::query()->count());
+        $this->assertSame(0, Testimonial::query()->count());
+        $this->assertSame(0, Insurer::query()->count());
+
+        // an administrator's changes survive re-seeding, nothing is duplicated
+        settings()->set('company.phone', '0700000000');
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertSame($first, $counts());
+        $this->assertSame('0700000000', settings('company.phone'));
+        $this->assertTrue(\Database\Seeders\InitialContentSeeder::$withMedia, 'the flag is restored');
     }
 
     public function test_demo_seeder_creates_clearly_fake_data_and_is_idempotent(): void

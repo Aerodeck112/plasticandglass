@@ -324,4 +324,9 @@ return [
             'confirmation' => 'Indicați sursa temeiului legal și bifați confirmarea.',
         ],
     ],
+
+    'test_send' => [
+        'bad_recipient' => 'Contul dumneavoastră nu are o adresă de e-mail validă.',
+        'incomplete' => 'Completați subiectul și conținutul înainte de a trimite un test.',
+    ],
 ];

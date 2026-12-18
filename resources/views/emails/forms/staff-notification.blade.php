@@ -1,11 +1,11 @@
 @extends(view()->exists('emails.layouts.transactional') ? 'emails.layouts.transactional' : 'emails.forms.layout')
 
 @section('content')
-    <p style="margin:0 0 14px 0;">{{ __('forms.mail.staff.intro', ['form' => $formName]) }}</p>
+    <p style="margin:0 0 14px 0;">{{ $intro ?? __('forms.mail.staff.intro', ['form' => $formName]) }}</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px 0;">
         @foreach ([
             __('forms.mail.staff.lead') => $lead->reference,
-            __('forms.mail.staff.request') => $requestReference,
+            __('forms.mail.staff.request') => $requestReference !== $lead->reference ? $requestReference : null,
             __('forms.mail.staff.type') => $lead->type?->label(),
             __('forms.mail.staff.title') => $lead->title,
             __('forms.mail.staff.priority') => $lead->priority?->label(),

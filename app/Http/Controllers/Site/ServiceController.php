@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Site;
 
 use App\Models\Service;
+use App\Services\Seo\InternalLinks;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use App\View\Site\Html;
 use App\View\Site\SiteData;
 use Illuminate\Contracts\View\View;
@@ -20,7 +22,7 @@ class ServiceController extends SiteController
         ]);
     }
 
-    public function show(Request $request, string $slug): View
+    public function show(Request $request, string $slug, InternalLinks $links): View
     {
         $service = Service::query()->where('slug', $slug)->with('heroMedia')->firstOrFail();
         abort_unless($service->is_published || $this->isPreview($request), 404);
@@ -43,7 +45,9 @@ class ServiceController extends SiteController
                 ->with(['beforeMedia', 'afterMedia'])->limit(3)->get(),
             'portfolio' => $service->portfolioItems()->published()->with('coverMedia')
                 ->orderByDesc('completed_on')->orderByDesc('id')->limit(3)->get(),
-            'others' => Service::query()->published()->ordered()->whereKeyNot($service->getKey())->limit(8)->get(),
+            // Internal linking: the most related services first (same category / topic), then the rest in menu order.
+            'others' => $links->relatedServices($service, 8),
+            'articles' => EloquentCollection::make($links->relatedPosts($service, 3))->load('coverMedia'),
         ]);
     }
 }

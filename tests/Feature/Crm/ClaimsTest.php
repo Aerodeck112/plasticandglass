@@ -37,7 +37,7 @@ use ZipArchive;
 
 class ClaimsTest extends CrmTestCase
 {
-    protected function attach(Claim|Lead $owner, string $category, ?UploadedFile $file = null): Attachment
+    protected function attach(Claim|Lead|Vehicle $owner, string $category, ?UploadedFile $file = null): Attachment
     {
         return app(AttachmentService::class)->store($owner, $file ?? UploadedFile::fake()->image('talon.jpg', 640, 480), $category, by: $this->manager);
     }
@@ -196,6 +196,62 @@ class ClaimsTest extends CrmTestCase
 
         $this->asLimited();
         Livewire::test(AttachmentsPanel::class, ['record' => $claim])->assertForbidden();
+    }
+
+    public function test_staff_can_show_and_hide_a_file_in_the_client_portal_and_it_is_audited(): void
+    {
+        $customer = Customer::factory()->create();
+        $claim = Claim::factory()->create(['customer_id' => $customer->id]);
+        $attachment = $this->attach($claim, 'other');
+        $this->assertFalse($attachment->fresh()->is_customer_visible);
+        $portal = app(\App\Services\Portal\PortalDocuments::class);
+        $this->assertNull($portal->find($customer, $attachment->id));
+
+        $this->asManager();
+        Livewire::test(AttachmentsPanel::class, ['record' => $claim])
+            ->assertSee('Intern (clientul nu îl vede)')
+            ->assertSee('Arată clientului')
+            ->call('toggleCustomerVisible', $attachment->id)
+            ->assertSee('Vizibil în portalul clientului')
+            ->assertSee('Ascunde');
+
+        $this->assertTrue($attachment->fresh()->is_customer_visible);
+        $this->assertNotNull($portal->find($customer, $attachment->id));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'attachment.shared_with_customer', 'subject_id' => $attachment->id, 'user_id' => $this->manager->id]);
+
+        Livewire::test(AttachmentsPanel::class, ['record' => $claim])->call('toggleCustomerVisible', $attachment->id);
+        $this->assertFalse($attachment->fresh()->is_customer_visible);
+        $this->assertNull($portal->find($customer, $attachment->id));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'attachment.hidden_from_customer', 'subject_id' => $attachment->id]);
+    }
+
+    public function test_portal_visibility_toggle_needs_update_permission_and_the_owning_record(): void
+    {
+        $claim = Claim::factory()->create();
+        $attachment = $this->attach($claim, 'other');
+        $foreign = $this->attach(Claim::factory()->create(), 'other');
+
+        // reception may view claims but not change them: sees the state, gets no toggle
+        $this->actingAs($this->userWithRole('reception'));
+        Livewire::test(AttachmentsPanel::class, ['record' => $claim])
+            ->assertDontSee('Arată clientului')
+            ->call('toggleCustomerVisible', $attachment->id)->assertForbidden();
+        $this->assertFalse($attachment->fresh()->is_customer_visible);
+
+        $this->asManager();
+        try {
+            Livewire::test(AttachmentsPanel::class, ['record' => $claim])->call('toggleCustomerVisible', $foreign->id);
+        } catch (\Throwable) {
+            // ModelNotFound → 404
+        }
+        $this->assertFalse($foreign->fresh()->is_customer_visible);
+
+        // Vehicles have no portal listing: no toggle there.
+        $vehicle = Vehicle::factory()->create();
+        $onVehicle = $this->attach($vehicle, 'other');
+        Livewire::test(AttachmentsPanel::class, ['record' => $vehicle])
+            ->assertDontSee('Arată clientului')
+            ->call('toggleCustomerVisible', $onVehicle->id)->assertForbidden();
     }
 
     public function test_an_attachment_of_another_record_cannot_be_deleted_through_the_panel(): void

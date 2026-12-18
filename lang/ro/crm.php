@@ -2,9 +2,16 @@
 
 // CRM module (admin CRM, quotes, claims) – Romanian strings used by e-mails, PDFs, public quote pages, notifications and services.
 return [
+    'lead_sources' => [
+        'ai_chat' => 'asistentul AI de pe site',
+        'api' => 'API',
+        'manual' => 'introducere manuală',
+    ],
+
     'notifications' => [
         'open' => 'Deschide',
         'new_lead_title' => 'Solicitare nouă :reference',
+        'new_lead_email_intro' => 'Un lead nou a fost înregistrat prin :source.',
         'lead_assigned_title' => 'Ți-a fost atribuită solicitarea :reference',
         'claim_assigned_title' => 'Ți-a fost atribuit dosarul de daună :number',
         'task_assigned_title' => 'Ai o sarcină nouă',
@@ -38,6 +45,12 @@ return [
         'all_present' => 'Toate documentele obligatorii sunt încărcate.',
         'missing_count' => 'Lipsesc :count documente obligatorii.',
         'hint' => 'Imagini (JPG, PNG, WebP), PDF sau documente Office, maximum 15 MB per fișier.',
+        'visible_to_customer' => 'Vizibil în portalul clientului',
+        'hidden_from_customer' => 'Intern (clientul nu îl vede)',
+        'show_to_customer' => 'Arată clientului',
+        'hide_from_customer' => 'Ascunde',
+        'shared' => 'Fișierul este acum vizibil în portalul clientului.',
+        'unshared' => 'Fișierul nu mai este vizibil în portalul clientului.',
     ],
 
     'quotes' => [

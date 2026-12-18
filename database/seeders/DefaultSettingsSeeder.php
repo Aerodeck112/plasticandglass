@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Services\EmailMarketing\EmailMarketingSettings;
+use App\Services\Prospecting\ProspectingSettings;
 use App\Support\Settings;
 use Illuminate\Database\Seeder;
 
@@ -53,6 +55,14 @@ class DefaultSettingsSeeder extends Seeder
             'default_robots' => 'index,follow',
             'default_og_image_media_id' => null,
             'google_site_verification' => null,
+            'bing_site_verification' => null,
+            'facebook_domain_verification' => null,
+            'title_suffix' => null,            // empty = " | <brand>"
+            'area_served' => null,
+            'aggregate_rating_enabled' => false, // rating markup only after the admin switches it on (verified reviews)
+            'discourage_indexing' => false,      // staging switch: noindex everywhere
+            'llms_txt_enabled' => true,
+            'robots_extra_disallow' => [],
         ],
         'mail' => [
             'from_name' => 'Plastic and Glass',
@@ -76,15 +86,49 @@ class DefaultSettingsSeeder extends Seeder
             'ga4_measurement_id' => null,
             'gtm_id' => null,
             'meta_pixel_id' => null,
+            'google_ads_id' => null,
+            'google_ads_conversion_labels' => [],
+            'advanced_consent_mode' => false,
+            'meta_capi_enabled' => false,
+            'meta_capi_test_code' => null,
         ],
         'gdpr' => [
             'policy_version' => '1.0',
             'dpo_email' => null,
             'cookie_banner_enabled' => true,
+            'cookie_policy_version' => null,   // empty = policy_version
+            'terms_version' => null,
+            'processing_notice' => null,
+            // Automatic deletion stays OFF until the owner reviews the periods (Sistem → Setări → GDPR). The
+            // gdpr.retention_<rule>_months keys are deliberately NOT registered: a stored empty value means "keep forever".
+            'retention_enabled' => false,
         ],
+        // Public forms (Forms module) – same values the code falls back to.
+        'forms' => [
+            'spam_threshold' => 60,
+            'min_fill_seconds' => 3,
+            'block_duplicate_plate' => true,
+            'duplicate_window_days' => 30,
+            'ocr_enabled' => true,
+            'captcha_provider' => null,
+            'consent_note' => null,
+        ],
+        // Client portal.
+        'portal' => [
+            'session_minutes' => 30,
+            'stage_labels' => null,
+        ],
+        // b2b.* and email_marketing.* (Growth module) are registered in run() from the module's own DEFAULTS
+        // constants (ProspectingSettings / EmailMarketingSettings), so the two can never drift apart.
         'b2b' => [
             'prospecting_enabled' => false,
             'daily_prospect_limit' => null,
+        ],
+        'email_marketing' => [
+            'imap_host' => null,
+            'imap_port' => 993,
+            'imap_username' => null,
+            'imap_folder' => 'INBOX',
         ],
         'backup' => [
             'schedule_enabled' => false,
@@ -100,13 +144,40 @@ class DefaultSettingsSeeder extends Seeder
         'mail.smtp_password',
         'ai.api_key',
         'backup.encryption_password',
+        'email_marketing.webhook_secret',
+        'email_marketing.imap_password',
+        'analytics.meta_capi_token',
     ];
+
+    /**
+     * DEFAULTS plus the Growth module's own defaults (prospecting limits, e-mail throttles).
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function defaults(): array
+    {
+        $defaults = self::DEFAULTS;
+
+        if (class_exists(ProspectingSettings::class)) {
+            $defaults['b2b'] = ProspectingSettings::DEFAULTS + $defaults['b2b'];
+        }
+
+        if (class_exists(EmailMarketingSettings::class)) {
+            $defaults['email_marketing'] = EmailMarketingSettings::DEFAULTS + $defaults['email_marketing'];
+        }
+
+        return $defaults;
+    }
 
     public function run(): void
     {
         $settings = app(Settings::class);
 
-        foreach (self::DEFAULTS as $group => $values) {
+        // Start from what the database really holds: within `migrate:fresh --seed` the Settings singleton may still
+        // remember the rows of the database that was just dropped, and "existing" keys would then never be created.
+        $settings->flush();
+
+        foreach (self::defaults() as $group => $values) {
             foreach ($values as $key => $default) {
                 $settings->setDefault($group.'.'.$key, $default);
             }

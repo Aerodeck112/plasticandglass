@@ -229,6 +229,11 @@ class SeoService
             }
         }
 
+        // No image on the page and no default chosen in SEO → Setări: the bundled 1200×630 brand card.
+        if (is_file(public_path('img/brand/og-default.jpg'))) {
+            return ['url' => SeoUrls::absolute('/img/brand/og-default.jpg'), 'width' => 1200, 'height' => 630, 'alt' => $this->schema->brandName(), 'type' => 'image/jpeg'];
+        }
+
         if (is_file(public_path('img/brand/mark-512.png'))) {
             return ['url' => SeoUrls::absolute('/img/brand/mark-512.png'), 'width' => 512, 'height' => 512, 'alt' => $this->schema->brandName(), 'type' => 'image/png'];
         }

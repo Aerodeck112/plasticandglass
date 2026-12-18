@@ -1052,7 +1052,22 @@ class BackupManager
 
             $name = basename($file);
 
-            if (Backup::query()->where('filename', $name)->exists()) {
+            $existing = Backup::query()->where('filename', $name)->first();
+
+            if ($existing !== null) {
+                // A database dump contains the row of the backup that was being written at that moment,
+                // still marked "running". After a restore the finished archive (it has a sidecar) is the truth.
+                if ($existing->status !== BackupStatus::Completed
+                    && ! is_file((string) config('platform.backup.work_directory').'/job-'.$existing->getKey().'/state.json')) {
+                    $existing->forceFill([
+                        'status' => BackupStatus::Completed,
+                        'error' => null,
+                        'size' => (int) filesize($file),
+                        'sha256' => $meta['sha256'] ?? $existing->sha256,
+                        'is_encrypted' => (bool) ($meta['is_encrypted'] ?? false),
+                    ])->save();
+                }
+
                 continue;
             }
 

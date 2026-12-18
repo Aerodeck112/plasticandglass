@@ -671,7 +671,8 @@ class LeadIntakeService
 
         try {
             if (class_exists(LeadCreated::class)) {
-                event(new LeadCreated($lead));
+                // emailStaff: false – the richer staff e-mail (form name, duplicate warning) is queued below.
+                event(new LeadCreated($lead, false));
             }
         } catch (Throwable $e) {
             report($e); // a failing listener must never lose the customer's request

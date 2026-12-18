@@ -488,6 +488,13 @@
     color: var(--pg-text);
 }
 
+.pg-schedule__note {
+    max-width: 19rem;
+    margin: var(--pg-space-2) 0 0;
+    color: var(--pg-text-muted);
+    font-size: var(--pg-text-sm);
+}
+
 .pg-footer__base {
     display: flex;
     flex-wrap: wrap;

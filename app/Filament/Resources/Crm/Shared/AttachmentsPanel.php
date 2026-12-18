@@ -28,6 +28,9 @@ class AttachmentsPanel extends Component
 {
     use WithFileUploads;
 
+    /** Morph aliases whose files the client portal can list once flagged customer-visible. */
+    public const PORTAL_OWNER_TYPES = ['lead', 'customer', 'quote', 'claim', 'work_order'];
+
     #[Locked]
     public string $ownerType;
 
@@ -132,6 +135,40 @@ class AttachmentsPanel extends Component
         Notification::make()->title(__('crm.attachments.deleted'))->success()->send();
     }
 
+    /**
+     * Show / hide one file in the client portal (attachments.is_customer_visible). Needs the owner record's update
+     * permission; allowed in read-only panels too, because it changes no file.
+     */
+    public function toggleCustomerVisible(int $attachmentId): void
+    {
+        $owner = $this->owner();
+        abort_unless($this->canShareWithCustomer($owner), 403);
+
+        // Ownership: the attachment must belong to this very record.
+        $attachment = $owner->attachments()->whereKey($attachmentId)->firstOrFail();
+        abort_if($attachment->category === AttachmentCategory::QuotePdf->value, 403);
+
+        $visible = ! $attachment->is_customer_visible;
+        $attachment->update(['is_customer_visible' => $visible]);
+
+        audit($visible ? 'attachment.shared_with_customer' : 'attachment.hidden_from_customer', $attachment, [
+            'owner_type' => $this->ownerType,
+            'owner_id' => $this->ownerId,
+            'original_name' => $attachment->original_name,
+        ]);
+
+        Notification::make()
+            ->title(__($visible ? 'crm.attachments.shared' : 'crm.attachments.unshared'))
+            ->success()->send();
+    }
+
+    /** Only records the client portal can show files for (see PortalDocuments::query()). */
+    protected function canShareWithCustomer(Model $owner): bool
+    {
+        return in_array($this->ownerType, self::PORTAL_OWNER_TYPES, true)
+            && AttachmentAccess::canManage(auth()->user(), $owner);
+    }
+
     public function render(): View
     {
         $owner = $this->owner();
@@ -149,6 +186,7 @@ class AttachmentsPanel extends Component
             'categories' => $categories,
             'labels' => $labels,
             'canManage' => ! $this->readOnly && AttachmentAccess::canManage(auth()->user(), $owner),
+            'canShare' => $this->canShareWithCustomer($owner),
             'required' => $this->checklist ? $owner->requiredDocumentTypes() : collect(),
             'present' => $attachments->pluck('category')->unique()->all(),
         ]);

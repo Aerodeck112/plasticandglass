@@ -7,6 +7,7 @@
 <x-site.layout :title="$title" :description="$category?->description ?: __('site.blog.description')" :breadcrumbs="$crumbs"
     :noindex="$posts->currentPage() > 1 && $posts->isEmpty()">
     <x-site.page-hero :title="$title" :lead="$category?->description ?: __('site.blog.lead')" />
+    <x-site.banner placement="blog" />
     <x-site.section>
         @if ($categories->count() > 1)
             <nav class="pg-filter" aria-label="{{ __('site.blog.categories') }}">

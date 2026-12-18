@@ -1,6 +1,7 @@
 <x-site.layout :title="__('site.services.title')" :description="__('site.services.description')"
     :breadcrumbs="[['label' => __('site.services.title')]]">
     <x-site.page-hero :title="__('site.services.title')" :lead="__('site.services.lead')" />
+    <x-site.banner placement="services" />
 
     @if ($services->isEmpty())
         <x-site.section>

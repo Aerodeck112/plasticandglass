@@ -103,6 +103,16 @@
         </x-site.section>
     @endif
 
+    @if ($articles->isNotEmpty())
+        <x-site.section alt id="articole" :title="__('site.services.articles_title')">
+            <div class="pg-posts">
+                @foreach ($articles as $article)
+                    <x-site.post-card :post="$article" :heading-level="3" />
+                @endforeach
+            </div>
+        </x-site.section>
+    @endif
+
     <x-site.cta-band :service="$service" location="service_footer" />
 
     {{-- Sticky call to action (small screens): always one tap away from the right form. --}}

@@ -23,6 +23,7 @@ use App\Services\Seo\SeoService;
 use App\Services\Seo\Sitemap\SitemapBuilder;
 use App\Services\Seo\Tracking\TrackingConfig;
 use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
@@ -53,6 +54,10 @@ class SeoServiceProvider extends ServiceProvider
         // Legacy redirects / 410s run before routing; attribution capture runs inside `web` (after the session starts).
         $kernel->prependMiddleware(HandleRedirects::class);
         $kernel->appendMiddlewareToGroup('web', CaptureAttribution::class);
+
+        // The consent cookie is written by consent.js in the browser (plain JSON, no personal data), so it must not go
+        // through cookie encryption – the server reads it to decide whether the banner markup is rendered.
+        EncryptCookies::except([TrackingConfig::CONSENT_COOKIE]);
 
         // Sitemap / llms.txt cache is versioned: any content change bumps the version.
         foreach ([Page::class, Service::class, Post::class, PortfolioItem::class, GalleryAlbum::class, Media::class, Faq::class] as $model) {

@@ -19,7 +19,8 @@ class CreateLead extends CreateRecord
 
     protected function afterCreate(): void
     {
-        LeadCreated::dispatch($this->getRecord());
+        // Typed in by staff: colleagues get the in-app notification, no e-mail.
+        LeadCreated::dispatch($this->getRecord(), false);
     }
 
     protected function getRedirectUrl(): string

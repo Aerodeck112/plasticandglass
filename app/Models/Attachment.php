@@ -34,6 +34,7 @@ class Attachment extends Model
         'size' => 0,
         'category' => 'other',
         'uploaded_via' => 'admin',
+        'is_customer_visible' => false,
     ];
 
     protected $fillable = [
@@ -48,6 +49,7 @@ class Attachment extends Model
         'category',
         'uploaded_by',
         'uploaded_via',
+        'is_customer_visible',
     ];
 
     /**
@@ -58,6 +60,7 @@ class Attachment extends Model
         return [
             'size' => 'integer',
             'uploaded_via' => UploadedVia::class,
+            'is_customer_visible' => 'boolean',
         ];
     }
 

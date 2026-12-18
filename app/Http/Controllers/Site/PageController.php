@@ -4,12 +4,10 @@ namespace App\Http\Controllers\Site;
 
 use App\Models\Faq;
 use App\Models\Page;
-use App\Models\Redirect;
 use App\View\Site\SiteData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
-use Throwable;
 
 class PageController extends SiteController
 {
@@ -41,9 +39,8 @@ class PageController extends SiteController
 
         $page = Page::query()->where('slug', $slug)->first();
         if ($page === null || (! $this->isPublic($page) && ! $this->isPreview($request))) {
-            if ($redirect = $this->storedRedirect($request)) {
-                return $redirect;
-            }
+            // Stored redirects (CMS → Redirecționări) are issued before routing by the SEO middleware
+            // (App\Services\Seo\Http\HandleRedirects), which validates the target; nothing is redirected from here.
             abort(404);
         }
 
@@ -80,21 +77,5 @@ class PageController extends SiteController
             // Shown only to people who can already see unpublished content – never to the public.
             'showLegalNotice' => $page->is_legal && $page->needs_legal_review && $this->isPreview($request),
         ]);
-    }
-
-    private function storedRedirect(Request $request): ?RedirectResponse
-    {
-        try {
-            $redirect = Redirect::findForPath('/'.ltrim($request->path(), '/'));
-        } catch (Throwable) {
-            return null;
-        }
-        if ($redirect === null || blank($redirect->to_url)) {
-            return null;
-        }
-
-        $redirect->registerHit();
-
-        return redirect($redirect->to_url, in_array((int) $redirect->status_code, [301, 302, 307, 308], true) ? (int) $redirect->status_code : 301);
     }
 }

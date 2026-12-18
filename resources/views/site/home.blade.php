@@ -106,7 +106,13 @@
         </section>
     @endif
 
+    <x-site.banner placement="home-top" />
+
+    @php $bannerAfter = intdiv(count($sections), 2); @endphp
     @foreach ($sections as $section)
+        @if ($loop->index === $bannerAfter && $loop->index > 0)
+            <x-site.banner placement="home-middle" />
+        @endif
         @include('site.home.sections.'.$section['key'], [
             'section' => $section,
             'title' => $section['title'] ?? __('site.home.'.$section['key'].'.title'),
@@ -116,4 +122,6 @@
             'data' => $section['data'],
         ])
     @endforeach
+
+    <x-site.banner placement="home-bottom" />
 </x-site.layout>
