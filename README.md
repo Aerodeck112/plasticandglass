@@ -1,58 +1,135 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Plastic and Glass – Automotive Digital Ecosystem
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website, CRM and back office for the Plastic and Glass auto body shop in Târgu Mureș. It replaces the WordPress site at
+`https://www.plasticandglass.ro` and does not depend on it after migration.
 
-## About Laravel
+Current version: **1.0.0** (`config/platform.php`, mirrored in [`CHANGELOG.md`](CHANGELOG.md)).
+Honest state of every phase, including what is not finished or not verified: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)
+and [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## What it contains
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Public site** in Romanian: home page with slideshow, service pages, insurance repairs, fleets, portfolio, gallery,
+  before/after, blog, FAQ, contact, legal pages; own design system, no CSS/JS framework.
+- **Public forms**: the two interactive quote/claim forms of the old site rebuilt, plus contact, appointment and quick quote; photo upload,
+  on-device OCR for the registration certificate, anti-spam, duplicate guard.
+- **CRM** (`/admin`): dashboard, leads (table + Kanban), customers, vehicles, quotes (VAT, discount, PDF, online
+  acceptance, versions), appointments calendar, work orders, insurance claims (duplicate detection, required documents).
+- **Client portal**: token links, messages, uploads, quote acceptance.
+- **Growth**: B2B prospecting with an explained 0–100 score, e-mail marketing with approval, unsubscribe and suppression.
+  Nothing commercial is ever sent automatically.
+- **AI**: public assistant and CRM assistant. Off by default; the application works fully without an AI provider.
+- **CMS and SEO**: pages, services, menus, media library, redirects, SEO manager, sitemap, structured data, `llms.txt`.
+- **Platform**: web installer, signed ZIP updates with rollback, encrypted backup and restore, security headers and CSP,
+  GDPR tooling, consent banner (Consent Mode v2), installable admin PWA.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Stack
 
-## Learning Laravel
+| Layer | Choice |
+|---|---|
+| Framework | Laravel 13, PHP 8.3 |
+| Admin panel | Filament 5 (Livewire), path `/admin` |
+| Database | MySQL / MariaDB in production, SQLite in development and tests |
+| Public front end | Blade, hand-written CSS with design tokens, vanilla JavaScript, prebuilt with Vite |
+| Other packages | spatie/laravel-permission, dompdf/dompdf, intervention/image (GD) |
+| Queue and automation | `database` queue drained by one cron entry (`schedule:run`); no long-running workers |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Runtime target is shared cPanel hosting: no SSH, no root, no Node, no Docker. Node is needed only to build assets.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Requirements
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- Development: PHP 8.3 with `pdo_sqlite`, `mbstring`, `openssl`, `fileinfo`, `gd`, `zip`, `curl`, `intl`, `sodium`, `xml`;
+  Composer; Node 22 with npm.
+- Production: see section 0 of [`docs/INSTALLATION_CPANEL.md`](docs/INSTALLATION_CPANEL.md).
 
-## Agentic Development
+## Quick start (development)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```sh
+composer install
+npm ci && npm run build
+cp .env.example .env && php artisan key:generate
+php artisan migrate --seed
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+`migrate --seed` loads roles, permissions, default settings, form definitions and the initial site content. It creates
+no users and no demo data. For sample CRM data with one login per role (`<role>@example.test` / `password`), run the
+opt-in seeder on a development database only:
 
-## Contributing
+```sh
+php artisan db:seed --class=DemoDataSeeder
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The install gate (`PLATFORM_ENFORCE_INSTALL`) is on only in production, so a development checkout is not redirected to
+`/install`.
 
-## Code of Conduct
+## Tests
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```sh
+php artisan test                      # full suite, in-memory SQLite, several minutes
+php artisan test tests/Feature/Crm    # one module
+node --test tests/Js/Seo/*.test.js    # consent and tracking scripts
+```
 
-## Security Vulnerabilities
+Browser tests (Playwright, Chromium) live in `tests/e2e/site` and `tests/e2e/forms`; each folder documents how to run
+them. Results and gaps: [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Packaging and installation
 
-## License
+```sh
+php artisan platform:package          # builds dist/plasticandglass-v<version>.zip
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The ZIP contains code, `vendor/` and built assets. Upload it to the hosting account and follow
+[`docs/INSTALLATION_CPANEL.md`](docs/INSTALLATION_CPANEL.md); the web installer at `/install` is token-protected and locks
+itself when finished.
+
+Update packages are signed with an Ed25519 key. The public key is pinned in `config/platform.php`; the private key is
+deliberately **not** in this repository and must be kept by the owner. Without it no further update can be signed. See
+[`docs/UPDATE_SYSTEM_GUIDE.md`](docs/UPDATE_SYSTEM_GUIDE.md).
+
+## Module map
+
+| Module | Code | Routes |
+|---|---|---|
+| Core (models, enums, RBAC, settings, audit) | `app/Models`, `app/Enums`, `app/Support`, `database/` | – |
+| Public site, design system, SEO | `app/Http/Controllers/Site`, `app/Services/Seo`, `app/View` | `routes/site.php` |
+| Public forms and lead intake | `app/Http/Controllers/Forms`, `app/Services/Forms` | `routes/forms.php` |
+| Client portal | `app/Http/Controllers/Portal`, `app/Services/Portal` | `routes/portal.php` |
+| Admin CMS and system | `app/Filament/Resources/Cms`, `app/Filament/Resources/System`, `app/Filament/Pages/System` | – |
+| Admin CRM | `app/Filament/Resources/Crm`, `app/Filament/Pages/Crm`, `app/Services/Crm` | `routes/crm.php`, `routes/api.php` |
+| B2B prospecting and e-mail marketing | `app/Services/Prospecting`, `app/Services/EmailMarketing`, `app/Filament/Resources/Growth` | `routes/growth.php` |
+| AI | `app/Services/Ai`, `app/Http/Controllers/Ai` | `routes/ai.php` |
+| Platform (installer, updater, backup, security, GDPR, PWA) | `app/Platform`, `app/Http/Middleware`, `app/Filament/Pages/Platform` | `routes/install.php`, `routes/platform.php` |
+
+Rules that apply to every change, ownership and shared extension points are in [`CLAUDE.md`](CLAUDE.md).
+
+## Documentation
+
+| Document | Content |
+|---|---|
+| [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) | Phases, what is done, open questions for the owner |
+| [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) | Limitations, unverified items, data the company must supply |
+| [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) | What was tested, how, and what was not |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Modules, request flow, shared-hosting model |
+| [`docs/DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md) | Tables, columns, relations, enums |
+| [`docs/INSTALLATION_CPANEL.md`](docs/INSTALLATION_CPANEL.md) | Step-by-step installation on cPanel |
+| [`docs/ADMIN_MANUAL.md`](docs/ADMIN_MANUAL.md) | Administration manual (content, SEO, system, GDPR) |
+| [`docs/CRM_USER_MANUAL.md`](docs/CRM_USER_MANUAL.md) | Daily CRM work for employees |
+| [`docs/SECURITY_DOCUMENTATION.md`](docs/SECURITY_DOCUMENTATION.md) | Headers, CSP, rate limits, file handling |
+| [`docs/BACKUP_RESTORE_GUIDE.md`](docs/BACKUP_RESTORE_GUIDE.md) | Backup and restore |
+| [`docs/UPDATE_SYSTEM_GUIDE.md`](docs/UPDATE_SYSTEM_GUIDE.md) | Signed ZIP updates and rollback |
+| [`docs/B2B_AUTOMATION_GUIDE.md`](docs/B2B_AUTOMATION_GUIDE.md) | B2B prospecting |
+| [`docs/EMAIL_MARKETING_GUIDE.md`](docs/EMAIL_MARKETING_GUIDE.md) | E-mail marketing |
+| [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md) | REST API v1 |
+| [`docs/SEO_REPORT.md`](docs/SEO_REPORT.md) | SEO implementation and post-launch work |
+| [`docs/PERFORMANCE_REPORT.md`](docs/PERFORMANCE_REPORT.md) | Lighthouse and accessibility measurements |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release notes |
+| `migration/legacy-site/` | Audit of the old site: content, assets, forms, redirect map, migration report |
+| `docs/internal/` | Working notes: design system, forms rebuild, tracking plan, AI guide, GDPR notes |
+
+## Ownership and licence
+
+The repository contains no licence file. `composer.json` still carries the `MIT` value of the Laravel skeleton, which
+describes the skeleton and not this project; ownership and licensing terms are to be set by the company. Third-party
+packages keep their own licences (`vendor/*/LICENSE`).

@@ -3,18 +3,19 @@
 Acest manual explică, pas cu pas, cum se lucrează în panoul de administrare (`/admin`).
 Este scris pentru persoanele care actualizează site-ul, nu pentru programatori.
 
-> Structura documentului: fiecare echipă de dezvoltare își completează propriul capitol.
-> Capitolele **3 – Conținut** și **4 – SEO** sunt complete. Capitolele marcate „(de completat)” aparțin altor module.
+> Manualele detaliate pe domenii sunt documente separate, legate din capitolele de mai jos:
+> [CRM](CRM_USER_MANUAL.md), [prospectare B2B](B2B_AUTOMATION_GUIDE.md), [e-mail marketing](EMAIL_MARKETING_GUIDE.md),
+> [instalare](INSTALLATION_CPANEL.md), [backup](BACKUP_RESTORE_GUIDE.md), [actualizări](UPDATE_SYSTEM_GUIDE.md).
 
 ## Cuprins
 
 1. [Noțiuni generale](#1-noțiuni-generale)
-2. [CRM și Daune](#2-crm-și-daune) *(de completat de echipa CRM)*
+2. [CRM și Daune](#2-crm-și-daune)
 3. [Conținut](#3-conținut)
 4. [SEO](#4-seo)
-5. [Creștere: prospectare B2B și e-mail marketing](#5-creștere-prospectare-b2b-și-e-mail-marketing) *(de completat de echipa Growth)*
-6. [Asistent AI](#6-asistent-ai) *(de completat de echipa AI)*
-7. [Sistem](#7-sistem) *(de completat de echipele System / Platform)*
+5. [Creștere: prospectare B2B și e-mail marketing](#5-creștere-prospectare-b2b-și-e-mail-marketing)
+6. [Asistent AI](#6-asistent-ai)
+7. [Sistem](#7-sistem)
 8. [Întrebări frecvente despre administrare](#8-întrebări-frecvente-despre-administrare)
 
 ---
@@ -65,7 +66,32 @@ Modulele de conținut și permisiunile lor:
 
 ## 2. CRM și Daune
 
-*(de completat de echipa CRM: lead-uri, clienți, vehicule, oferte, programări, comenzi de lucru, dosare de daună)*
+Lucrul de zi cu zi este descris în [Manualul de utilizare CRM](CRM_USER_MANUAL.md). Pe scurt:
+
+| Meniu | Ce se face acolo | Capitol în manualul CRM |
+|---|---|---|
+| Panou de control | Indicatori pe perioadă, solicitări în așteptare, programările zilei | 1 |
+| Solicitări (tabel și Kanban) | Preluarea cererilor venite din formulare, chat, telefon; mutarea între etape | 2 |
+| Clienți, Autovehicule | Fișele clienților și ale mașinilor, istoric, note, fișiere | 3 |
+| Oferte | Linii, TVA, reducere, PDF, trimitere, acceptare online, versiuni, transformare în lucrare | 4 |
+| Programări | Calendar pe zi, săptămână, lună | 5 |
+| Lucrări | Comenzi de lucru | 6 |
+| Dosare de daună (grupul „Daune”) | Dosare, documente obligatorii, verificarea duplicatelor, export | 7 |
+
+De reținut pentru administratori:
+
+- **Setările CRM** (Sistem → Setări → CRM): reducerea maximă fără aprobare, valabilitatea ofertelor, durata și
+  memento-ul programărilor, alerta de termen la dosare, responsabilul implicit.
+- **Cine este anunțat la o solicitare nouă** se stabilește în Sistem → Setări → Notificări. Fiecare solicitare
+  produce o singură notificare în panou și un singur e-mail pentru fiecare destinatar.
+- **Cota de TVA** implicită se completează în Sistem → Setări → Companie. Cât timp lipsește, se introduce pe fiecare ofertă.
+- **Fișierele atașate** nu sunt vizibile clientului în portal decât dacă un angajat le marchează explicit ca vizibile.
+  Marcarea este trecută în jurnalul de audit.
+- **Portalul clientului**: linkul de acces se generează din fișa clientului și este valabil până la expirare sau
+  revocare. Nu îl trimiteți pe canale nesigure.
+- **Etapele** solicitărilor, **tipurile de documente** pentru dosare și **asigurătorii** se administrează din
+  listele proprii. Lista de asigurători este goală la instalare; nu se afișează public.
+- **Tokenuri API** (Sistem → Tokenuri API): vezi [documentația API](API_DOCUMENTATION.md).
 
 ---
 
@@ -324,19 +350,234 @@ Rândurile greșite sunt raportate (cu numărul liniei) și nu se importă; redi
 
 ## 5. Creștere: prospectare B2B și e-mail marketing
 
-*(de completat de echipa Growth)*
+Ghiduri complete: [Prospectare B2B](B2B_AUTOMATION_GUIDE.md) și [E-mail marketing](EMAIL_MARKETING_GUIDE.md).
+Citiți-le înainte de prima utilizare; ambele conțin o listă de verificare.
+
+Reguli pe care sistemul le aplică și care nu pot fi ocolite din interfață:
+
+- **Nimic nu pleacă automat.** Prospectarea produce doar prospecte și ciorne. O campanie pleacă numai după aprobare
+  explicită, într-un pas separat de redactare.
+- Primesc mesaje doar contactele abonate, cu temei legal documentat, care nu sunt pe lista de excludere. Verificarea
+  se repetă înainte de fiecare mesaj.
+- Fiecare mesaj are link de dezabonare. Dezabonarea trece adresa pe lista de excludere.
+- Scorul unui prospect (0–100) este însoțit de explicație. Sistemul nu inventează date despre companii: ce nu a putut
+  fi verificat rămâne gol.
+- Textele generate cu AI sunt ciorne și trec prin același flux de aprobare.
+
+Înainte de prima campanie, verificați în Sistem → Setări → E-mail / SMTP canalul de marketing și rezultatul
+verificării SPF / DKIM / DMARC (vezi 7.1).
 
 ---
 
 ## 6. Asistent AI
 
-*(de completat de echipa AI)*
+Aplicația funcționează complet **fără AI**. După instalare AI este oprit: fereastra de chat de pe site răspunde din
+baza de cunoștințe și preia date de contact, iar „Asistent CRM” afișează cifre calculate de sistem.
+
+| Ecran | La ce folosește |
+|---|---|
+| Asistent CRM | Întrebări despre solicitări, oferte, programări; acțiuni rapide. Nu trimite nimic și nu modifică date fără confirmarea dumneavoastră. |
+| Conversații | Conversațiile de pe site. Când un vizitator cere un operator, îl puteți prelua și răspunde. |
+| Bază de cunoștințe | Singura sursă din care răspunde asistentul public, împreună cu serviciile, întrebările frecvente și datele firmei. |
+| Utilizare și costuri | Apeluri, tokeni și cost estimat pe zile, funcții și utilizatori. |
+| Setări AI | Furnizor, cheie, model, comutatoare pe funcții, limite. |
+
+### 6.1. Activare
+
+1. Setări AI → alegeți furnizorul și introduceți cheia API. Cheia este stocată criptat și nu mai este afișată.
+2. **Testează conexiunea**.
+3. Stabiliți **limite** zilnice și lunare (tokeni și cost). La atingerea unei limite apelul este refuzat, iar chatul
+   public revine la răspunsurile din baza de cunoștințe.
+4. Porniți comutatorul general și doar funcțiile dorite.
+
+Folosirea unui furnizor AI este un serviciu plătit, facturat de furnizor. Costurile afișate sunt estimări.
+
+### 6.2. Baza de cunoștințe
+
+- **Importă din site** creează intrări din serviciile, întrebările frecvente și paginile publicate. O intrare editată
+  manual nu mai este suprascrisă.
+- Cele patru intrări generice livrate cu aplicația sunt **nepublicate** și marcate „De verificat”. Citiți-le,
+  adaptați-le și publicați-le.
+- Nu introduceți prețuri, termene sau garanții pe care compania nu le poate susține. Asistentul nu are voie să le inventeze.
+
+### 6.3. Reguli de siguranță
+
+- Asistentul public nu dă prețuri, termene, diagnostice sau condiții de asigurare care nu sunt în baza de cunoștințe.
+  Analiza fotografiilor, dacă este activată, este doar orientativă.
+- Opțiunea „Trimite date personale către furnizorul AI” este oprită implicit. Nu scrieți date sensibile în întrebări:
+  un nume scris liber nu poate fi recunoscut și ascuns automat.
+- Tot ce produce AI (răspunsuri către clienți, articole, e-mailuri) este ciornă și se trimite sau se publică numai de
+  către un om.
+- **Afișează fereastra de chat pe site** este comutatorul de oprire de urgență pentru tot chatul.
 
 ---
 
 ## 7. Sistem
 
-*(de completat de echipele System / Platform: utilizatori și roluri, setări, jurnal de audit, backup, actualizări, GDPR)*
+Meniul **Sistem** conține setările site-ului, utilizatorii, rolurile, jurnalul de audit, notificările, statisticile
+interne, instrumentele GDPR, starea sistemului, backupul și actualizările. Ce vedeți depinde de drepturile rolului dumneavoastră.
+
+### 7.1. Setări generale
+
+*Cine are acces: utilizatorii cu dreptul „Setări – administrare”.* Pagina are opt secțiuni (meniul din stânga
+paginii). Modificările se aplică după **Salvează setările** și sunt trecute în jurnalul de audit (doar numele
+câmpurilor modificate, niciodată valorile).
+
+| Secțiune | Ce conține |
+|---|---|
+| **Companie** | Denumire, date de identificare (CUI, Nr. Reg. Com., EUID, data înființării), adresă, telefoane, e-mail, WhatsApp, program pe zile, cont bancar, rețele sociale, hartă. Câmpurile lăsate goale nu sunt afișate pe site. |
+| **Site** | Logo, favicon, slogan, culoare, butonul din antet, textul din subsol, mesajul de mentenanță. |
+| **E-mail / SMTP** | Serverele de trimitere (vezi mai jos). |
+| **Analytics & tracking** | Statistici interne, ID-uri GA4 / Tag Manager / Google Ads / Meta Pixel, verificare Search Console. Formatul fiecărui ID este verificat la salvare. |
+| **Securitate** | Numărul de încercări de autentificare permise, durata blocării, durata sesiunii, regulile pentru parole, limitele de încărcare a fișierelor. |
+| **GDPR** | Versiunile documentelor legale, responsabilul cu protecția datelor, bannerul de cookie-uri, perioadele de retenție. |
+| **CRM** | Reducerea maximă fără aprobare, valabilitatea ofertelor, durata și memento-ul programărilor, alerta de termen la dosare, responsabilul implicit. |
+| **Notificări** | Pentru fiecare tip de eveniment: ce roluri sunt anunțate și ce adrese de e-mail suplimentare primesc mesajul. |
+
+#### E-mail / SMTP
+
+Există două canale: **tranzacțional** (oferte, confirmări, invitații, GDPR) și **marketing** (campanii). Pentru
+marketing puteți bifa „Folosește același server SMTP”, dar este recomandat un subdomeniu sau un cont separat.
+
+1. Completați expeditorul, serverul, portul, criptarea, utilizatorul și parola, apoi salvați.
+2. **Parola nu este afișată niciodată după salvare.** Câmpul gol înseamnă „păstrează parola existentă”. Pentru a o
+   schimba, tastați parola nouă; pentru a o elimina, bifați „Șterge valoarea salvată”.
+3. Apăsați **Trimite e-mail de test**. Dacă serverul refuză mesajul, vedeți eroarea exactă primită de la server.
+   Dacă serverul SMTP nu este completat, mesajele nu pleacă, ci sunt doar scrise în jurnalul aplicației – testul vă
+   avertizează despre acest lucru.
+4. Apăsați **Verifică SPF / DKIM / DMARC** pentru a vedea dacă domeniul expeditorului este configurat corect și ce
+   înregistrări DNS trebuie adăugate. Dacă furnizorul folosește un selector DKIM propriu, completați-l în câmpul
+   „Selector DKIM”. Pe unele servere verificarea DNS nu este disponibilă; în acest caz primiți un mesaj și puteți
+   folosi un instrument extern.
+
+### 7.2. Utilizatori
+
+*Drepturi: „Utilizatori” (vizualizare / creare / modificare / ștergere).*
+
+- **Utilizator nou**: nume, e-mail, cel puțin un rol. Lăsați parola goală și utilizatorul primește pe e-mail o
+  invitație cu un link pentru a-și alege singur parola (linkul este valabil 60 de minute; îl puteți retrimite cu
+  „Trimite invitația”).
+- **Dezactivează / Activează**: un utilizator dezactivat nu se mai poate autentifica, iar sesiunile lui sunt închise
+  pe loc. De regulă este preferabil ștergerii.
+- **Forțează resetarea parolei**: parola actuală devine invalidă, sesiunile sunt închise și utilizatorul primește un
+  link pentru o parolă nouă.
+- **Resetează autentificarea în doi pași**: șterge aplicația de autentificare și codurile de recuperare ale
+  utilizatorului (de exemplu când și-a pierdut telefonul). Operațiunea este înregistrată în audit. Coloana „2FA” din
+  listă arată cine are autentificarea în doi pași activă; fiecare utilizator și-o activează din profilul propriu.
+- **Sesiuni active**: dispozitivele pe care utilizatorul este autentificat (browser, adresă IP, ultima activitate),
+  cu posibilitatea de a închide o sesiune sau pe toate.
+- **Deblochează autentificarea**: apare când contul este blocat după prea multe parole greșite.
+- **Configurare individuală** (în formularul utilizatorului): drepturi acordate direct unei persoane, în plus față
+  de rolurile ei.
+
+Reguli de siguranță aplicate de sistem:
+- nu vă puteți șterge sau dezactiva propriul cont;
+- ultimul Super Administrator activ nu poate fi șters, dezactivat sau retrogradat;
+- doar un Super Administrator poate administra alți Super Administratori sau acorda acest rol;
+- nu puteți acorda un rol sau un drept pe care nu îl dețineți dumneavoastră.
+
+**Sesiunile mele** (în meniul Sistem, pentru orice utilizator): dispozitivele pe care sunteți autentificat; puteți
+închide celelalte sesiuni dacă nu le recunoașteți.
+
+### 7.3. Roluri și permisiuni
+
+*Drepturi: „Roluri”.* Fiecare rol are o matrice de permisiuni grupate pe module (vizualizare, creare, modificare,
+ștergere și drepturi speciale). Bifați ce are voie rolul și salvați; modificarea este înregistrată în audit.
+
+- Rolul **Super Administrator** are întotdeauna toate drepturile și nu poate fi modificat.
+- Rolurile de sistem (cele livrate cu aplicația) pot fi ajustate, dar nu pot fi redenumite sau șterse.
+- Puteți crea roluri proprii („Rol nou”); un rol poate fi șters doar dacă nu mai are utilizatori.
+
+### 7.4. Jurnal de audit
+
+*Drept: „Jurnal de audit – vizualizare”.* Lista tuturor acțiunilor importante: cine, ce, când, de la ce adresă IP.
+Poate fi filtrată după utilizator, acțiune, tipul și ID-ul obiectului și perioadă. **Detalii** arată valorile
+dinainte și de după modificare. **Exportă CSV** descarcă înregistrările filtrate (exportul este el însuși
+înregistrat). Jurnalul nu poate fi modificat sau șters din interfață.
+
+În jurnal apar și autentificările reușite, cele eșuate și blocările de cont.
+
+#### Blocarea la autentificare
+
+După numărul de parole greșite stabilit în *Setări → Securitate* (implicit 5), autentificarea pentru acel cont este
+blocată pentru durata stabilită (implicit 15 minute), chiar dacă apoi este introdusă parola corectă. Un utilizator
+cu drept de modificare a utilizatorilor poate ridica blocarea din lista de utilizatori.
+
+### 7.5. Notificările mele
+
+Notificările primite în aplicație (solicitări noi, oferte acceptate, solicitări GDPR etc.). Le puteți marca drept
+citite/necitite, șterge sau filtra pe cele necitite. Fiecare utilizator își vede doar propriile notificări.
+
+### 7.6. Analytics (statistici interne)
+
+*Drept: „Analytics – vizualizare”.* Statistici colectate pe server, fără cookie-uri, fără servicii externe și fără
+date personale: afișări de pagini, vizitatori (număr anonim, zilnic), paginile de intrare, sursele solicitărilor,
+campaniile (UTM) și pâlnia formular → solicitare → ofertă → ofertă acceptată. Alegeți perioada din partea de sus.
+Cifrele pot fi mai mici decât cele din Google Analytics, deoarece roboții sunt excluși și nu se folosesc cookie-uri.
+
+### 7.7. GDPR
+
+#### Solicitări GDPR
+
+*Drepturi: „GDPR – vizualizare” pentru a le vedea, „GDPR – procesare” pentru a le rezolva.*
+
+O persoană poate trimite o solicitare (acces, portabilitate, rectificare, ștergere, restricționare, opoziție) de pe
+pagina publică `/gdpr/cerere`. Primește un e-mail cu un link de confirmare; după confirmare, solicitarea apare „În
+lucru”, iar persoanele stabilite în *Setări → Notificări* sunt anunțate. Termenul legal este afișat în listă.
+
+Solicitările primite pe alte căi (telefon, la sediu, prin poștă) se înregistrează cu **Solicitare nouă**.
+
+Pașii din pagina unei solicitări:
+1. **Verificarea identității** – „Trimite linkul de verificare” sau „Confirmă identitatea manual” (descrieți cum ați
+   verificat). Exportul și anonimizarea sunt disponibile doar după acest pas.
+2. **Asociază un client** – dacă adresa de e-mail nu a fost recunoscută automat.
+3. După tipul solicitării:
+   - *Acces / portabilitate*: **Generează exportul de date** creează o arhivă ZIP (JSON, HTML și PDF) cu toate datele
+     persoanei. Arhiva se descarcă din pagina solicitării, este păstrată 7 zile și apoi ștearsă automat. Transmiteți-o
+     persoanei pe un canal sigur.
+   - *Rectificare*: **Deschide fișa clientului** și corectați datele.
+   - *Ștergere*: **Anonimizează datele clientului**. Operațiunea este **ireversibilă**: numele, datele de contact,
+     numerele de înmatriculare, seriile de șasiu, textele libere și fișierele atașate sunt șterse; ofertele, comenzile
+     și dosarele rămân în evidență fără date de identificare. Dacă există comenzi de lucru sau dosare deschise,
+     sistemul refuză; un utilizator cu drept de procesare poate forța operațiunea, cu un motiv scris.
+4. **Închide solicitarea** – „Marchează ca rezolvată” sau „Respinge solicitarea”, cu descrierea modului de rezolvare.
+   Opțional, persoana primește un e-mail de informare.
+
+#### Consimțăminte
+
+Registrul tuturor acordurilor și refuzurilor (informare prelucrare, marketing, cookie-uri, termeni): data, tipul,
+versiunea documentului în vigoare la acel moment și sursa. Este doar pentru consultare. Când publicați o versiune
+nouă a politicii de confidențialitate, a politicii de cookie-uri sau a termenilor, actualizați versiunea în
+*Setări → GDPR*.
+
+#### Retenția datelor
+
+În *Setări → GDPR* stabiliți după câte luni sunt șterse automat: formularele marcate ca spam, formularele care nu au
+devenit solicitări, conversațiile cu asistentul AI, linkurile de portal expirate, statisticile interne și jurnalul
+de audit. Valoarea 0 sau câmpul gol înseamnă „se păstrează nelimitat”.
+
+- **Simulează retenția** arată câte înregistrări ar fi șterse, fără a șterge nimic.
+- **Aplică retenția acum** șterge imediat, după confirmare.
+- Ștergerea automată zilnică rulează **doar dacă** bifați „Aplică automat perioadele de retenție”. Verificați
+  perioadele cu responsabilul dumneavoastră GDPR înainte de a o activa.
+
+Datele clienților, ofertele, comenzile și dosarele nu sunt șterse automat; ele se șterg doar la cerere, prin
+anonimizare.
+
+### 7.8. Stare sistem, backup și actualizări
+
+| Ecran | Ce face | Ghid |
+|---|---|---|
+| **Stare sistem** | Verifică baza de date, cron-ul, backupurile, drepturile pe foldere și comutatoarele de securitate. Verificați-o după instalare și după fiecare actualizare. | [Instalare pe cPanel](INSTALLATION_CPANEL.md) |
+| **Backup** | Copii de siguranță complete, doar baza de date sau doar fișiere; criptare cu parolă; restaurare. | [Backup și restaurare](BACKUP_RESTORE_GUIDE.md) |
+| **Actualizări** | Încărcarea și instalarea pachetelor ZIP semnate, istoricul versiunilor, rollback. | [Sistemul de actualizare](UPDATE_SYSTEM_GUIDE.md) |
+
+- **Cron**: toate automatizările (cozi de e-mail, memento-uri, prospectare, backup programat, retenție) depind de o
+  singură sarcină cron configurată în cPanel. Dacă „Stare sistem” arată că cron-ul nu a rulat recent, automatizările sunt oprite.
+- **Parola de backup** nu poate fi recuperată. Fără ea, o copie criptată nu poate fi restaurată.
+- Faceți un backup complet și descărcați-l înainte de orice actualizare.
+- Aspectele de securitate (antete, CSP, limite de cereri, fișiere private) sunt descrise în
+  [Documentația de securitate](SECURITY_DOCUMENTATION.md).
 
 ---
 
