@@ -56,7 +56,8 @@ class RequirementsChecker
         }
 
         foreach ((array) config('platform.requirements.optional_extensions', []) as $ext) {
-            $loaded = extension_loaded($ext);
+            // The OPcache extension registers itself as "Zend OPcache".
+            $loaded = extension_loaded($ext) || ($ext === 'opcache' && extension_loaded('Zend OPcache'));
             $out[] = $this->check('ext.'.$ext, 'Extensie PHP opțională: '.$ext, $loaded ? 'ok' : 'warn', $loaded ? 'activă' : 'lipsă',
                 match ($ext) {
                     'ftp' => 'Necesară doar pentru copiile de siguranță trimise pe un server FTP extern.',
