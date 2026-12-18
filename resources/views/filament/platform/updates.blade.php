@@ -68,6 +68,9 @@
                                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]')?.content ?? '' },
                                     body: JSON.stringify({ id: this.id }),
                                 });
+                                // Signed out mid-run (e.g. a rollback restored the sessions table): retrying cannot help.
+                                // The run resumes from this page after signing in again.
+                                if (response.status === 401 || response.status === 419) { this.status = 'session'; break; }
                                 if (! response.ok) { throw new Error('HTTP ' + response.status); }
                                 const data = await response.json();
                                 this.failures = 0;
@@ -79,18 +82,24 @@
                                 await new Promise(r => setTimeout(r, 2500));
                             }
                         }
+                        // The page around the runner (installed version, rollback candidate, history) was rendered before
+                        // the run: load it again once the run has ended. A failed run stays on screen so the error can be read.
+                        if (this.status === 'completed' || this.status === 'rolled_back') {
+                            setTimeout(() => window.location.reload(), 2500);
+                        }
                     },
                 }"
                 x-init="run()"
             >
-                <p style="font-weight:600;" x-text="(mode === 'rollback' ? 'Rollback: ' : 'Actualizare: ') + label + ' (' + percent + '%)'"></p>
+                <p style="font-weight:600;" x-text="(mode === 'rollback' || label.startsWith('Rollback') ? '' : 'Actualizare: ') + label + ' (' + percent + '%)'"></p>
                 <div role="progressbar" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="percent" style="height:.5rem;background:rgba(127,127,127,.2);border-radius:3px;overflow:hidden;margin:.5rem 0;">
                     <span style="display:block;height:100%;background:#2563eb;" :style="'width:' + percent + '%'"></span>
                 </div>
                 <p x-show="status === 'running'" style="font-size:.85rem;">Nu închideți această pagină.</p>
-                <p x-show="status === 'completed'" style="color:#15803d;font-weight:600;">Actualizare încheiată cu succes. <a href="" style="text-decoration:underline;">Reîncarcă pagina</a></p>
-                <p x-show="status === 'rolled_back'" style="color:#b45309;font-weight:600;">Actualizarea a eșuat și versiunea anterioară a fost readusă automat. <a href="" style="text-decoration:underline;">Reîncarcă pagina</a></p>
+                <p x-show="status === 'completed'" style="color:#15803d;font-weight:600;"><span x-text="mode === 'rollback' ? 'Rollback încheiat cu succes.' : 'Actualizare încheiată cu succes.'"></span> Pagina se reîncarcă… <a href="" style="text-decoration:underline;">Reîncarcă acum</a></p>
+                <p x-show="status === 'rolled_back'" style="color:#b45309;font-weight:600;">Actualizarea a eșuat și versiunea anterioară a fost readusă automat. Pagina se reîncarcă… <a href="" style="text-decoration:underline;">Reîncarcă acum</a></p>
                 <p x-show="status === 'failed'" style="color:#b91c1c;font-weight:600;">Operațiunea a eșuat: <span x-text="error"></span> <a href="" style="text-decoration:underline;">Reîncarcă pagina</a></p>
+                <p x-show="status === 'session'" style="color:#b45309;font-weight:600;">Sesiunea dvs. a expirat în timpul operațiunii. <a href="" style="text-decoration:underline;">Autentificați-vă din nou</a> – operațiunea continuă din acest punct după redeschiderea paginii.</p>
                 <p x-show="status === 'unreachable'" style="color:#b91c1c;font-weight:600;">Serverul nu mai răspunde. Reîncărcați pagina; dacă panoul nu pornește, folosiți rollback-ul de urgență (docs/UPDATE_SYSTEM_GUIDE.md).</p>
                 <pre style="margin-top:.75rem;font-size:.75rem;max-height:16rem;overflow:auto;white-space:pre-wrap;" x-text="log.join('\n')"></pre>
             </div>

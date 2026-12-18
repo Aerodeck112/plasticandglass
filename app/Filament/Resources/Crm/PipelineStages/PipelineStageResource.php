@@ -26,6 +26,8 @@ use Illuminate\Support\Facades\DB;
  */
 class PipelineStageResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use RequiresSettingsManage;
 
     public const COLORS = [

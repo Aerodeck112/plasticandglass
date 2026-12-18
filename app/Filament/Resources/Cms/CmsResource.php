@@ -14,6 +14,8 @@ use UnitEnum;
  */
 abstract class CmsResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     /** Permission module, e.g. "pages" → pages.view / pages.create / pages.update / pages.delete. */
     protected static string $permissionModule = '';
 

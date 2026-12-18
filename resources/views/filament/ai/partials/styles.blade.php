@@ -1,6 +1,6 @@
 @once
 <style>
-    .pg-ai-admin { display: grid; gap: 1.5rem; }
+    .pg-ai-admin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .pg-ai-admin__meta { display: grid; gap: .75rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin: 0; font-size: .875rem; }
     .pg-ai-admin__meta dt { color: var(--gray-500); font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
     .pg-ai-admin__meta dd { margin: .125rem 0 0; font-weight: 600; }

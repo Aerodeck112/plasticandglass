@@ -23,6 +23,8 @@ use UnitEnum;
  */
 class ProspectingRunResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use GrowthAuthorization {
         getAuthorizationResponse as protected moduleAuthorizationResponse;
     }

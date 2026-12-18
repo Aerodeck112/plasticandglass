@@ -31,6 +31,8 @@ use Throwable;
  */
 class EmailTemplateResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use GrowthAuthorization;
 
     protected static ?string $model = EmailTemplate::class;

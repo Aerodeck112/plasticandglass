@@ -155,7 +155,7 @@ class Csp
             // 'unsafe-eval': Alpine.js expression evaluation (Filament/Livewire). Scoped to the admin area only.
             'script-src' => ["'self'", $nonce, "'unsafe-eval'"],
             'style-src' => ["'self'", "'unsafe-inline'"],
-            'img-src' => ["'self'", 'data:', 'blob:', 'https://ui-avatars.com'],
+            'img-src' => ["'self'", 'data:', 'blob:'],
             'font-src' => ["'self'", 'data:'],
             'connect-src' => ["'self'"],
             'media-src' => ["'self'", 'blob:'],

@@ -32,6 +32,8 @@ use Illuminate\Validation\ValidationException;
  */
 class ProspectSourceResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use GrowthAuthorization;
 
     protected static ?string $model = ProspectSource::class;

@@ -30,6 +30,8 @@ use Illuminate\Database\Eloquent\Builder;
  */
 class ProspectResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use GrowthAuthorization;
 
     protected static ?string $model = Prospect::class;

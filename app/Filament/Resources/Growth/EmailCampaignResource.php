@@ -44,6 +44,8 @@ use UnitEnum;
  */
 class EmailCampaignResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use GrowthAuthorization {
         getAuthorizationResponse as protected moduleAuthorizationResponse;
     }

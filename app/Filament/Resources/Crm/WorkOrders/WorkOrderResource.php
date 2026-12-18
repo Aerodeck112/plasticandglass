@@ -39,6 +39,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class WorkOrderResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use HasModuleAuthorization;
 
     protected static ?string $model = WorkOrder::class;
@@ -64,7 +66,8 @@ class WorkOrderResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        // One section per row: the 12-column line-item repeater is unusable at half width.
+        return $schema->columns(1)->components([
             Section::make('Lucrare')->columns(3)->schema([
                 Hidden::make('quote_id'), Hidden::make('lead_id'), Hidden::make('claim_id'),
                 TextInput::make('title')->label('Titlu')->required()->maxLength(255)->columnSpanFull(),

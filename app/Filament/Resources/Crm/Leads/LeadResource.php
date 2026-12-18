@@ -47,6 +47,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class LeadResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use HasModuleAuthorization;
 
     protected static ?string $model = Lead::class;

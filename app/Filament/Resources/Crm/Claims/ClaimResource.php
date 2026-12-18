@@ -48,6 +48,8 @@ use Illuminate\Support\HtmlString;
 
 class ClaimResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use HasModuleAuthorization;
 
     protected static ?string $model = Claim::class;

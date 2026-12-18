@@ -14,7 +14,7 @@
             <tbody>
                 @foreach ($this->getChecks() as $check)
                     <tr style="{{ $row }}">
-                        <td style="{{ $cell }}width:7rem;"><x-filament::badge :color="$colors[$check['status']]">{{ $labels[$check['status']] }}</x-filament::badge></td>
+                        <td style="{{ $cell }}width:7rem;min-width:5.5rem;white-space:nowrap;"><x-filament::badge :color="$colors[$check['status']]">{{ $labels[$check['status']] }}</x-filament::badge></td>
                         <td style="{{ $cell }}font-weight:600;">{{ $check['label'] }}</td>
                         <td style="{{ $cell }}">{{ $check['detail'] }}</td>
                     </tr>

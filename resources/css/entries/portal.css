@@ -297,6 +297,27 @@
     font-weight: 700;
 }
 
+/* Phones: keep all four columns (the line value and the total must be visible without sideways scrolling). */
+@media (max-width: 30em) {
+    .pg-portal__table {
+        font-size: var(--pg-text-xs);
+    }
+
+    .pg-portal__table th,
+    .pg-portal__table td {
+        padding-inline: var(--pg-space-1);
+    }
+
+    .pg-portal__table thead th {
+        white-space: normal;
+    }
+
+    .pg-portal__total th,
+    .pg-portal__total td {
+        font-size: var(--pg-text-sm);
+    }
+}
+
 .pg-portal__thread {
     display: grid;
     gap: var(--pg-space-3);

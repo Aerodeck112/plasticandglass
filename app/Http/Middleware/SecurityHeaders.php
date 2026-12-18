@@ -35,7 +35,11 @@ class SecurityHeaders
         $admin = $this->csp->isAdminRequest($request);
 
         $headers->set('X-Content-Type-Options', 'nosniff');
-        $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        // A route may already have chosen its own (stricter) policy – e.g. the client portal sends `no-referrer`
+        // because its URLs can carry access tokens. Never overwrite that.
+        if (! $headers->has('Referrer-Policy')) {
+            $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        }
         $headers->set('Permissions-Policy', 'accelerometer=(), camera=(self), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()');
         $headers->set('X-Frame-Options', $admin ? 'SAMEORIGIN' : 'DENY');
         $headers->set('Cross-Origin-Opener-Policy', 'same-origin');

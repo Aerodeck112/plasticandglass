@@ -31,6 +31,8 @@ use UnitEnum;
  */
 class AiKnowledgeEntryResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     protected static ?string $model = AiKnowledgeEntry::class;
 
     protected static ?string $slug = 'ai/baza-de-cunostinte';

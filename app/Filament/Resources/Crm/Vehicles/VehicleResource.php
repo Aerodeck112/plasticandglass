@@ -28,6 +28,8 @@ use Illuminate\Support\Collection;
 
 class VehicleResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use HasModuleAuthorization;
 
     /** VIN: exactly 17 characters, letters I, O and Q are never used. */

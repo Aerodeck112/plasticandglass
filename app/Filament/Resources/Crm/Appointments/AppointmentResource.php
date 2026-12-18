@@ -32,6 +32,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 class AppointmentResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use HasModuleAuthorization;
 
     /** Saving over a detected conflict is reserved to users holding this permission (managers / reception). */

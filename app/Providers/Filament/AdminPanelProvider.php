@@ -52,6 +52,8 @@ class AdminPanelProvider extends PanelProvider
             ->databaseNotifications()
             ->databaseNotificationsPolling('60s')
             ->globalSearch()
+            // Initials avatars are rendered locally – no request (and no staff name) goes to ui-avatars.com.
+            ->defaultAvatarProvider(\App\Support\Filament\InitialsAvatarProvider::class)
             ->colors([
                 'primary' => Color::Amber,
             ])

@@ -31,6 +31,8 @@ use Illuminate\Database\Eloquent\Builder;
  */
 class EmailContactResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use GrowthAuthorization;
 
     protected static ?string $model = EmailContact::class;

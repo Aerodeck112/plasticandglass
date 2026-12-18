@@ -21,6 +21,8 @@ use Filament\Tables\Table;
  */
 class EmailListResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use GrowthAuthorization;
 
     protected static ?string $model = EmailList::class;

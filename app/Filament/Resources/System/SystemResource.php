@@ -16,6 +16,8 @@ use UnitEnum;
  */
 abstract class SystemResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     protected static string $permissionModule = '';
 
     protected static string|UnitEnum|null $navigationGroup = 'Sistem';

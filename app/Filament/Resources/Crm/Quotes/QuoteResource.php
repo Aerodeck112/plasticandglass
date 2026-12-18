@@ -41,6 +41,8 @@ use Illuminate\Support\HtmlString;
 
 class QuoteResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use HasModuleAuthorization;
 
     protected static ?string $model = Quote::class;
@@ -84,7 +86,8 @@ class QuoteResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        // One section per row: the 12-column line-item repeater is unusable at half width.
+        return $schema->columns(1)->components([
             Section::make('Detalii ofertă')->columns(2)->schema([
                 Hidden::make('lead_id'),
                 Hidden::make('claim_id'),

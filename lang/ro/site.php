@@ -408,6 +408,15 @@ return [
         'page' => 'Pagina',
     ],
 
+    'errors' => [
+        'home' => 'Înapoi la prima pagină',
+        'retry' => 'Încearcă din nou',
+        '403' => ['title' => 'Acces nepermis', 'body' => 'Nu ai dreptul să vezi această pagină. Dacă ai ajuns aici dintr-un link primit de la noi, cere-ne unul nou.'],
+        '419' => ['title' => 'Pagina a expirat', 'body' => 'Din motive de siguranță, formularul a expirat după o perioadă de inactivitate. Reîncarcă pagina și trimite din nou.'],
+        '429' => ['title' => 'Prea multe cereri', 'body' => 'Am primit prea multe cereri într-un timp scurt de la această conexiune. Așteaptă un minut și încearcă din nou.'],
+        '500' => ['title' => 'A apărut o eroare', 'body' => 'Ceva nu a funcționat din partea noastră. Încearcă din nou peste câteva minute.'],
+    ],
+
     '404' => [
         'title' => 'Pagina nu a fost găsită',
         'lead' => 'Adresa s-a schimbat sau pagina nu mai există. Mai jos găsești serviciile și paginile cele mai căutate.',

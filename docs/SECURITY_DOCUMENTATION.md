@@ -25,7 +25,7 @@ Middleware global `App\Http\Middleware\SecurityHeaders` (toate răspunsurile apl
   Google Ads (`analytics.google_ads_id`), Meta Pixel (`analytics.meta_pixel_id`), hărți Google (`company.maps_url` sau coordonate).
   Un ID invalid nu adaugă nimic în politică.
 - **Panou de administrare (`/admin`, `/livewire…`):** politică separată, compatibilă cu Filament/Livewire/Alpine:
-  `script-src 'self' 'nonce-…' 'unsafe-eval'`, `style-src 'self' 'unsafe-inline'`, `img-src` include `https://ui-avatars.com`.
+  `script-src 'self' 'nonce-…' 'unsafe-eval'`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data: blob:` (avatars are generated locally by `App\Support\Filament\InitialsAvatarProvider`; no third-party image host).
   `unsafe-eval` este necesar pentru Alpine.js și este limitat la zona de administrare.
 
 ### Pentru dezvoltatorii celorlalte module

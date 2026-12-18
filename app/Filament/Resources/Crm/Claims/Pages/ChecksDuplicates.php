@@ -33,7 +33,7 @@ trait ChecksDuplicates
         $this->duplicateHtml = ClaimResource::duplicatesHtml($duplicates);
 
         Notification::make()->title('Posibil dosar duplicat')
-            ->body('Au fost găsite '.$duplicates->count().' dosare asemănătoare. Verificați lista din partea de sus a formularului și confirmați explicit pentru a salva.')
+            ->body(($duplicates->count() === 1 ? 'A fost găsit un dosar asemănător' : 'Au fost găsite '.$duplicates->count().' dosare asemănătoare').'. Verificați lista din partea de sus a formularului și confirmați explicit pentru a salva.')
             ->warning()->persistent()->send();
 
         $this->halt();

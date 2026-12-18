@@ -37,7 +37,7 @@ class Dashboard extends BaseDashboard
             Section::make()->schema([
                 Select::make('period')->label('Perioadă')->options(DashboardStats::PERIODS)
                     ->default(DashboardStats::DEFAULT_PERIOD)->selectablePlaceholder(false),
-            ])->columns(3),
+            ])->columns(1),
         ]);
     }
 

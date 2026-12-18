@@ -26,6 +26,8 @@ use Illuminate\Validation\Rule;
  */
 class ClaimDocumentTypeResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use RequiresSettingsManage;
 
     protected static ?string $model = ClaimDocumentType::class;

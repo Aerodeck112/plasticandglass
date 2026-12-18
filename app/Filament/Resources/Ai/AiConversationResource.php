@@ -24,6 +24,8 @@ use UnitEnum;
  */
 class AiConversationResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     protected static ?string $model = AiConversation::class;
 
     protected static ?string $slug = 'ai/conversatii';

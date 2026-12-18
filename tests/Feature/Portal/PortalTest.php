@@ -83,6 +83,9 @@ class PortalTest extends TestCase
         $response = $this->get(route('portal.login'))->assertOk();
         // The page-level policy (meta) is what the browser applies to the document; see FORMS_REBUILD.md on the header.
         $response->assertSee('<meta name="referrer" content="no-referrer">', false);
+        // … and the global security-headers middleware keeps the portal's stricter header instead of overwriting it.
+        $response->assertHeader('Referrer-Policy', 'no-referrer');
+        $this->get('/')->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
         $this->assertStringContainsString('noindex', (string) $response->headers->get('X-Robots-Tag'));
         $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
     }

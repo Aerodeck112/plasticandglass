@@ -21,6 +21,8 @@ use Filament\Tables\Table;
  */
 class InsurerResource extends Resource
 {
+    use \App\Support\Filament\SentenceCaseLabels;
+
     use RequiresSettingsManage;
 
     protected static ?string $model = Insurer::class;
