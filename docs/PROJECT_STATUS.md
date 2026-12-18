@@ -8,7 +8,7 @@ Documente conexe: [limitări cunoscute](KNOWN_LIMITATIONS.md) · [raport de test
 
 ## Rezumat
 
-Toate cele nouă module sunt construite și integrate. Ultima rulare completă a testelor, după integrare: 1197 de teste,
+Toate cele nouă module sunt construite și integrate. Ultima rulare completă a testelor, după integrare: 1208 teste,
 0 eșecuri. După aceea au mai fost aplicate câteva corecturi; rularea finală se face înainte de împachetare.
 
 Ce lipsește până la lansare:
@@ -98,7 +98,7 @@ Ce lipsește până la lansare:
 - [x] Redirecturi 301 din harta de audit
 - [x] Banner de consimțământ propriu, Consent Mode v2, niciun script terț înainte de acord, evenimente fără date personale
 - [x] Lighthouse desktop 100 la toate categoriile; accesibilitate, bune practici și SEO 100 și pe mobil
-- [~] Performanță mobil: 85 (prima pagină) și 94 (pagină de serviciu) la măsurătoarea din 17.12; bannerul de cookie-uri a fost mutat pe server, iar remăsurarea este în curs
+- [x] Performanță mobil (laborator, server local, mediana a 3 rulări, 18.12): 98 pe prima pagină (LCP 1,79 s) și 100 pe pagina de serviciu (LCP 1,01 s); de remăsurat pe domeniul real
 - [~] Volumele cuvintelor-cheie necunoscute (instrumentul de cercetare nu a fost accesibil)
 - [ ] Măsurători pe domeniul real
 
@@ -114,7 +114,7 @@ Ce lipsește până la lansare:
 - [!] Ștergerea automată a datelor este oprită implicit; decizia aparține proprietarului
 
 ## Faza 11 – Testare, documentație, lansare
-- [x] Teste automate: 1197, 0 eșecuri la ultima rulare completă
+- [x] Teste automate: 1208, 0 eșecuri la ultima rulare completă
 - [x] Teste în browser pentru site, formulare, administrare și portal
 - [x] Documentația: toate cele 19 fișiere există
 - [~] Pachetul `plasticandglass-v1.0.0.zip`: există o versiune anterioară corecturilor; urmează reconstruirea și reinstalarea de test
@@ -148,7 +148,7 @@ Ce lipsește până la lansare:
 
 ## Pași următori
 
-1. Rularea finală a testelor și remăsurarea performanței pe mobil.
+1. ~~Rularea finală a testelor și remăsurarea performanței pe mobil~~ – făcut (18.12).
 2. `php artisan platform:package`, apoi reinstalarea de test a pachetului final.
 3. Predarea pachetului și a cheii private de semnare a actualizărilor (fișier separat, în afara repository-ului).
 4. Instalare pe cPanel după [ghid](INSTALLATION_CPANEL.md); verificarea paginii „Stare sistem”, a cron-ului și a regulilor `.htaccess`.

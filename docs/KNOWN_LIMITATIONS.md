@@ -98,3 +98,15 @@ De verificat de companie:
 Conținea doar cookie-uri de sesiune ale aplicației locale de test, criptate cu o cheie care există numai în mediul
 de dezvoltare. Fișierul a fost eliminat. Nu conține date reale și nu poate fi folosit pe o instalare reală, dar
 rămâne în istoricul Git.
+
+## Comportamente de reținut (adăugate la ultimele remedieri)
+
+- **Autentificare în timpul mentenanței:** pagina `/admin/login` rămâne accesibilă în timpul unei actualizări, pentru ca
+  operatorul să poată relua procesul; restul site-ului răspunde 503. Nu a fost încercat în browser un caz real de
+  actualizare întreruptă, nici pasul de autentificare în doi pași în acest mod.
+- **Sesiuni pe fișiere:** instalatorul configurează sesiunile pe fișiere; în acest mod lista „Sesiuni active” din panou
+  nu este disponibilă.
+- **Limite de accesare:** portalul permite 120 de cereri/minut per client autentificat și 30/minut per IP la
+  autentificare. Valorile sunt în `config/platform.php`, fără ecran de setări.
+- **Jurnalul cron:** fiecare rulare apare o singură dată; rulările reușite ale sarcinilor de la fiecare minut se șterg după 48 de ore.
+

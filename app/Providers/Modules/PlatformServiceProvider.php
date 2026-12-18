@@ -7,14 +7,18 @@ use App\Platform\Cron\CronRecorder;
 use App\Platform\Install\InstallState;
 use App\Platform\Security\Csp;
 use App\Platform\Security\UploadInspector;
+use App\Platform\Support\Maintenance;
 use App\Platform\Update\Updater;
+use App\Services\Portal\PortalAuth;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Events\ScheduledTaskFailed;
 use Illuminate\Console\Events\ScheduledTaskFinished;
 use Illuminate\Console\Events\ScheduledTaskStarting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Event;
 use App\Platform\Http\Controllers\StorageFallbackController;
 use Illuminate\Support\Facades\RateLimiter;
@@ -48,6 +52,7 @@ class PlatformServiceProvider extends ServiceProvider
         $this->configureRuntime();
         $this->registerRateLimiters();
         $this->registerSchedulerRecording();
+        $this->registerMaintenanceSignIn();
         $this->registerPanelHooks();
 
         $this->commands($this->discoverCommands());
@@ -127,7 +132,19 @@ class PlatformServiceProvider extends ServiceProvider
             Limit::perHour($rate('ai', 12) * 10)->by('ai:h:'.$client($request))->response($tooMany),
         ]);
 
-        RateLimiter::for('portal', fn (Request $request) => Limit::perMinute($rate('portal', 30))->by('portal:'.$request->ip()));
+        // Client portal: sign-in page, magic-link exchange and link requests stay strictly limited per IP
+        // (token guessing); a signed-in customer browses on a larger budget keyed by the portal session's
+        // access token, so several customers behind one NAT address do not exhaust each other's limit.
+        RateLimiter::for('portal', function (Request $request) use ($rate) {
+            $state = $request->hasSession() ? $request->session()->get(PortalAuth::SESSION_KEY) : null;
+
+            if (is_array($state) && ! empty($state['token_id']) && ! empty($state['customer_id'])
+                && ! $request->routeIs('portal.login', 'portal.access', 'portal.link.request')) {
+                return Limit::perMinute($rate('portal_session', 120))->by('portal:session:'.(int) $state['token_id']);
+            }
+
+            return Limit::perMinute($rate('portal', 30))->by('portal:'.$request->ip());
+        });
 
         RateLimiter::for('tracking', fn (Request $request) => Limit::perMinute($rate('tracking', 120))->by('tracking:'.$request->ip())->response(fn () => response()->noContent(429)));
 
@@ -141,6 +158,32 @@ class PlatformServiceProvider extends ServiceProvider
         Event::listen(ScheduledTaskStarting::class, fn (ScheduledTaskStarting $event) => $this->app->make(CronRecorder::class)->starting($event));
         Event::listen(ScheduledTaskFinished::class, fn (ScheduledTaskFinished $event) => $this->app->make(CronRecorder::class)->finished($event));
         Event::listen(ScheduledTaskFailed::class, fn (ScheduledTaskFailed $event) => $this->app->make(CronRecorder::class)->failed($event));
+    }
+
+    /**
+     * An operator who signs in while the site is in maintenance (update / restore in progress, session
+     * lost) receives the bypass cookie, so the panel – in particular "Actualizări" – opens and the run
+     * can be resumed. Users without an operator permission stay behind the 503 page.
+     */
+    protected function registerMaintenanceSignIn(): void
+    {
+        Event::listen(Login::class, function (Login $event): void {
+            $maintenance = $this->app->make(Maintenance::class);
+            $secret = $maintenance->secret();
+
+            if ($secret === null || ! method_exists($event->user, 'can')) {
+                return;
+            }
+
+            foreach (Maintenance::OPERATOR_PERMISSIONS as $permission) {
+                if ($event->user->can($permission)) {
+                    Cookie::queue($maintenance->bypassCookie($secret));
+                    audit('maintenance.operator_signed_in', $event->user);
+
+                    return;
+                }
+            }
+        });
     }
 
     protected function registerPanelHooks(): void

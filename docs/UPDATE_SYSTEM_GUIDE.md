@@ -18,6 +18,23 @@ Versiunea instalată apare în subsolul panoului de administrare.
    actualizării, iar site-ul iese din mentenanță. Rezultatul apare în „Istoric actualizări”.
 7. După verificare, dezactivați rollback-ul de urgență.
 
+### Dacă sunteți deconectat în timpul actualizării
+În timpul actualizării site-ul este în mentenanță (vizitatorii văd pagina „503”). Dacă sesiunea se pierde între timp (de exemplu
+sesiunile sunt ținute în baza de date – `SESSION_DRIVER=database` – și un rollback a restaurat-o, sau a expirat sesiunea), pagina
+afișează „Sesiunea a expirat”. Procedură:
+
+1. Deschideți `https://domeniu/admin/login`. Pagina de autentificare rămâne accesibilă în mentenanță (inclusiv pasul de
+   autentificare în doi pași); restul site-ului și al panoului rămân pe „503”.
+2. Autentificați-vă cu un cont care are permisiunea `updates.install` sau `backups.restore` (implicit Super Administrator). La
+   autentificare browserul primește cookie-ul de ocolire a mentenanței (înregistrat în jurnalul de audit ca
+   `maintenance.operator_signed_in`). Conturile fără aceste permisiuni se pot autentifica, dar văd în continuare pagina „503”.
+3. Deschideți Sistem → **Actualizări** (`/admin/platform/updates`): procesul continuă de unde a rămas.
+
+Detalii tehnice: excepția este limitată la `GET admin/login`, scriptul Livewire al paginii și cererile Livewire ale componentei de
+autentificare (`App\Http\Middleware\PreventRequestsDuringMaintenance`); limitele de încercări de autentificare se aplică neschimbat.
+Instalările noi folosesc `SESSION_DRIVER=file` (scris de instalator și în `.env.example`), deci un rollback al bazei de date nu
+deconectează operatorul. Cu sesiuni pe fișiere, lista „Sesiuni active” din panou nu este disponibilă.
+
 ### Rollback manual
 „Rollback la versiunea anterioară” (tastați `ROLLBACK`) anulează ultima actualizare încheiată, cât timp instantaneul ei mai există
 (se păstrează ultimele 2). Puteți alege dacă se restaurează și baza de date; în acest caz se face întâi o copie „pre-rollback”.

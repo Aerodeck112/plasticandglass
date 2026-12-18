@@ -326,4 +326,31 @@ class PortalTest extends TestCase
 
         $this->assertSame([$valid->id], PortalToken::pluck('id')->all());
     }
+
+    public function test_signed_in_browsing_has_its_own_limit_per_session_while_access_attempts_stay_limited_per_ip(): void
+    {
+        config(['platform.security.rate.portal' => 3, 'platform.security.rate.portal_session' => 6]);
+
+        // Two customers behind the same address (same test IP): each one has a separate browsing budget.
+        $this->login($this->other); // per-IP budget: 1 of 3
+        for ($i = 0; $i < 6; $i++) {
+            $this->get('/portal')->assertOk();
+        }
+        $this->get('/portal')->assertStatus(429);
+
+        $this->flushSession();
+        $this->login(); // per-IP budget: 2 of 3
+        for ($i = 0; $i < 6; $i++) {
+            $this->get('/portal/programari')->assertOk();
+        }
+        $this->get('/portal/programari')->assertStatus(429);
+
+        // Token exchange stays on the strict per-IP limit even for a signed-in session…
+        $this->get('/portal/acces/'.str_repeat('a', 40))->assertRedirect(); // 3 of 3
+        $this->get('/portal/acces/'.str_repeat('b', 40))->assertStatus(429);
+
+        // …and so do anonymous requests.
+        $this->flushSession();
+        $this->get('/portal/autentificare')->assertStatus(429);
+    }
 }

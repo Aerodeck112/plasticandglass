@@ -8,6 +8,14 @@ use App\Platform\Cron\WebCron;
 use App\Support\Settings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
+use App\Enums\CronRunStatus;
+use App\Platform\Cron\InProcessScheduler;
+use Illuminate\Console\Events\ScheduledTaskFinished;
+use Illuminate\Console\Events\ScheduledTaskStarting;
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
+
 class CronTest extends PlatformTestCase
 {
     use RefreshDatabase;
@@ -54,5 +62,88 @@ class CronTest extends PlatformTestCase
             ->expectsOutputToContain('queue:work')
             ->expectsOutputToContain('platform:backup:tick')
             ->expectsOutputToContain('platform:cron:prune');
+    }
+
+    public function test_in_process_scheduler_records_each_self_recording_command_exactly_once(): void
+    {
+        Queue::fake();
+        Mail::fake();
+        $this->travelTo(now()->setTime(0, 15)); // crm:expire-quotes (00:15) + every-minute and every-5-minutes tasks are due
+
+        $result = app(InProcessScheduler::class)->run(skipPrefixes: ['queue:work', 'platform:backup:tick']);
+
+        $this->assertSame([], $result['failed']);
+
+        foreach (['crm:expire-quotes', 'crm:send-appointment-reminders', 'email:campaigns-dispatch'] as $command) {
+            $this->assertContains($command, $result['ran']);
+            $runs = CronRun::query()->where('command', 'like', $command.'%')->get();
+            $this->assertCount(1, $runs, $command.' is recorded once per scheduler run');
+            $this->assertSame(CronRunStatus::Success, $runs[0]->status);
+            $this->assertNotNull($runs[0]->finished_at);
+            $this->assertNotSame('', trim((string) $runs[0]->output), $command.' keeps its own summary on the scheduler row');
+        }
+
+        $this->assertSame(1, CronRun::query()->where('command', CronRecorder::HEARTBEAT)->count());
+        $this->assertFalse(getenv(CronRecorder::RUN_ENV), 'the run id does not leak past the task');
+    }
+
+    public function test_schedule_run_child_processes_reuse_the_scheduler_row_and_manual_runs_create_their_own(): void
+    {
+        $recorder = app(CronRecorder::class);
+        $event = collect(app(Schedule::class)->events())->first(fn ($e) => str_contains((string) $e->command, 'gdpr:purge-exports'));
+        $this->assertNotNull($event);
+
+        // What schedule:run does: ScheduledTaskStarting → child process (inherits the environment) → ScheduledTaskFinished.
+        $recorder->starting(new ScheduledTaskStarting($event));
+        $this->assertSame((string) CronRun::query()->value('id'), getenv(CronRecorder::RUN_ENV));
+        $this->artisan('gdpr:purge-exports')->assertSuccessful();
+        // A different command started meanwhile (e.g. from a queued job) must not take over the row.
+        $this->artisan('crm:expire-quotes')->assertSuccessful();
+        $event->exitCode = 0;
+        $recorder->finished(new ScheduledTaskFinished($event, 0.1));
+
+        $this->assertSame(1, CronRun::query()->where('command', 'gdpr:purge-exports')->count());
+        $run = CronRun::query()->where('command', 'gdpr:purge-exports')->first();
+        $this->assertSame(CronRunStatus::Success, $run->status);
+        $this->assertNotSame('', trim((string) $run->output));
+        $this->assertSame(1, CronRun::query()->where('command', 'crm:expire-quotes')->count());
+        $this->assertFalse(getenv(CronRecorder::RUN_ENV));
+
+        // Manual run: no scheduler row exists, the command records itself.
+        $this->artisan('gdpr:purge-exports')->assertSuccessful();
+        $this->assertSame(2, CronRun::query()->where('command', 'gdpr:purge-exports')->count());
+
+        // A failing exit code wins over what the command wrote.
+        $recorder->starting(new ScheduledTaskStarting($event));
+        $event->exitCode = 1;
+        $recorder->finished(new ScheduledTaskFinished($event, 0.1));
+        $this->assertSame(CronRunStatus::Failed, CronRun::query()->latest('id')->first()->status);
+    }
+
+    public function test_every_minute_tasks_do_not_flood_cron_runs(): void
+    {
+        $recorder = app(CronRecorder::class);
+        $frequent = $recorder->everyMinuteCommands();
+
+        $this->assertContains('email:campaigns-dispatch', $frequent);
+        $this->assertContains('platform:backup:tick', $frequent);
+        $this->assertNotContains('crm:expire-quotes', $frequent);
+        $this->assertNotContains(CronRecorder::HEARTBEAT, $frequent);
+
+        $row = fn (string $command, string $status, int $hoursAgo) => CronRun::query()->create([
+            'command' => $command, 'status' => $status, 'started_at' => now()->subHours($hoursAgo), 'finished_at' => now()->subHours($hoursAgo),
+        ])->id;
+
+        $oldOk = $row('email:campaigns-dispatch', 'success', 72);
+        $recentOk = $row('email:campaigns-dispatch', 'success', 2);
+        $oldFailed = $row('email:campaigns-dispatch', 'failed', 72);
+        $dailyOk = $row('crm:expire-quotes', 'success', 72);
+
+        $this->assertSame(1, $recorder->prune());
+
+        $this->assertDatabaseMissing('cron_runs', ['id' => $oldOk]);
+        foreach ([$recentOk, $oldFailed, $dailyOk] as $id) {
+            $this->assertDatabaseHas('cron_runs', ['id' => $id]);
+        }
     }
 }

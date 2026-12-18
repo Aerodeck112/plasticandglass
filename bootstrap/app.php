@@ -48,6 +48,16 @@ $app = Application::configure(basePath: dirname(__DIR__))
         // the installer or the health endpoint. Laravel reads this list from the middleware, not from the down file.
         $middleware->preventRequestsDuringMaintenance(except: \App\Platform\Support\Maintenance::EXCEPT);
 
+        // …and the admin sign-in page (narrowly: see the middleware), so a run can be resumed after a lost session.
+        $middleware->replace(
+            Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance::class,
+            App\Http\Middleware\PreventRequestsDuringMaintenance::class,
+        );
+
+        // The maintenance bypass cookie is read before cookie decryption, so it must be sent in clear
+        // (its value is an HMAC-signed expiry, not a secret).
+        $middleware->encryptCookies(except: ['laravel_maintenance']);
+
         $middleware->alias(['csp.wasm' => CspAllowWasm::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

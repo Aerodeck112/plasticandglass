@@ -4,6 +4,7 @@ namespace App\Console\Commands\System;
 
 use App\Enums\CronRunStatus;
 use App\Models\CronRun;
+use App\Platform\Cron\CronRecorder;
 use App\Services\Gdpr\RetentionPolicy;
 use Illuminate\Console\Command;
 use Throwable;
@@ -25,11 +26,8 @@ class ApplyGdprRetention extends Command
         $dryRun = (bool) $this->option('dry-run');
         $started = microtime(true);
 
-        $run = rescue(fn () => CronRun::query()->create([
-            'command' => 'gdpr:apply-retention'.($dryRun ? ' --dry-run' : ''),
-            'status' => CronRunStatus::Running,
-            'started_at' => now(),
-        ]), null, false);
+        // The scheduler's own row when started by the scheduler, a new one when run manually (one run = one row).
+        $run = CronRecorder::open('gdpr:apply-retention'.($dryRun ? ' --dry-run' : ''));
 
         try {
             if (! $dryRun && ! $this->option('force') && ! $policy->isEnabled()) {

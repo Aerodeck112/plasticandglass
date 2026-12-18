@@ -108,9 +108,11 @@ There are no daemons. One cPanel cron entry drives everything:
 - Jobs must therefore be **short and resumable**: e-mail campaigns are sent in small batches (`email_sends` rows, unique per
   campaign + contact, so a retry can never deliver twice); prospecting runs are chunked and log to `prospecting_runs`; backups
   are written in steps.
-- Every scheduled command records a `cron_runs` row (command, status, duration, output) so the admin can see whether cron is
-  alive – the usual failure mode on shared hosting.
-- **Cache** and **sessions**: `database` (default) or `file`, selected by `CACHE_STORE` / `SESSION_DRIVER`. Settings are cached
+- Every scheduled task run is recorded exactly once in `cron_runs` (command, status, duration, output) by the Platform
+  `CronRecorder`, so the admin can see whether cron is alive – the usual failure mode on shared hosting. Commands that write their
+  own summary (CRM, GDPR, Growth) attach it to that row via `CronRecorder::open()`; run manually they create their own row.
+  Successful runs of every-minute tasks are kept 48 h, everything else 30 days (`config('platform.cron')`).
+- **Cache** and **sessions**: `file` (what the installer and `.env.example` write) or `database`, selected by `CACHE_STORE` / `SESSION_DRIVER`. Settings are cached
   forever under `config('platform.settings_cache_key')` and busted on every write.
 - No `exec` / `proc_open` in runtime code paths (database dumps are produced in PHP; PDFs with dompdf; images with GD).
 - If the host only allows a web cron, the Platform module may expose a signed URL that runs the same scheduler tick.

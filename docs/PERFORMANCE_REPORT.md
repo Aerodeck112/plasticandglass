@@ -1,32 +1,53 @@
 # Performance and accessibility report – public site
 
-Measured on 2026-12-17 against the production Vite build (`npm run build`), served locally with
-`php artisan serve` (PHP built-in server, SQLite, sample content from `Database\Seeders\Dev\SiteDemoSeeder`).
+Lighthouse numbers were re-measured on 2026-12-18 against the production Vite build (`npm run build`); the page-weight
+table and the accessibility checks below are from 2026-12-17. Sample content comes from `Database\Seeders\Dev\SiteDemoSeeder`.
 
-**Read these numbers as a lab baseline, not as production results.** The built-in server sends no gzip/brotli, no
-cache headers and no HTTP/2; the target cPanel hosting has not been measured. Field data (Core Web Vitals from real
-visitors) does not exist yet.
+**Read these numbers as a lab baseline, not as production results.** The PHP built-in server sends no gzip/brotli, no
+cache headers and no HTTP/2, and everything runs on one machine over loopback (Lighthouse simulates the network on top
+of that). The target cPanel hosting has not been measured. Field data (Core Web Vitals from real visitors) does not exist yet.
 
-## Lighthouse 13 (headless Chrome, default throttling)
+## Lighthouse 13.9 (headless Chrome, default simulated throttling) – 2026-12-18
+
+Method: own seeded SQLite file, `APP_ENV=production APP_DEBUG=false`, file cache and sessions, served from `public/` with
+
+```sh
+PLATFORM_ENFORCE_INSTALL=false PHP_CLI_SERVER_WORKERS=6 php -S 127.0.0.1:8137 -t . \
+  ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+npx lighthouse@13 http://127.0.0.1:8137/ [--preset=desktop] --chrome-flags="--headless --no-sandbox --disable-gpu"
+```
+
+Three runs per row, **median** shown (first visit, cookie banner visible).
 
 | Page | Profile | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | FCP |
 |---|---|---|---|---|---|---|---|---|---|
-| `/` | mobile (slow 4G, 4× CPU) | 85 | 100 | 100 | 100 | 4.3 s | 0 | 40 ms | 1.7 s |
-| `/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0.008 | 0 ms | 0.4 s |
-| `/servicii/inlocuire-parbrize` | mobile | 94 | 100 | 100 | 100 | 3.2 s | 0 | 20 ms | 1.0 s |
-| `/servicii/inlocuire-parbrize` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms | 0.4 s |
+| `/` | mobile (slow 4G, 4× CPU) | 98 (98–99) | 100 | 100 | 100 | 1.8 s | 0.041 | 0 ms | 1.8 s |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0.033 | 0 ms | 0.4 s |
+| `/servicii/inlocuire-parbrize` | mobile | 100 | 100 | 100 | 100 | 1.0 s | 0.024 | 4 ms | 1.0 s |
+| `/servicii/inlocuire-parbrize` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0.001 | 0 ms | 0.3 s |
 
-One run per row (no median of several runs). The first mobile run of `/` failed inside Lighthouse with
-`NO_NAVSTART` and was repeated once.
+Run-to-run spread was small (home mobile LCP 1.78–1.80 s, service mobile 1.00–1.05 s). Two of the twelve runs (one
+mobile run of each page) failed inside Lighthouse with `NO_NAVSTART` and were repeated; the same error also appeared on
+2026-12-17, so it is a property of this headless setup, not of a particular page.
 
-What limits the mobile score:
-- On both pages the mobile LCP element is the **cookie banner text** (`#pg-consent .pg-consent__text`, Consent
-  module), which is inserted by JavaScript after first paint – not the hero. The hero headline itself is painted at
-  FCP. Rendering the banner in the initial HTML, or making it smaller on phones, would bring LCP close to FCP.
-- No compression locally: the home HTML is 181 kB raw / 25.5 kB gzip (four inline SVG repair illustrations and the
-  hero scenes), `site.css` 60 kB raw / 12.2 kB gzip. With gzip on the host the transfer drops by about 190 kB.
+Compared with the first measurement (2026-12-17, one run per row: home mobile 85 / LCP 4.3 s, service mobile 94 / LCP 3.2 s):
+- The cookie banner is now part of the initial HTML instead of being inserted by JavaScript after first paint, so it no
+  longer delays LCP. On the home page the mobile and desktop LCP element is the hero headline (`h1.pg-slide__title`);
+  on the service page the mobile LCP element is still the banner text (`#pg-consent .pg-consent__text`), but it is
+  painted together with the first paint (LCP = FCP). Mobile LCP is under the 2.5 s "good" threshold on both pages, so
+  no further LCP change (hero preload, critical CSS) was made.
+- CLS is no longer 0: the banner section itself shifts once after first paint (0.02–0.04 on mobile, attributed by
+  Lighthouse to `section.pg-consent__banner`). It is inside the "good" range (< 0.1) but is a small regression that
+  belongs to the Consent module; it was not changed here.
+- The home page is heavier than in the first measurement: Lighthouse reports ≈ 930 kB on mobile and ≈ 1.08 MB on
+  desktop (25 requests) against ≈ 545 / 520 kB before. The largest items on mobile are the HTML document (210 kB
+  uncompressed), four sample photos from the demo seeder (52–115 kB each, 768 px WebP), the two font files (176 kB)
+  and the SVG logo (60 kB). The service page is ≈ 430 kB. The page-weight table below was **not** re-measured and
+  predates these changes.
+- No compression locally: with gzip on the host the HTML and CSS transfer drops substantially (measured on
+  2026-12-17: home HTML 181 kB raw / 25.5 kB gzip, `site.css` 60 kB raw / 12.2 kB gzip).
 
-## Page weight (home, first load, uncompressed transfer as served locally)
+## Page weight (home, first load, uncompressed transfer as served locally) – measured 2026-12-17
 
 | Resource | Size |
 |---|---|
@@ -58,7 +79,7 @@ iframe is created only after „Încarcă harta”.
 | axe-core 4 (WCAG 2.1 A/AA + best practices), 16 page types × 390 px and 1280 px | First run: 4 rule types failed (header phone link without a name when the number is hidden, visible-label mismatch on the hero segment buttons, `role` on `<article>`, duplicate landmark label on legal pages). All fixed; full re-run on the 16 page types × 2 widths: **0 violations**. |
 | Keyboard walkthrough (`tests/e2e/site/interactions.mjs`) | 10/10 pass: skip link, hero slider, tabs, repair stepper, before/after slider, FAQ accordion + search, lightbox (focus return), map consent, mobile drawer, reduced motion |
 | `tests/e2e/site/health.mjs` | 32/32 pass (16 pages × 320 px and 1280 px): expected status, no console errors or exceptions, no failed requests, no horizontal overflow, exactly one `h1`, images have `alt`, no inline `style`/`on*` attributes |
-| Lighthouse accessibility | 100 on the four runs above |
+| Lighthouse accessibility | 100 on all twelve runs of 2026-12-18 |
 
 Not done: manual screen-reader pass (NVDA / VoiceOver / TalkBack), real-device testing, Safari and Firefox runs
 (all automated checks used Chromium), measurements on the production host.
@@ -67,4 +88,5 @@ Not done: manual screen-reader pass (NVDA / VoiceOver / TalkBack), real-device t
 
 1. Enable gzip or brotli and long-lived cache headers for `/build/assets/*` (hashed names) and `/fonts/site/*`.
 2. Re-run Lighthouse against the live domain and replace the table above.
-3. Decide with the Consent module whether the banner can be server-rendered (mobile LCP).
+3. Consent module: remove the small layout shift of the server-rendered cookie banner (CLS 0.02–0.04 on mobile).
+4. Consider optimising `/img/brand/logo.svg` (60 kB) and re-check the page-weight table after real content is loaded.

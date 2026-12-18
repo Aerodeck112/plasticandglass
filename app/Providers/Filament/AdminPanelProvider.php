@@ -23,6 +23,28 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 class AdminPanelProvider extends PanelProvider
 {
     /**
+     * Brand red as the panel's primary colour. 400 / 600 / 700 are the design-system tokens
+     * --pg-red-300 / -600 / -700 (resources/css/tokens.css); 500 is --pg-red-500 (#f00809) darkened by a
+     * hair so white text on the button hover state reaches 4.5:1; the other shades continue that ramp.
+     * Solid buttons use 600 (#d40708) with white text = 5.5:1 (WCAG AA), hover 500 = 4.6:1.
+     *
+     * @var array<int, string>
+     */
+    public const BRAND_RED = [
+        50 => '#fff2f1',
+        100 => '#ffe1de',
+        200 => '#ffc7c2',
+        300 => '#ffa199',
+        400 => '#ff7b70',
+        500 => '#ec0809',
+        600 => '#d40708',
+        700 => '#ac0506',
+        800 => '#8b0a0b',
+        900 => '#6f0e0f',
+        950 => '#3f0505',
+    ];
+
+    /**
      * Fixed navigation groups (Romanian), in display order. Resources/pages must use exactly these
      * strings in `$navigationGroup`.
      */
@@ -55,7 +77,7 @@ class AdminPanelProvider extends PanelProvider
             // Initials avatars are rendered locally – no request (and no staff name) goes to ui-avatars.com.
             ->defaultAvatarProvider(\App\Support\Filament\InitialsAvatarProvider::class)
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => self::BRAND_RED,
             ])
             ->navigationGroups(array_map(
                 fn (string $label): NavigationGroup => NavigationGroup::make($label),

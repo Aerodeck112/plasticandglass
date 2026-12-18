@@ -3,7 +3,7 @@
 namespace App\Console\Commands\System;
 
 use App\Enums\CronRunStatus;
-use App\Models\CronRun;
+use App\Platform\Cron\CronRecorder;
 use App\Services\Gdpr\PersonalDataExporter;
 use Illuminate\Console\Command;
 
@@ -22,10 +22,9 @@ class PurgeGdprExports extends Command
         $deleted = $exporter->purgeExpired(all: (bool) $this->option('all'));
         $message = __('system.retention.exports_purged', ['count' => $deleted]);
 
-        rescue(fn () => CronRun::query()->create([
-            'command' => 'gdpr:purge-exports',
+        // The scheduler's own row when started by the scheduler, a new one when run manually (one run = one row).
+        rescue(fn () => CronRecorder::open('gdpr:purge-exports')?->update([
             'status' => CronRunStatus::Success,
-            'started_at' => now(),
             'finished_at' => now(),
             'duration_ms' => (int) round((microtime(true) - $started) * 1000),
             'output' => $message,

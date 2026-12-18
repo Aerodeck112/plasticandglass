@@ -15,6 +15,18 @@ class Maintenance
     /** Paths that stay reachable (auth + permission checks still apply to them). */
     public const EXCEPT = ['admin/platform/update/*', 'install', 'install/*', 'up'];
 
+    /**
+     * The admin sign-in page also stays reachable (App\Http\Middleware\PreventRequestsDuringMaintenance),
+     * so an operator who lost the session mid-update can sign in again and resume the run.
+     */
+    public const LOGIN_PATH = 'admin/login';
+
+    /** Livewire component names whose update requests are accepted during maintenance. */
+    public const LOGIN_COMPONENTS = [\Filament\Auth\Pages\Login::class];
+
+    /** Permissions whose holders receive the bypass cookie when they sign in during maintenance. */
+    public const OPERATOR_PERMISSIONS = ['updates.install', 'backups.restore'];
+
     public function isDown(): bool
     {
         return app()->maintenanceMode()->active();

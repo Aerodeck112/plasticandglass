@@ -115,7 +115,8 @@ return [
             'login' => 5,
             'api' => 60,
             'ai' => 12,
-            'portal' => 30,
+            'portal' => 30,          // portal sign-in / magic-link exchange, per IP
+            'portal_session' => 120, // signed-in portal browsing, per portal session
             'tracking' => 120,
             'install' => 240,
             'cron' => 4,
@@ -158,6 +159,7 @@ return [
 
     'cron' => [
         'heartbeat_retention_hours' => 48,
+        'frequent_retention_hours' => 48, // successful runs of every-minute tasks
         'runs_retention_days' => 30,
         'web_time_limit' => 45,
     ],

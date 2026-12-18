@@ -11,13 +11,13 @@ State on 2026-12-18. Everything below was run in the development sandbox (PHP 8.
 
 | Run | Result |
 |---|---|
-| `php artisan test` (PHPUnit, in-memory SQLite), whole tree, no other process testing | **1197 tests passed, 13 418 assertions, 0 failures**, 411 s |
+| `php artisan test` (PHPUnit, in-memory SQLite), whole tree, no other process testing | **1208 tests passed, 13 603 assertions, 0 failures**, 269 s |
 | `node --test tests/Js/Seo/*.test.js` (consent and tracking scripts) | 18 passed, 0 failed |
 | `npm run build` (Vite production build) | succeeds |
 | `composer audit --locked` | no known advisories |
 
 Tests live in `tests/Feature/<Module>` and `tests/Unit/<Module>`. Number of tests each module team reported for its own
-area when it finished (later integration work added more, so these do not add up to 1197):
+area when it finished (later integration work added more, so these do not add up to 1208):
 
 | Module | Own tests at hand-over |
 |---|---|
@@ -88,19 +88,19 @@ accepted → admin shows the quote as accepted and the upload on the lead → lo
 
 ## 4. Performance and accessibility (lab)
 
-Figures currently in [`PERFORMANCE_REPORT.md`](PERFORMANCE_REPORT.md), measured on 2026-12-17 with Lighthouse 13 against
-the PHP built-in server (no compression, no HTTP/2), one run per row:
+Figures from [`PERFORMANCE_REPORT.md`](PERFORMANCE_REPORT.md), re-measured on 2026-12-18 with Lighthouse 13.9 against
+the PHP built-in server (no compression, no HTTP/2, loopback), median of three runs per row:
 
-| Page | Profile | Performance | Accessibility | Best practices | SEO | LCP |
-|---|---|---|---|---|---|---|
-| `/` | mobile | 85 | 100 | 100 | 100 | 4.3 s |
-| `/` | desktop | 100 | 100 | 100 | 100 | 0.4 s |
-| `/servicii/inlocuire-parbrize` | mobile | 94 | 100 | 100 | 100 | 3.2 s |
-| `/servicii/inlocuire-parbrize` | desktop | 100 | 100 | 100 | 100 | 0.3 s |
+| Page | Profile | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|---|
+| `/` | mobile | 98 | 100 | 100 | 100 | 1.79 s | 0.041 |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0.41 s | 0.033 |
+| `/servicii/inlocuire-parbrize` | mobile | 100 | 100 | 100 | 100 | 1.01 s | 0.024 |
+| `/servicii/inlocuire-parbrize` | desktop | 100 | 100 | 100 | 100 | 0.27 s | 0.001 |
 
-The mobile LCP element was the cookie banner inserted by JavaScript. The banner is now rendered on the server; **the
-re-measurement is in progress and these figures will be replaced.** Until then the mobile target (LCP under 2.5 s) is
-not demonstrated. No measurement exists for the production host and there is no field data.
+The previous run (2026-12-17) gave mobile 85 / LCP 4.3 s on the home page because the cookie banner was inserted by
+JavaScript; it is now rendered on the server. The banner causes a small layout shift (CLS 0.02-0.04, within "good").
+No measurement exists for the production host and there is no field data.
 
 ## Not tested / not verified
 

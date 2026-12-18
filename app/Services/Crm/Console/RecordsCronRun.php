@@ -3,18 +3,19 @@
 namespace App\Services\Crm\Console;
 
 use App\Enums\CronRunStatus;
-use App\Models\CronRun;
+use App\Platform\Cron\CronRecorder;
 use Throwable;
 
 /**
- * Records a `cron_runs` row for a scheduled command so the administrator can see whether cron is alive.
+ * Records the command's run (status, duration, summary) in `cron_runs` so the administrator can see whether cron is alive.
  */
 trait RecordsCronRun
 {
     protected function recorded(callable $callback): int
     {
         $started = microtime(true);
-        $run = rescue(fn () => CronRun::query()->create(['command' => $this->getName(), 'status' => CronRunStatus::Running, 'started_at' => now()]), null, false);
+        // The scheduler's own row when started by the scheduler, a new one when run manually (one run = one row).
+        $run = CronRecorder::open((string) $this->getName());
 
         try {
             $output = (string) $callback();
