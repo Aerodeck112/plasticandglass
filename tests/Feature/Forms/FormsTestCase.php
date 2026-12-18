@@ -21,7 +21,7 @@ abstract class FormsTestCase extends TestCase
 
         $this->withoutVite();
         Storage::fake('private');
-        $this->seed(FormDefinitionsSeeder::class);
+        $this->seed([\Database\Seeders\RolesAndPermissionsSeeder::class, \Database\Seeders\PipelineStagesSeeder::class, FormDefinitionsSeeder::class]);
     }
 
     /** A real JPEG produced with GD (optionally carrying an EXIF block with GPS-like marker text). */

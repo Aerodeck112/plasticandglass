@@ -55,7 +55,7 @@ iframe is created only after „Încarcă harta”.
 
 | Check | Result |
 |---|---|
-| axe-core 4 (WCAG 2.1 A/AA + best practices), 16 page types × 390 px and 1280 px | First run: 3 rule types failed (header phone link without a name when the number is hidden, visible-label mismatch on the hero segment buttons, `role` on `<article>`, duplicate landmark label on legal pages). All fixed; re-run on 6 page types × 2 widths (home, contact, legal, service, gallery, FAQ): **0 violations**. The other 10 page types only had the header phone-link issue and were **not re-run after the fix**. |
+| axe-core 4 (WCAG 2.1 A/AA + best practices), 16 page types × 390 px and 1280 px | First run: 4 rule types failed (header phone link without a name when the number is hidden, visible-label mismatch on the hero segment buttons, `role` on `<article>`, duplicate landmark label on legal pages). All fixed; full re-run on the 16 page types × 2 widths: **0 violations**. |
 | Keyboard walkthrough (`tests/e2e/site/interactions.mjs`) | 10/10 pass: skip link, hero slider, tabs, repair stepper, before/after slider, FAQ accordion + search, lightbox (focus return), map consent, mobile drawer, reduced motion |
 | `tests/e2e/site/health.mjs` | 32/32 pass (16 pages × 320 px and 1280 px): expected status, no console errors or exceptions, no failed requests, no horizontal overflow, exactly one `h1`, images have `alt`, no inline `style`/`on*` attributes |
 | Lighthouse accessibility | 100 on the four runs above |

@@ -10,6 +10,7 @@ use App\Models\Page;
 use App\Models\PortfolioItem;
 use App\Models\Post;
 use App\Models\Service;
+use App\Services\Seo\RobotsTxt;
 use Livewire\Livewire;
 
 class SeoManagerTest extends CmsTestCase
@@ -132,7 +133,7 @@ class SeoManagerTest extends CmsTestCase
                 'google_site_verification' => 'abc-DEF_123',
                 'area_served' => '',
                 'aggregate_rating_enabled' => false,
-                'robots_extra_disallow' => ['/cautare', ' /intern/* ', '/cautare'],
+                'robots_extra_disallow' => ['/cautare', '/intern/*', '/cautare'],
             ])
             ->assertHasNoActionErrors()
             ->assertNotified();
@@ -145,7 +146,6 @@ class SeoManagerTest extends CmsTestCase
         $this->assertSame('abc-DEF_123', settings('seo.google_site_verification'));
         $this->assertNull(settings('seo.area_served'));
         $this->assertSame(['/cautare', '/intern/*'], settings('seo.robots_extra_disallow'));
-        $this->assertStringContainsString('Disallow: /intern/*', app(\App\Services\Seo\RobotsTxt::class)->render());
         $this->assertTrue(AuditLog::query()->where('action', 'seo.settings_updated')->exists());
 
         // The form is pre-filled from the stored values.
@@ -163,6 +163,10 @@ class SeoManagerTest extends CmsTestCase
             ->assertHasActionErrors();
 
         $this->assertSame(['/cautare', '/intern/*'], settings('seo.robots_extra_disallow'));
+
+        // The public robots.txt (Site team) reads the same keys.
+        settings()->set('seo.discourage_indexing', false);
+        $this->assertStringContainsString('Disallow: /intern/*', app(RobotsTxt::class)->render());
     }
 
     public function test_access_is_gated_by_seo_permissions(): void

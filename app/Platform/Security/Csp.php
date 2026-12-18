@@ -197,6 +197,14 @@ class Csp
             $add('frame-src', 'https://www.googletagmanager.com');
         }
 
+        // Google Ads (docs/internal/TRACKING_PLAN.md §6).
+        if ($this->validId(settings('analytics.google_ads_id'), '/^AW-\d{6,15}$/')) {
+            $add('script-src', 'https://www.googletagmanager.com');
+            $add('img-src', 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://www.google.com', 'https://www.google.ro');
+            $add('connect-src', 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://www.google.com', 'https://pagead2.googlesyndication.com');
+            $add('frame-src', 'https://td.doubleclick.net', 'https://www.googletagmanager.com');
+        }
+
         if ($pixel) {
             $add('script-src', 'https://connect.facebook.net');
             $add('img-src', 'https://www.facebook.com');
